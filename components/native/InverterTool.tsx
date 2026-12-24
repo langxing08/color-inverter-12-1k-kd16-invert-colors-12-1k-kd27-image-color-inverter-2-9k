@@ -334,6 +334,8 @@ export function InverterTool({ strings }: { strings: UiStrings }) {
       ref={frameRef}
       data-capability="invert-colors"
       data-operation="file-transform"
+      data-state={state}
+      data-error={phase === "error" ? errorCode : undefined}
       onDragOver={(event) => {
         event.preventDefault();
         setOver(true);
