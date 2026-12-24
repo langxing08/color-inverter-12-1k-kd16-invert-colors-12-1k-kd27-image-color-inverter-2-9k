@@ -37,15 +37,19 @@ summary {
 }
 
 /* ---- skip link ---- */
+/* Hidden in place, not off-screen: a clipped 1px box at its anchor keeps the
+   element's geometry inside the viewport (an off-screen left reads as an
+   escaped container) and is fully visible on focus. */
 .ss-skip {
   position: absolute;
-  left: -1000px;
+  left: 10px;
   top: 10px;
   z-index: 60;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 8px 16px;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
   border-radius: var(--radius, var(--ci-radius));
   background: var(--accent, var(--ci-accent));
   color: var(--on-accent, var(--ci-accent-ink));
@@ -54,7 +58,12 @@ summary {
 }
 
 .ss-skip:focus {
-  left: 10px;
+  inline-size: auto;
+  block-size: auto;
+  min-height: 44px;
+  padding: 8px 16px;
+  clip-path: none;
+  overflow: visible;
 }
 
 /* ---- control states (the recipe owns the base look; this owns the states) ---- */
@@ -567,4 +576,19 @@ main .ss-faq {
 
 main .ss-faq-item {
   border-block-end: 0;
+}
+
+/* Home's plain sections below the tool carry a lead and a point list, not
+   long prose — put them on the page's shared content edge like every other
+   block, instead of the kit's centred prose measure (frame.css centres plain
+   hero-sibling sections between the edges). The reading measure stays: the
+   kit's caps inside the section (.ss-head, .ss-flow p) still limit lines.
+   The doubled compounds out-specify the kit rule; this sheet loads after
+   frame.css, so the later rule wins the pair either way. */
+main
+  > .ss-hero:has(.ss-tool)
+  ~ .ss-section.ss-section:not(.ss-band, .ss-closing)
+  > .ss-container.ss-container:has(> .ss-head > h2 + .ss-lead) {
+  inline-size: auto;
+  margin-inline: 0;
 }

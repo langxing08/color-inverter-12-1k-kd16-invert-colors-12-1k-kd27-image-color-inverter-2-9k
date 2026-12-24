@@ -3,6 +3,7 @@
 // the questions late, and the page ending back at the tool.
 import { Closing, Faq, HeroTool, Points, Section } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { siteConfig } from "../../lib/site-config";
 import { InverterTool } from "./InverterTool";
 import { SamplePair, SwatchPairs } from "./SampleScene";
 import { uiStringsFor } from "../../lib/ui-strings";
@@ -33,7 +34,7 @@ export default function HomePage() {
   const closingLabel = content.ctas[0]?.label ?? t.invert;
   return (
     <>
-      <SiteHeader path="/" />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <HeroTool
           title={content.h1}
@@ -96,7 +97,7 @@ export default function HomePage() {
           }
         />
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

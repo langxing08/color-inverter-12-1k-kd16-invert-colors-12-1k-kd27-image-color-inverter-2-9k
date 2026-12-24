@@ -3,6 +3,7 @@
 // content's own order, split around the one way to reach the operator.
 import { inline, Points } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { siteConfig } from "../../lib/site-config";
 import { ContactForm } from "./ContactForm";
 import { uiStringsFor } from "../../lib/ui-strings";
 import contentRaw from "../../content/contact.json";
@@ -31,7 +32,7 @@ export default function ContactPage() {
   const t = uiStringsFor();
   return (
     <>
-      <SiteHeader path="/contact/" />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <div className="ss-container">
           <h1 className="ci-page-title">{content.h1}</h1>
@@ -52,7 +53,7 @@ export default function ContactPage() {
           </div>
         </div>
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

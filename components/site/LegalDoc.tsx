@@ -5,6 +5,7 @@
 // few inline links the compliance plan asks for added around existing words.
 import { inline, Section } from "../Layout";
 import { SiteFooter, SiteHeader } from "./SiteChrome";
+import { siteConfig } from "../../lib/site-config";
 import type { ReactNode } from "react";
 
 export type LegalSection = { id: string; title: string; body: string };
@@ -45,7 +46,7 @@ export function LegalDoc({
   const date = content.schema?.dateModified;
   return (
     <>
-      <SiteHeader path={path} />
+      <SiteHeader config={siteConfig} currentPath={path} />
       <main id="main" className="ci-legal">
         <div className="ss-container">
           <h1 className="ci-page-title">{content.h1}</h1>
@@ -76,7 +77,7 @@ export function LegalDoc({
           </Section>
         ))}
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }
