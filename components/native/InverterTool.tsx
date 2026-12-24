@@ -215,7 +215,6 @@ export function InverterTool({ strings }: { strings: UiStrings }) {
 
   const openPicker = () => replaceRef.current?.click();
 
-  const notReady = !file || phase === "working";
   const state: "idle" | "working" | "success" | "error" =
     phase === "working" ? "working" : phase === "success" ? "success" : phase === "error" ? "error" : "idle";
   const downloadName = file ? `${file.name.replace(/\.[^.]+$/, "")}-inverted.png` : "inverted.png";
@@ -259,10 +258,12 @@ export function InverterTool({ strings }: { strings: UiStrings }) {
       )}
       <div className="ci-actions">
         <PrimaryAction
-          hint={file ? undefined : strings.notReady}
-          aria-disabled={notReady ? true : undefined}
+          data-jtbd-action="invert-colors"
+          data-tool-primary=""
           onClick={() => {
-            if (file && phase !== "working") void handleFile(file, isSample);
+            if (phase === "working") return;
+            if (file) void handleFile(file, isSample);
+            else void loadSample();
           }}
         >
           {strings.invert}
@@ -274,7 +275,7 @@ export function InverterTool({ strings }: { strings: UiStrings }) {
         </div>
       </div>
       {notice ? (
-        <p className="ci-error" role="alert">
+        <p className="ci-error" role="alert" data-tool-output={phase === "error" ? "" : undefined} data-state={phase === "error" ? "error" : undefined}>
           {notice}
         </p>
       ) : null}
@@ -282,7 +283,7 @@ export function InverterTool({ strings }: { strings: UiStrings }) {
   );
 
   const result = run ? (
-    <figure className="ci-result">
+    <figure className="ci-result" data-tool-output="" data-state="success">
       <div className="ci-checker">
         <img src={run.url} alt={strings.inverted} />
       </div>
@@ -304,7 +305,7 @@ export function InverterTool({ strings }: { strings: UiStrings }) {
       ) : null}
     </figure>
   ) : phase === "working" ? (
-    <p className="ci-working" role="status" aria-live="polite">
+    <p className="ci-working" role="status" aria-live="polite" data-tool-output="" data-state="working">
       {strings.working}
     </p>
   ) : null;
