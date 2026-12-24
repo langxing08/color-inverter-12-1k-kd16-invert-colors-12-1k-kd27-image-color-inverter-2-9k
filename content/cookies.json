@@ -1,0 +1,28 @@
+{
+  "title": "Cookie Notice – Color Inverter",
+  "description": "Color Inverter sets no advertising or tracking cookies. What runs in your browser when you visit, and how to clear it.",
+  "h1": "Cookies",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cookie-policy",
+      "title": "What this site stores",
+      "body": "No advertising cookies, no tracking cookies, no consent banner — because there is nothing to consent to. Only the storage a web page needs to function at all, and the aggregate, cookie-free counts described in the [privacy policy](/privacy/)."
+    },
+    {
+      "id": "withdrawal",
+      "title": "Withdrawing what little there is",
+      "body": "Clearing this site's cookies in your browser settings removes everything the site could have placed. Since the tool stores no images and no identifiers, clearing changes nothing about your results."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Cookie Notice",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Color Inverter"
+    }
+  }
+}

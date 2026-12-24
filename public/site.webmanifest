@@ -1,0 +1,16 @@
+{
+  "name": "Color Inverter",
+  "short_name": "Color Inverter",
+  "description": "Free online color inverter. Flip any picture's colors instantly in your browser and download the result — no sign-up, no limits, and images never leave your device.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#1a1c21",
+  "theme_color": "#1a1c21",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

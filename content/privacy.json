@@ -1,0 +1,38 @@
+{
+  "title": "Privacy Policy – Color Inverter",
+  "description": "Color Inverter keeps no images, no accounts and no tracking cookies. What the site does and does not collect, in plain words.",
+  "h1": "Privacy Policy",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-collect",
+      "title": "What we collect",
+      "body": "Almost nothing. Your image is processed inside your own browser and never leaves your device, so there is no upload to store, log or share. The site keeps no accounts and asks for no personal details."
+    },
+    {
+      "id": "analytics",
+      "title": "Aggregate counts only",
+      "body": "The site counts page views and tool uses in aggregate, without cookies, identifiers or device storage. Individual visits cannot be linked back to a person."
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "No cookies are set beyond what the page needs to work. There are no advertising or tracking cookies. The [cookie notice](/cookies/) has the details."
+    },
+    {
+      "id": "retention-rights",
+      "title": "Retention and your rights",
+      "body": "Because nothing is uploaded, there is nothing to retain and nothing to delete. Questions about this policy, or a request in writing, reach the owner through the [contact form](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Color Inverter"
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "title": "Color Inverter – Invert Image Colors Online for Free",
+  "description": "Flip every color in an image to its opposite, right in your browser. A free color inverter for PNG, JPG and more — no upload, no sign-up, no limits.",
+  "h1": "Color Inverter",
+  "heroText": "This free color inverter flips every color in a picture to its opposite, entirely in your browser. Paste a screenshot or drop a file, and the inverted image appears instantly — no sign-up, no upload, no watermark — ready to download or copy.",
+  "ctas": [
+    {
+      "label": "Invert an image now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is",
+      "title": "What color inversion does",
+      "body": "Color inversion is the simplest effect an image can get: every pixel's red, green and blue values are flipped to their opposite. White turns black, dark blues turn into pale oranges, and a photo starts to look like its own film negative.",
+      "items": [
+        {
+          "title": "White turns black",
+          "body": "Inversion maps each color to the other end of the scale: 255 minus its value on every channel. Pure white becomes pure black, black becomes white, and every midtone lands on its mirror color."
+        },
+        {
+          "title": "A negative image on demand",
+          "body": "A fully inverted photo looks like a scanned film negative. Designers flip dark-mode artwork to check contrast on light backgrounds; photographers use the effect to preview prints or make a deliberate negative style."
+        },
+        {
+          "title": "Transparent PNGs stay transparent",
+          "body": "Inversion touches the red, green and blue channels only. A PNG's alpha channel — its transparency — is left untouched, so logos, icons and cutouts keep their clear background after the flip."
+        },
+        {
+          "title": "Any format your browser opens",
+          "body": "PNG, JPG, WebP and GIF all work, at full resolution. There is no file-size ceiling beyond what your own device can handle, because the pixels are never sent anywhere."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "Three steps, a few seconds",
+      "body": "",
+      "steps": [
+        {
+          "title": "Add your image",
+          "body": "Drop a file onto the tool, pick one from your device, or paste a copied screenshot straight in. The preview appears immediately, and the picture never leaves your browser."
+        },
+        {
+          "title": "Invert the colors",
+          "body": "One press flips every pixel to its opposite value. The result appears beside the original at once — no queue, no processing screen, no wait before download."
+        },
+        {
+          "title": "Download or copy",
+          "body": "Save the inverted image to your device or copy it straight to your clipboard. The file keeps its format and resolution, with nothing added on top."
+        }
+      ]
+    },
+    {
+      "id": "why-here",
+      "title": "Why use this one",
+      "body": "An inverter is a one-line job, and this page treats it that way: the tool is the whole screen, and nothing stands between you and the result.",
+      "items": [
+        {
+          "title": "No free-plan friction",
+          "body": "Some long-standing tool suites cap free use at 5 times a day, 10 a month, with a wait before download ([Online Tools pricing, read 24 Dec 2026](https://onlinetools.com/pricing)). Here there is no account and no counter at all."
+        },
+        {
+          "title": "One job, no clutter",
+          "body": "Established sites keep this tool buried in directories of hundreds of utilities — see [PineTools' invert colors page](https://pinetools.com/invert-image-colors), read 2026-12-24. This site does one thing and stays out of the way."
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "title": "Ready when you are",
+      "body": "Scroll back to the tool above, drop in an image, and have your inverted copy in seconds."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What file types can I invert?",
+      "answer": "Anything your browser can open as an image: PNG, JPG, WebP, GIF and more. Transparent PNGs are a special strength — the transparency survives untouched while every visible color flips. The output keeps the same format and the same resolution as the file you brought in."
+    },
+    {
+      "question": "Does my image get uploaded anywhere?",
+      "answer": "No. The tool reads the pixels and flips them inside your own browser, so the image never leaves your device and nothing is stored on a server. The site also sets no tracking or advertising cookies — the cookie notice explains exactly what runs when you visit."
+    },
+    {
+      "question": "Is the tool really free, with no limits?",
+      "answer": "Yes: no account, no daily counter, no watermark, no wait. The only condition is the one any image tool has — use it on pictures you have the right to process. The terms of service spell that out in one short section."
+    },
+    {
+      "question": "Who runs this site?",
+      "answer": "It is an independent site run by its owner, with no company behind it and no affiliation with the larger tool sites it compares itself to. If a result ever looks wrong or a format you need is missing, write through the contact form on the contact page and it goes straight to that owner."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Color Inverter",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (web browser)",
+        "description": "Free browser-based tool that inverts the colors of an image without uploading it.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What file types can I invert?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Anything your browser can open as an image: PNG, JPG, WebP, GIF and more. Transparent PNGs keep their transparency while every visible color flips, and the output keeps the same format and resolution as the input."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does my image get uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The tool flips the pixels inside your own browser, so the image never leaves your device and nothing is stored on a server."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the tool really free, with no limits?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes: no account, no daily counter, no watermark, no wait. The only condition is that you use it on pictures you have the right to process."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who runs this site?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "An independent site run by its owner, with no company behind it and no affiliation with the larger tool sites it compares itself to."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

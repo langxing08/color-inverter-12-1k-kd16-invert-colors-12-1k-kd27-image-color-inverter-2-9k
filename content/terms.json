@@ -1,0 +1,43 @@
+{
+  "title": "Terms of Service – Color Inverter",
+  "description": "The short terms of Color Inverter: use it on images you have the right to process, the service comes as is, and no brand affiliation is claimed.",
+  "h1": "Terms of Service",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "acceptable-use",
+      "title": "Using the site",
+      "body": "Use the tool on images you own or have the right to process. Don't use the site to break the law or anyone's rights, and don't try to disrupt it for other visitors."
+    },
+    {
+      "id": "warranty",
+      "title": "No warranty",
+      "body": "The tool is provided as is. It flips color values exactly, pixel for pixel, but the site makes no guarantee for any particular outcome in your work, and nothing here is professional advice."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "To the extent the law allows, the owner is not liable for losses that come from using or being unable to use the site. Keep your own copies of anything that matters to you."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "No affiliation",
+      "body": "This is an independent site run by its owner. It is not affiliated with, endorsed by, or connected to PineTools, Browserling, Online PNG Tools, Online JPG Tools or any other tool site named on these pages; those names appear only to describe the market honestly."
+    },
+    {
+      "id": "changes",
+      "title": "Changes and termination",
+      "body": "These terms may be updated on this page as the site changes. If you disagree with them, stop using the site — there is no account to cancel."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Service",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Color Inverter"
+    }
+  }
+}

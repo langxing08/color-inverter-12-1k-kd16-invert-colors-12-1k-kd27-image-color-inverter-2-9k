@@ -1,0 +1,47 @@
+{
+  "title": "Contact Color Inverter",
+  "description": "Write to the owner of Color Inverter: report a result that looks wrong, ask for a missing format, or raise a privacy question.",
+  "h1": "Contact Color Inverter",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "The contact form below goes straight to the site's owner. Three kinds of message are useful here:",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Include the image you used (or a screenshot of it), what you expected, and what you got instead. Nothing is stored from your visit, so the owner cannot reproduce a problem without it."
+        },
+        {
+          "title": "A missing format or feature",
+          "body": "If a format your browser can open still fails, or you keep needing a preset this tool does not have, say what you were trying to do."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "The site stores nothing to delete, but questions about the [privacy policy](/privacy/) are answered the same way."
+        }
+      ]
+    },
+    {
+      "id": "what-to-expect",
+      "title": "What to expect",
+      "body": "Messages sent through the form are read by the owner of the site. Include a screenshot when the question is about a specific result — it makes an answer possible at all."
+    },
+    {
+      "id": "limits",
+      "title": "What this site cannot help with",
+      "body": "This is a one-tool site, so it cannot give general design advice, recover files you never sent (nothing is sent anywhere), or process video. For the tool itself, the fastest route is simply to [try it again](/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Color Inverter",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Color Inverter"
+    }
+  }
+}

@@ -1,0 +1,626 @@
+{
+  "title": "Color Inverter – Invert Image Colors Online",
+  "description": "Free online color inverter. Flip any picture's colors instantly in your browser and download the result — no sign-up, no limits, and images never leave your device.",
+  "brandName": "Color Inverter",
+  "domain": "color-inverter-12-1k-kd16-invert-colors-12-1k-kd27-image-color-inverter-2-9k.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Color Inverter – Invert Image Colors Online for Free",
+    "description": "Flip every color in an image to its opposite, right in your browser. A free color inverter for PNG, JPG and more — no upload, no sign-up, no limits.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Color Inverter",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "4a33ce65f022b3d5a75fe96d8c679f7164fab0a4f4cf38f66d87922fbda818e6",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:7218d2e34b09c82114208bd3f977f9afbdb594b36a5545e9ca4b0f049a1965fd",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Color Inverter",
+    "description": "Write to the owner of Color Inverter: report a result that looks wrong, ask for a missing format, or raise a privacy question.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "30686de585b5bf8a5c2bb24b5ef4618b574f7560b8cb8bfbb24939ed9d6c19db",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:266914233c7b1770c5b6cca2543f1a39617f475abf31db282310206969266e8f",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy – Color Inverter",
+    "description": "Color Inverter keeps no images, no accounts and no tracking cookies. What the site does and does not collect, in plain words.",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "fbe736c6b8105da60f84a01ef5fcfa47be7c04d714ebbd847c28d70ab8f24666",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:bd313ee55309c4c0e66befae2d8a0cc265f57a6ab1a79fa3dccbbf6067335f40",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Service – Color Inverter",
+    "description": "The short terms of Color Inverter: use it on images you have the right to process, the service comes as is, and no brand affiliation is claimed.",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "52acb408fb18aed9014970a930c0635141fc841e15678e3b1565f45ac1d8b480",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:cdb4de024d2d21003bf33e1834ba0b1a532bb6fc7f3ebabd44070830b97ededf",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Notice – Color Inverter",
+    "description": "Color Inverter sets no advertising or tracking cookies. What runs in your browser when you visit, and how to clear it.",
+    "index": true,
+    "canonical": "/cookies/",
+    "navLabel": "Cookie Notice – Color Inverter",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "8052955d76f8f5add249acb5515b9a18db86ddd107a64c7b2e5b0fb727b65fe5",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:31edd247bd17c29e1bf6f4429090148e1fee08cd2fa7f722f7e8ac3eaa66c1fd",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  }
+],
+  "nav": [
+  {
+    "label": "Color Inverter",
+    "href": "/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#1a1c21",
+  "surface": "#24272e",
+  "text": "#f2f3f5",
+  "accent": "#38d5de",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "one full-width tool stage under the header; reading sections",
+  "navigationModel": "header: mark and name left, three look-alike links grouped b",
+  "heroComposition": "H1 alone above the tool card; the tool's own live result is",
+  "radiusFamily": "one family: 10px on controls and inputs, 16px on the tool ca",
+  "buttonGeometry": "flat cyan fill with dark ink label, 48px minimum height; pre",
+  "surfaceTreatment": "surfaces are fills one tone step from the graphite ground; n",
+  "backgroundTexture": "none — the ground stays one flat graphite; cyan appears only",
+  "dataDisplay": "results are images, not numbers: the inverted preview on a c",
+  "iconLanguage": "one recurring glyph: the paired circles mark — a filled dot",
+  "sectionSequence": [
+    "hero-tool",
+    "what-is",
+    "how-it-works-pairing-figure",
+    "why-here",
+    "closing-action",
+    "footer"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "the inverted preview fades in over 150ms when it lands, rest",
+    "the drop zone's border turns cyan while a file is dragged ov"
+  ],
+  "typeScale": 1.35,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 80,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#1a1c21",
+    "surface": "#24272e",
+    "text": "#f2f3f5",
+    "accent": "#38d5de",
+    "secondary": "#3866de",
+    "gradient": {
+      "angle": 180,
+      "from": "#1e3238",
+      "to": "#23545a"
+    },
+    "font": "'Atkinson Hyperlegible','Segoe UI',sans-serif",
+    "headingFont": "'Familjen Grotesk','Segoe UI',sans-serif"
+  },
+  "variantDefaults": {
+    "hero": "H1 alone above the tool; no eyebrow, badge, picture or parag",
+    "tool": "one bounded card, input side left and mirrored result right,",
+    "faq": "single-column questions that open to answers"
+  },
+  "aestheticDirection": "darkroom negative — graphite ground, cyan flip accent, posit",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.15,
+      "section": 1.2
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.6,
+      "distance": 0.5,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Every color has an opposite.",
+    "lede": "Drop an image and its color-negative appears instantly in your browser — nothing uploads, nothing waits."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "hero",
+        "variant": "one compact line that reads as the tool's title, nothing els",
+        "emphasis": "lead"
+      },
+      {
+        "type": "tool",
+        "variant": "one bounded full-width darkroom card: drop zone and primary",
+        "capability": "invert-colors"
+      },
+      {
+        "type": "prose",
+        "source": "what-is",
+        "emphasis": "normal"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "steps",
+                "variant": "three plainly numbered steps at text size",
+                "source": "how-it-works"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "media",
+                "variant": "the positive/negative pairs figure set at the column's width",
+                "source": "how-it-works"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "prose",
+        "source": "why-here"
+      },
+      {
+        "type": "actions",
+        "variant": "one closing action in the tool's own verb, linking back to t",
+        "source": "start"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-to-write"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-to-expect"
+                },
+                {
+                  "type": "prose",
+                  "source": "limits"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "what-we-collect"
+        },
+        {
+          "type": "prose",
+          "source": "analytics"
+        },
+        {
+          "type": "prose",
+          "source": "cookies"
+        },
+        {
+          "type": "prose",
+          "source": "retention-rights"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "acceptable-use"
+        },
+        {
+          "type": "prose",
+          "source": "warranty"
+        },
+        {
+          "type": "prose",
+          "source": "liability"
+        },
+        {
+          "type": "prose",
+          "source": "non-affiliation"
+        },
+        {
+          "type": "prose",
+          "source": "changes"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "cookie-policy"
+        },
+        {
+          "type": "prose",
+          "source": "withdrawal"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one compact line that reads as the tool's title, nothing els",
+          "emphasis": "lead"
+        },
+        {
+          "type": "tool",
+          "variant": "one bounded full-width darkroom card: drop zone and primary",
+          "capability": "invert-colors"
+        },
+        {
+          "type": "prose",
+          "source": "what-is",
+          "emphasis": "normal"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "three plainly numbered steps at text size",
+                  "source": "how-it-works"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "the positive/negative pairs figure set at the column's width",
+                  "source": "how-it-works"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "why-here"
+        },
+        {
+          "type": "actions",
+          "variant": "one closing action in the tool's own verb, linking back to t",
+          "source": "start"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [
+  {
+    "id": "invert-colors",
+    "title": "Invert image colors",
+    "summary": "Flip every pixel's RGB channels to 255 minus their value, entirely in the visitor's browser; alpha channels pass through untouched; the result is downloadable as PNG or copied to the clipboard.",
+    "operation": "file-transform",
+    "params": {
+      "targetMimeType": "image/png",
+      "targetExtension": "png",
+      "maxInputBytes": 52428800,
+      "acceptMimeTypes": [
+        "image/png",
+        "image/jpeg",
+        "image/webp",
+        "image/gif"
+      ]
+    },
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The image never leaves the visitor's browser; nothing is stored or sent to a server.",
+    "inputs": [
+      {
+        "id": "source",
+        "kind": "file",
+        "label": "Drop an image, paste, or choose a file",
+        "required": true,
+        "accept": [
+          "image/png",
+          "image/jpeg",
+          "image/webp",
+          "image/gif"
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "kind": "file",
+        "label": "Inverted image",
+        "downloadName": "{name}-inverted.png",
+        "mimeType": "image/png"
+      }
+    ],
+    "states": {
+      "idle": "Drop zone with a visible edge and a Choose image control beside the primary acti",
+      "working": "No separate processing screen: decoding happens in place with a brief inline dec",
+      "success": "Inverted result shown at full width in the mirrored pane on a checkerboard, with",
+      "error": "A field-side message naming what failed (unreadable file, format the browser cannot open) and keeping the visitor's inpu",
+      "empty": "No placeholder result before an input exists; the mirrored pane stays an open, labelled space"
+    },
+    "validation": [
+      {
+        "id": "is-image",
+        "rule": "The file must decode as PNG, JPEG, WebP or GIF in the visitor's browser",
+        "message": "That file did not open as an image. Try PNG, JPG, WebP or GIF."
+      }
+    ],
+    "limits": {
+      "maxInputBytes": 52428800,
+      "notes": "Bounded only by what the visitor's own device can decode; nothing uploads"
+    },
+    "telemetry": [
+      "task-start",
+      "task-complete",
+      "export"
+    ]
+  }
+],
+  "toolSpecs": [],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["file-transform"],"requiresAuth":false,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "ac5f5610f9459baded1590458671243b1a432b40348ee64070d0c9fe27261588",
+  "assetPlan": [],
+  "recipeCss": ":root{--background:#1a1c21;--surface:#24272e;--surface-alt:#2c3038;--text:#f2f3f5;--text-muted:#a9b0ba;--accent:#38d5de;--on-accent:#0e2a2e;--line:#3a3f47;--radius:10px;--radius-large:16px;font-family:'Atkinson Hyperlegible','Segoe UI',sans-serif}h1,h2,h3,.ss-hero-head{font-family:'Familjen Grotesk','Segoe UI',sans-serif;font-weight:600;letter-spacing:-0.01em}a{color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.ss-primary{background:var(--accent);color:var(--on-accent);border-radius:var(--radius);min-height:48px}.ss-primary:hover{filter:brightness(1.08)}.ss-primary:active{filter:brightness(0.92)}.ss-primary[aria-disabled='true']{opacity:.45}.ss-tool{background:var(--surface);border-radius:var(--radius-large)}.ss-drop{background:var(--surface-alt);border:2px dashed var(--line);border-radius:var(--radius)}.ss-drop.dragover{border-color:var(--accent)}input,select,textarea{background:var(--surface-alt);border:1px solid var(--line);border-radius:var(--radius);color:var(--text)}.checker{background-image:conic-gradient(#d7dade 25%,#f4f5f7 0 50%,#d7dade 0 75%,#f4f5f7 0);background-size:16px 16px}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "invert-colors"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;700&display=swap"],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Tool",
+    "links": [
+      {
+        "label": "Invert an image",
+        "href": "/"
+      }
+    ]
+  },
+  {
+    "title": "Trust",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookie Notice",
+        "href": "/cookies/"
+      }
+    ]
+  },
+  {
+    "title": "Reach us",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  }
+],
+  "footerNote": "An independent site run by its owner — no company behind it and no affiliation with the larger tool sites named on these pages. Your images never leave your browser."
+}
