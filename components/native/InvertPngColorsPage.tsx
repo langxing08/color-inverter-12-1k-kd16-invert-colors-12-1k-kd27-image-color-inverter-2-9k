@@ -1,0 +1,109 @@
+// The PNG variant of the inverter: the same tool as the home page, preset for
+// PNG files, first — then the sections in the content's own order, the
+// questions, and the page ending back at the tool. Copy renders as the
+// content file wrote it; only links to routes that exist become anchors.
+import type { ReactNode } from "react";
+
+import { Closing, Faq, HeroTool, Points, Section } from "../Layout";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { siteConfig } from "../../lib/site-config";
+import { InverterTool } from "./InverterTool";
+import { SamplePair } from "./SampleScene";
+import { uiStringsFor } from "../../lib/ui-strings";
+import contentRaw from "../../content/invert-png-colors.json";
+
+type ContentItem = { title?: string; body?: string };
+type VariantSection = {
+  id: string;
+  title: string;
+  body?: string;
+  items?: ContentItem[];
+};
+type VariantContent = {
+  h1: string;
+  heroText?: string;
+  sections: VariantSection[];
+  faq: { question: string; answer: string }[];
+  ctas: { label: string; href: string }[];
+};
+
+const content = contentRaw as unknown as VariantContent;
+
+/** Routes this site serves; anything else a body names stays plain text. */
+const SITE_LINK_PATTERN = /(\/privacy\/|homepage tool)/g;
+
+/** The copy's words as they are, with the site's own paths as links. */
+function withSiteLinks(text: string): ReactNode {
+  const parts: ReactNode[] = [];
+  let last = 0;
+  let key = 0;
+  let matched = false;
+  for (const match of text.matchAll(SITE_LINK_PATTERN)) {
+    matched = true;
+    const at = match.index ?? 0;
+    if (at > last) parts.push(text.slice(last, at));
+    parts.push(
+      <a key={key++} href={match[0] === "homepage tool" ? "/" : "/privacy/"}>
+        {match[0]}
+      </a>,
+    );
+    last = at + match[0].length;
+  }
+  if (!matched) return text;
+  if (last < text.length) parts.push(text.slice(last));
+  return parts;
+}
+
+export default function InvertPngColorsPage() {
+  const t = uiStringsFor();
+  const closing = content.sections.find((section) => section.id === "back-to-tool");
+  const bodySections = content.sections.filter((section) => section.id !== "back-to-tool");
+  const closingLabel = closing?.items?.[0]?.title ?? t.invert;
+  const closingLine = [closing?.body, closing?.items?.[0]?.body].filter(Boolean).join(" ");
+  return (
+    <>
+      <SiteHeader config={siteConfig} />
+      <main id="main">
+        <HeroTool
+          title={content.h1}
+          intro={content.heroText}
+          examples={
+            <SamplePair
+              labels={{ caption: t.sampleCaption, before: t.original, after: t.inverted, use: t.sampleTry }}
+            />
+          }
+        >
+          <InverterTool strings={t} />
+        </HeroTool>
+        {bodySections.map((section) => (
+          <Section key={section.id} id={section.id} title={section.title} lead={section.body ? withSiteLinks(section.body) : undefined}>
+            {section.items?.length ? (
+              <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
+            ) : null}
+          </Section>
+        ))}
+        {content.faq.length ? (
+          <Section id="faq" title={t.faqTitle}>
+            <Faq
+              items={content.faq.map((entry) => ({
+                question: entry.question,
+                answer: withSiteLinks(entry.answer),
+              }))}
+            />
+          </Section>
+        ) : null}
+        <Closing
+          id={closing?.id ?? "back-to-tool"}
+          title={closing?.title ?? "Invert Your PNG Now"}
+          line={closingLine}
+          action={
+            <a className="ss-primary" href="#tool">
+              {closingLabel}
+            </a>
+          }
+        />
+      </main>
+      <SiteFooter config={siteConfig} />
+    </>
+  );
+}

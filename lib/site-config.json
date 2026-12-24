@@ -154,12 +154,27 @@
       "copyContractRef": "copy:31edd247bd17c29e1bf6f4429090148e1fee08cd2fa7f722f7e8ac3eaa66c1fd",
       "verdict": "not_applicable",
       "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/invert-png-colors/",
+      "contentKey": "invert-png-colors",
+      "role": "tool_variant",
+      "title": "Invert PNG Colors Online – Free PNG Color Inverter",
+      "description": "Invert PNG colors online in your browser — transparency kept, nothing uploaded. Upload or paste a PNG, flip every pixel, and download the inverted image free.",
+      "index": true,
+      "navLabel": "Invert PNG colors",
+      "lastModified": "2026-12-24",
+      "canonical": "/invert-png-colors/"
     }
   ],
   "nav": [
     {
       "label": "Color Inverter",
       "href": "/"
+    },
+    {
+      "label": "Invert PNG colors",
+      "href": "/invert-png-colors/"
     },
     {
       "label": "Contact",
@@ -614,9 +629,13 @@
       "title": "Tool",
       "links": [
         {
-          "label": "Invert an image",
-          "href": "/"
-        }
+    "label": "Invert an image",
+    "href": "/"
+   },
+   {
+    "label": "Invert PNG colors",
+    "href": "/invert-png-colors/"
+   }
       ]
     },
     {

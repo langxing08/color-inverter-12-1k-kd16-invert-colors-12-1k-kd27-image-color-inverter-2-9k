@@ -1,7 +1,7 @@
 // The home page: the tool first — one compact line (the H1), the inverter,
 // the sample pair under it — then the sections in the content's own order,
 // the questions late, and the page ending back at the tool.
-import { Closing, Faq, HeroTool, Points, Section } from "../Layout";
+import { Closing, Faq, HeroTool, inline, Points, Section } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { siteConfig } from "../../lib/site-config";
 import { InverterTool } from "./InverterTool";
@@ -9,7 +9,7 @@ import { SamplePair, SwatchPairs } from "./SampleScene";
 import { uiStringsFor } from "../../lib/ui-strings";
 import contentRaw from "../../content/home.json";
 
-type ContentItem = { title?: string; text?: string };
+type ContentItem = { title?: string; body?: string };
 type HomeSection = {
   id: string;
   title: string;
@@ -67,7 +67,7 @@ export default function HomePage() {
                     <li key={index}>
                       <div>
                         <strong>{step.title}</strong>
-                        <span>{step.text}</span>
+                        <span>{inline(step.body)}</span>
                       </div>
                     </li>
                   ))}
@@ -77,7 +77,9 @@ export default function HomePage() {
           }
           return (
             <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
-              {section.items?.length ? <Points items={section.items} /> : null}
+              {section.items?.length ? (
+                <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
+              ) : null}
             </Section>
           );
         })}

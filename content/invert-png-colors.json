@@ -1,0 +1,74 @@
+{
+  "title": "Invert PNG Colors Online – Free PNG Color Inverter",
+  "description": "Invert PNG colors online in your browser — transparency kept, nothing uploaded. Upload or paste a PNG, flip every pixel, and download the inverted image free.",
+  "h1": "Invert PNG Colors Online",
+  "heroText": "Drop a PNG below (or paste a copied image with Ctrl+V), press invert, and every pixel flips to its opposite — white turns black, black turns white — with the inverted result shown beside the original. To invert png colors with transparency intact, this page's tool touches only the color channels and never the alpha channel.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "how-to",
+      "title": "How to Invert a PNG",
+      "body": "The tool on this page is preset for PNG files. Three steps, no settings to hunt for:",
+      "items": [
+        {
+          "title": "1. Add your PNG",
+          "body": "Drag it onto the tool, pick it from a file dialog, or paste an image you've copied with Ctrl+V."
+        },
+        {
+          "title": "2. Press invert",
+          "body": "Every pixel's red, green and blue values flip to their opposite, and the inverted image appears beside the original so you can compare."
+        },
+        {
+          "title": "3. Download",
+          "body": "Save the inverted PNG to your device, at the same resolution your file came in."
+        }
+      ]
+    },
+    {
+      "id": "format-notes",
+      "title": "Transparency Is Preserved",
+      "body": "PNG's defining trait is its alpha channel, and inversion has nothing to do with it. The tool flips only the red, green and blue channels of each pixel, so a transparent logo, icon or sticker comes out with its colors reversed and its transparent areas exactly as transparent as before. The tool loads with a sample PNG that has transparent regions, so you can press invert once and see that survive in the output before you use your own file."
+    },
+    {
+      "id": "privacy",
+      "title": "Your File Never Leaves Your Device",
+      "body": "The inversion runs locally in your browser through the canvas API — the image's bytes are not sent to any server, because this site has no image-upload channel at all. This page makes the same promise our privacy page makes, and the code matches it. If you want the full detail of what is and isn't collected, read the privacy policy at /privacy/."
+    },
+    {
+      "id": "download",
+      "title": "Free and Instant",
+      "body": "Download the inverted PNG the moment it's ready, at its original resolution, with no quality loss introduced by the inversion itself. Like the tool on the homepage, this page is free with no sign-in, and nothing here counts your files or caps how many you can flip in a day."
+    },
+    {
+      "id": "what-is",
+      "title": "What Color Inversion Does",
+      "body": "Color inversion replaces every pixel's color with its opposite: each of the red, green and blue channel values is subtracted from 255, so pure white (255, 255, 255) becomes pure black (0, 0, 0), and every shade in between lands on its complementary opposite. People reach for this on PNG files for a few recurring reasons: preparing light-mode assets for a dark interface without redrawing them, flipping a screenshot's palette so text and UI read differently, or recreating the look of a film negative. A PNG-specific inverter is the right pick whenever your image has transparency you need to keep — JPEG has no alpha channel, so a general converter can flatten or discard what a PNG tool preserves by design. For photos without transparency, our JPG page handles the same flip; for a full film-negative treatment of scanned negatives, the negative converter is the closer match."
+    },
+    {
+      "id": "back-to-tool",
+      "title": "Invert Your PNG Now",
+      "body": "The tool is at the top of this page, ready with a sample you can flip in one click. Scroll up, drop in your PNG or paste it with Ctrl+V, press invert, and download the result.",
+      "items": [
+        {
+          "title": "Invert a PNG",
+          "body": "Back to the tool above to invert png colors on your own file — no sign-in, no waiting."
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "Other Formats and Uses",
+      "body": "The same inverter covers other needs: invert the colors of a JPG at /invert-jpg-colors/, or turn scanned film negatives into positives at /photo-negative-converter/. And for anything else, the homepage tool at / accepts any image format your browser can open."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How are semi-transparent pixels handled when I invert png colors?",
+      "answer": "The same as fully transparent ones: untouched. Each pixel's alpha value stays exactly as it was, so a pixel that was 50% transparent before the flip is 50% transparent after it — only its red, green and blue values change. Soft edges, anti-aliased outlines and faded areas keep their original blending."
+    },
+    {
+      "question": "Does my PNG get uploaded anywhere?",
+      "answer": "No. The tool works entirely inside your browser using the canvas API, and the site has no image-upload channel for the file to travel through. Closing the tab clears the image from memory; nothing is stored on a server. The privacy page at /privacy/ spells out the full data policy."
+    }
+  ]
+}
