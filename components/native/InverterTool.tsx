@@ -279,7 +279,9 @@ export function InverterTool({ strings }: { strings: UiStrings }) {
           data-tool-primary=""
           onClick={() => {
             if (phase === "working") return;
-            if (file) void handleFile(file, isSample);
+            // The primary action is always a real customer run: it removes the
+            // sample mark so the state machine ends in success or error.
+            if (file) void handleFile(file, false);
             else void loadSample(false);
           }}
         >
