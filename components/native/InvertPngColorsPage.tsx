@@ -30,7 +30,7 @@ type VariantContent = {
 const content = contentRaw as unknown as VariantContent;
 
 /** Routes this site serves; anything else a body names stays plain text. */
-const SITE_LINK_PATTERN = /(\/privacy\/|homepage tool)/g;
+const SITE_LINK_PATTERN = /(\/privacy\/|homepage tool|PNG specification)/g;
 
 /** The copy's words as they are, with the site's own paths as links. */
 function withSiteLinks(text: string): ReactNode {
@@ -42,8 +42,18 @@ function withSiteLinks(text: string): ReactNode {
     matched = true;
     const at = match.index ?? 0;
     if (at > last) parts.push(text.slice(last, at));
+    const href =
+      match[0] === "homepage tool"
+        ? "/"
+        : match[0] === "PNG specification"
+          ? "https://www.w3.org/TR/PNG/"
+          : "/privacy/";
     parts.push(
-      <a key={key++} href={match[0] === "homepage tool" ? "/" : "/privacy/"}>
+      <a
+        key={key++}
+        href={href}
+        {...(href.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      >
         {match[0]}
       </a>,
     );

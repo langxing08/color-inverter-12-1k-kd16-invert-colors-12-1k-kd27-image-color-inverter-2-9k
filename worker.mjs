@@ -204,7 +204,6 @@ async function retainedStyle(request, response, env, ctx) {
 // a browser gets a redirect to the contact page, never raw JSON.
 
 const CONTACT_RATE_LIMIT = 5;
-const CONTACT_RATE_WINDOW = "-10 minutes";
 
 function contactJson(status, payload) {
   return new Response(JSON.stringify(payload), {
@@ -212,6 +211,23 @@ function contactJson(status, payload) {
     headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
   });
 }
+
+function contactHexId() {
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  return "msg_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function contactRateLimited(ip) {
+  const now = Date.now();
+  const recent = (contactRateByIp.get(ip) ?? []).filter((at) => now - at < 600000);
+  recent.push(now);
+  contactRateByIp.set(ip, recent);
+  if (contactRateByIp.size > 5000) contactRateByIp.clear();
+  return recent.length > CONTACT_RATE_LIMIT;
+}
+
+const contactRateByIp = new Map();
 
 export function contactInputFor(body) {
   const name = typeof body?.name === "string" ? body.name.trim() : "";
@@ -236,17 +252,17 @@ export async function contactResponse(request, env) {
   try { body = await request.json(); } catch { return contactJson(400, { error: "invalid_input" }); }
   const input = contactInputFor(body);
   if (!input) return contactJson(400, { error: "invalid_input" });
+  // The inbox contract's row: id "msg_" + 16 hex, the page path, the fields
+  // as one JSON payload, created_at ISO — what the owner's Studio inbox
+  // reads. The rate limit stays per-IP but lives in this isolate's memory:
+  // the table carries no ip column to count against.
   const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
+  if (contactRateLimited(ip)) return contactJson(429, { error: "rate_limited" });
+  const id = contactHexId();
   try {
-    const recent = await db
-      .prepare("SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE ip = ?1 AND created_at > datetime('now', ?2)")
-      .bind(ip, CONTACT_RATE_WINDOW)
-      .first();
-    if ((recent?.n ?? 0) >= CONTACT_RATE_LIMIT) return contactJson(429, { error: "rate_limited" });
-    const id = `cm_${crypto.randomUUID().replaceAll("-", "").slice(0, 10)}`;
     const inserted = await db
-      .prepare("INSERT INTO shipsite_contact_messages (id, name, email, message, ip) VALUES (?1, ?2, ?3, ?4, ?5)")
-      .bind(id, input.name, input.email, input.message, ip)
+      .prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?1, ?2, ?3, ?4)")
+      .bind(id, "/contact/", JSON.stringify({ name: input.name, email: input.email, message: input.message }), new Date().toISOString())
       .run();
     if (!inserted.success) return contactJson(503, { error: "contact_unavailable" });
     return contactJson(200, { ok: true, id });

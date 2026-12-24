@@ -23,6 +23,7 @@ type HomeContent = {
   sections: HomeSection[];
   faq: { question: string; answer: string }[];
   ctas: { label: string; href: string }[];
+  lastUpdated?: string;
 };
 
 const content = contentRaw as unknown as HomeContent;
@@ -47,6 +48,11 @@ export default function HomePage() {
         >
           <InverterTool strings={t} />
         </HeroTool>
+        {content.lastUpdated ? (
+          <p className="ci-updated">
+            {t.updated}: <time dateTime={content.lastUpdated}>{content.lastUpdated}</time>
+          </p>
+        ) : null}
         {bodySections.map((section) => {
           const steps = section.steps ?? [];
           if (steps.length) {
@@ -72,6 +78,18 @@ export default function HomePage() {
                     </li>
                   ))}
                 </ol>
+                <figure className="ci-media">
+                  <img
+                    src="/images/invert-pairs.png"
+                    alt="Decorative swatch pairs, each color shown beside its inverted counterpart"
+                    width={900}
+                    height={450}
+                    loading="lazy"
+                  />
+                  <figcaption>
+                    Original decorative artwork created for this site, dedicated to the public domain (CC0).
+                  </figcaption>
+                </figure>
               </Section>
             );
           }

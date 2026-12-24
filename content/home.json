@@ -2,6 +2,7 @@
   "title": "Color Inverter – Invert Image Colors Online for Free",
   "description": "Flip every color in an image to its opposite, right in your browser. A free color inverter for PNG, JPG and more — no upload, no sign-up, no limits.",
   "h1": "Color Inverter",
+  "lastUpdated": "2026-12-24",
   "heroText": "This free online tool is a color inverter: it flips every color in a picture to its opposite, entirely in your browser. Paste an image or drop a file, and the inverted result appears instantly — no sign-up, no upload required, no watermark — ready to download or copy.",
   "ctas": [
     {
@@ -56,7 +57,7 @@
     {
       "id": "why-here",
       "title": "Why use this one",
-      "body": "An inverter is a one-line job, and this page treats it that way: the tool is the whole screen, and nothing stands between you and the result.",
+      "body": "An inverter is a one-line job, and this page treats it that way: the tool is the whole screen, and nothing stands between you and the result. Unlike a server-side color inverter, this one flips the pixels on your own device, so the speed you see is your browser's own.",
       "items": [
         {
           "title": "No free-plan friction",
@@ -71,7 +72,7 @@
     {
       "id": "start",
       "title": "Ready when you are",
-      "body": "Scroll back to the tool above, drop in an image, and have your inverted copy in seconds."
+      "body": "Scroll back to the tool above, drop in an image, and have your inverted copy in seconds. The color inverter keeps the result at the file's original resolution, so what you download is ready to use as it is."
     }
   ],
   "faq": [

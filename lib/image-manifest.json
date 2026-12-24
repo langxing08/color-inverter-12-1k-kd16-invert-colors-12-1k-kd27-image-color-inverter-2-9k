@@ -1,1 +1,18 @@
-{}
+{
+  "/images/invert-pairs.png": {
+    "width": 900,
+    "height": 450,
+    "variants": [
+      {
+        "src": "/images/derived/invert-pairs.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/invert-pairs.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  }
+}

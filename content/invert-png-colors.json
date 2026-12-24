@@ -2,7 +2,7 @@
   "title": "Invert PNG Colors Online – Free PNG Color Inverter",
   "description": "Invert PNG colors online in your browser — transparency kept, nothing uploaded. Upload or paste a PNG, flip every pixel, and download the inverted image free.",
   "h1": "Invert PNG Colors Online",
-  "heroText": "Drop a PNG below (or paste a copied image with Ctrl+V), press invert, and every pixel flips to its opposite — white turns black, black turns white — with the inverted result shown beside the original. To invert png colors with transparency intact, this page's tool touches only the color channels and never the alpha channel.",
+  "heroText": "Every pixel flips to its opposite — white turns black, black turns white — with the inverted result shown beside the original. To invert png colors with transparency intact, this page's tool touches only the color channels and never the alpha channel.",
   "ctas": [],
   "sections": [
     {
@@ -27,7 +27,7 @@
     {
       "id": "format-notes",
       "title": "Transparency Is Preserved",
-      "body": "PNG's defining trait is its alpha channel, and inversion has nothing to do with it. The tool flips only the red, green and blue channels of each pixel, so a transparent logo, icon or sticker comes out with its colors reversed and its transparent areas exactly as transparent as before. The tool loads with a sample PNG that has transparent regions, so you can press invert once and see that survive in the output before you use your own file."
+      "body": "PNG's defining trait is its alpha channel — the PNG specification keeps a chunk's color data and its alpha sample separate — and inversion has nothing to do with it. The tool flips only the red, green and blue channels of each pixel, so a transparent logo, icon or sticker comes out with its colors reversed and its transparent areas exactly as transparent as before. The tool loads with a sample PNG that has transparent regions, so you can press invert once and see that survive in the output before you use your own file."
     },
     {
       "id": "privacy",

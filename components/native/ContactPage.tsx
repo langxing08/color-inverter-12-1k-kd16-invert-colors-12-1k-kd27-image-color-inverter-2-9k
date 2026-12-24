@@ -8,7 +8,7 @@ import { ContactForm } from "./ContactForm";
 import { uiStringsFor } from "../../lib/ui-strings";
 import contentRaw from "../../content/contact.json";
 
-type ContactSection = { id: string; title: string; body?: string; items?: { title?: string; text?: string }[] };
+type ContactSection = { id: string; title: string; body?: string; items?: { title?: string; body?: string }[] };
 type ContactContent = { h1: string; heroText?: string; sections: ContactSection[] };
 
 const content = contentRaw as unknown as ContactContent;
@@ -43,7 +43,7 @@ export default function ContactPage() {
                 <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`}>
                   <h2 id={`${section.id}-title`}>{section.title}</h2>
                   <Prose body={section.body} />
-                  {section.items?.length ? <Points items={section.items} /> : null}
+                  {section.items?.length ? <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} /> : null}
                 </section>
               ))}
             </div>

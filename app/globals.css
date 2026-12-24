@@ -592,3 +592,43 @@ main
   inline-size: auto;
   margin-inline: 0;
 }
+
+/* Reading measure: the kit caps section leads at --ss-lead (880px) and flow
+   prose at --ss-measure (80ch) — both run past 75 characters a line, so body
+   copy reads at ~89. Cap the prose widths at 68 characters of their own size
+   (45–75) on every page; headings and the tool keep the kit's widths. */
+main .ss-head {
+  max-inline-size: min(var(--ss-lead), 68ch);
+}
+
+main .ss-flow > :where(p, ul, ol, dl, blockquote) {
+  max-inline-size: min(var(--ss-measure), 68ch);
+}
+
+/* The page's last-updated line, under the hero. */
+main > .ci-updated {
+  margin: 0 auto var(--space-s-m);
+  max-inline-size: 68ch;
+  text-align: center;
+  font-size: 0.9rem;
+  color: color-mix(in srgb, currentColor 62%, transparent);
+}
+
+/* The how-it-works decorative figure. */
+.ci-media {
+  margin: var(--space-s-m) 0 0;
+  max-inline-size: 68ch;
+}
+
+.ci-media img {
+  display: block;
+  inline-size: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.ci-media figcaption {
+  margin-block-start: var(--space-2xs-xs);
+  font-size: 0.9rem;
+  color: color-mix(in srgb, currentColor 62%, transparent);
+}
