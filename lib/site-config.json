@@ -131,11 +131,11 @@
   {
     "path": "/cookies/",
     "contentKey": "cookies",
-    "title": "Cookie Notice – Color Inverter",
+    "title": "Cookie Policy — Color Inverter",
     "description": "Color Inverter sets no advertising or tracking cookies. What runs in your browser when you visit, and how to clear it.",
     "index": true,
     "canonical": "/cookies/",
-    "navLabel": "Cookie Notice – Color Inverter",
+    "navLabel": "Cookie Policy — Color Inverter",
     "routeArchetype": "legal",
     "indexPolicy": "index",
     "publicExposure": true,
@@ -157,11 +157,23 @@
   }
 ],
   "nav": [
-  {
-    "label": "Color Inverter",
-    "href": "/"
-  }
-],
+    {
+      "label": "Color Inverter",
+      "href": "/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
+    },
+    {
+      "label": "Privacy",
+      "href": "/privacy/"
+    },
+    {
+      "label": "Terms",
+      "href": "/terms/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
@@ -607,7 +619,7 @@
         "href": "/terms/"
       },
       {
-        "label": "Cookie Notice",
+        "label": "Cookie Policy",
         "href": "/cookies/"
       }
     ]

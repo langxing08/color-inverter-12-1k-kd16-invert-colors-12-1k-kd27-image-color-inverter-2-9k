@@ -1,0 +1,142 @@
+"use client";
+// The tool's sample, drawn in code: one flat-color scene rendered as SVG for
+// the page's sample pair and as canvas pixels for the real run, so what the
+// page shows as "sample" and what the pipeline produces from "Try a sample"
+// are the same shapes and colors. Inversion is the same math the tool runs:
+// 255 minus the value, channel by channel, alpha untouched.
+
+export const SAMPLE_W = 320;
+export const SAMPLE_H = 200;
+
+export const SCENE = {
+  sky: "#4d9fdb",
+  sun: "#ffd23f",
+  hillFar: "#3e8f5a",
+  hillNear: "#2e6b44",
+  ground: "#79b356",
+  wall: "#e8e2d6",
+  roof: "#b5442e",
+  trunk: "#6b4a2e",
+  crown: "#2f7a4f",
+  door: "#4a3a2a",
+} as const;
+
+type SceneColors = Record<keyof typeof SCENE, string>;
+
+export function invertHex(hex: string): string {
+  const value = hex.replace("#", "");
+  const channels = [0, 2, 4].map((at) => 255 - parseInt(value.slice(at, at + 2), 16));
+  return `#${channels.map((c) => c.toString(16).padStart(2, "0")).join("")}`;
+}
+
+export function invertedScene(): SceneColors {
+  const out = {} as SceneColors;
+  for (const key of Object.keys(SCENE) as Array<keyof typeof SCENE>) out[key] = invertHex(SCENE[key]);
+  return out;
+}
+
+/** The scene as canvas drawing commands, at `scale` (2 → 640×400 sample file). */
+export function drawScene(ctx: CanvasRenderingContext2D, scale = 1): void {
+  const c = SCENE;
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  ctx.fillStyle = c.sky;
+  ctx.fillRect(0, 0, SAMPLE_W, 110);
+  ctx.fillStyle = c.sun;
+  ctx.beginPath();
+  ctx.arc(250, 58, 26, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = c.hillFar;
+  ctx.beginPath();
+  ctx.ellipse(90, 122, 122, 50, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = c.hillNear;
+  ctx.beginPath();
+  ctx.ellipse(240, 152, 150, 60, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = c.ground;
+  ctx.fillRect(0, 150, SAMPLE_W, 50);
+  ctx.fillStyle = c.wall;
+  ctx.fillRect(52, 104, 64, 46);
+  ctx.fillStyle = c.roof;
+  ctx.beginPath();
+  ctx.moveTo(42, 104);
+  ctx.lineTo(84, 72);
+  ctx.lineTo(126, 104);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = c.door;
+  ctx.fillRect(76, 122, 16, 28);
+  ctx.fillStyle = c.trunk;
+  ctx.fillRect(200, 118, 10, 34);
+  ctx.fillStyle = c.crown;
+  ctx.beginPath();
+  ctx.arc(205, 106, 21, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+/** The same scene as SVG, normal or inverted, for the page's sample pair. */
+export function SampleSceneSvg({ inverted = false, label }: { inverted?: boolean; label: string }) {
+  const c = (inverted ? invertedScene() : SCENE) as SceneColors;
+  return (
+    <svg viewBox={`0 0 ${SAMPLE_W} ${SAMPLE_H}`} role="img" aria-label={label}>
+      <rect x="0" y="0" width={SAMPLE_W} height="110" fill={c.sky} />
+      <circle cx="250" cy="58" r="26" fill={c.sun} />
+      <ellipse cx="90" cy="122" rx="122" ry="50" fill={c.hillFar} />
+      <ellipse cx="240" cy="152" rx="150" ry="60" fill={c.hillNear} />
+      <rect x="0" y="150" width={SAMPLE_W} height="50" fill={c.ground} />
+      <rect x="52" y="104" width="64" height="46" fill={c.wall} />
+      <path d="M42 104 L84 72 L126 104 Z" fill={c.roof} />
+      <rect x="76" y="122" width="16" height="28" fill={c.door} />
+      <rect x="200" y="118" width="10" height="34" fill={c.trunk} />
+      <circle cx="205" cy="106" r="21" fill={c.crown} />
+    </svg>
+  );
+}
+
+/** Six colors and their exact opposites: the how-it-works figure, drawn from real inversions. */
+const PAIRS = ["#ffffff", "#38d5de", "#3866de", "#ffd23f", "#ff7a1a", "#34c759"];
+
+export function SwatchPairs({ label }: { label: string }) {
+  return (
+    <svg viewBox="0 0 320 112" role="img" aria-label={label}>
+      {PAIRS.map((color, index) => {
+        const x = 8 + index * 52;
+        return (
+          <g key={color}>
+            <rect x={x} y={8} width={44} height={44} rx={9} fill={color} />
+            <rect x={x} y={60} width={44} height={44} rx={9} fill={invertHex(color)} />
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+/** The sample pair under the tool: original beside inverted, and a way to try that exact sample. */
+export function SamplePair({
+  labels,
+}: {
+  labels: { caption: string; before: string; after: string; use: string };
+}) {
+  const use = () => window.dispatchEvent(new CustomEvent("ci:sample"));
+  return (
+    <div className="ci-sample" data-shipsite-sample="">
+      <p className="ci-sample-note">{labels.caption}</p>
+      <div className="ci-sample-grid">
+        <figure className="ci-sample-fig">
+          <SampleSceneSvg label={labels.before} />
+          <figcaption>{labels.before}</figcaption>
+        </figure>
+        <figure className="ci-sample-fig">
+          <SampleSceneSvg inverted label={labels.after} />
+          <figcaption>{labels.after}</figcaption>
+        </figure>
+      </div>
+      <div>
+        <button type="button" className="ss-secondary" onClick={use}>
+          {labels.use}
+        </button>
+      </div>
+    </div>
+  );
+}

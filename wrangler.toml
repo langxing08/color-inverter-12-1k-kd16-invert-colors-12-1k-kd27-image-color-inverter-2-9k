@@ -26,6 +26,14 @@ SHIPSITE_ENVIRONMENT = "production"
 name = "color-inverter-12-1k-kd16-invert-colors-1-preview"
 workers_dev = true
 
+# The site's own D1: contact messages for the owner's Studio inbox.
+# Preview and production point at separate databases so QA data never mixes
+# with real messages.
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "color-inverter-db-preview"
+database_id = "35aa7f47-2dcb-4085-9747-0f8e1beeeaf9"
+
 [env.preview.assets]
 directory = "dist"
 binding = "ASSETS"
@@ -45,6 +53,13 @@ SHIPSITE_ENVIRONMENT = "preview"
 [env.production]
 name = "color-inverter-12-1k-kd16-invert-colors-1"
 workers_dev = true
+
+# The site's own D1: contact messages for the owner's Studio inbox.
+# Separate from the preview database (see env.preview.d1_databases).
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "color-inverter-db-production"
+database_id = "944f42c0-8db0-4a7b-9a7b-71250190332f"
 
 [env.production.assets]
 directory = "dist"

@@ -1,28 +1,25 @@
 {
-  "title": "Cookie Notice – Color Inverter",
-  "description": "Color Inverter sets no advertising or tracking cookies. What runs in your browser when you visit, and how to clear it.",
-  "h1": "Cookies",
-  "heroText": "",
+  "title": "Cookie Policy — Color Inverter",
+  "description": "Cookie Policy for Color Inverter: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Color Inverter. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "cookie-policy",
-      "title": "What this site stores",
-      "body": "No advertising cookies, no tracking cookies, no consent banner — because there is nothing to consent to. Only the storage a web page needs to function at all, and the aggregate, cookie-free counts described in the [privacy policy](/privacy/)."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "withdrawal",
-      "title": "Withdrawing what little there is",
-      "body": "Clearing this site's cookies in your browser settings removes everything the site could have placed. Since the tool stores no images and no identifiers, clearing changes nothing about your results."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Cookie Notice",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Color Inverter"
-    }
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-24"
   }
 }

@@ -1,0 +1,102 @@
+// The home page: the tool first — one compact line (the H1), the inverter,
+// the sample pair under it — then the sections in the content's own order,
+// the questions late, and the page ending back at the tool.
+import { Closing, Faq, HeroTool, Points, Section } from "../Layout";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { InverterTool } from "./InverterTool";
+import { SamplePair, SwatchPairs } from "./SampleScene";
+import { uiStringsFor } from "../../lib/ui-strings";
+import contentRaw from "../../content/home.json";
+
+type ContentItem = { title?: string; text?: string };
+type HomeSection = {
+  id: string;
+  title: string;
+  body?: string;
+  items?: ContentItem[];
+  steps?: ContentItem[];
+};
+type HomeContent = {
+  h1: string;
+  heroText?: string;
+  sections: HomeSection[];
+  faq: { question: string; answer: string }[];
+  ctas: { label: string; href: string }[];
+};
+
+const content = contentRaw as unknown as HomeContent;
+
+export default function HomePage() {
+  const t = uiStringsFor();
+  const closing = content.sections[content.sections.length - 1];
+  const bodySections = content.sections.slice(0, -1);
+  const closingLabel = content.ctas[0]?.label ?? t.invert;
+  return (
+    <>
+      <SiteHeader path="/" />
+      <main id="main">
+        <HeroTool
+          title={content.h1}
+          intro={content.heroText}
+          examples={
+            <SamplePair
+              labels={{ caption: t.sampleCaption, before: t.original, after: t.inverted, use: t.sampleTry }}
+            />
+          }
+        >
+          <InverterTool strings={t} />
+        </HeroTool>
+        {bodySections.map((section) => {
+          const steps = section.steps ?? [];
+          if (steps.length) {
+            return (
+              <Section
+                key={section.id}
+                id={section.id}
+                title={section.title}
+                aside={
+                  <figure className="ci-pairs">
+                    <SwatchPairs label={t.pairsCaption} />
+                    <figcaption>{t.pairsCaption}</figcaption>
+                  </figure>
+                }
+              >
+                <ol className="ci-steps">
+                  {steps.map((step, index) => (
+                    <li key={index}>
+                      <div>
+                        <strong>{step.title}</strong>
+                        <span>{step.text}</span>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </Section>
+            );
+          }
+          return (
+            <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+              {section.items?.length ? <Points items={section.items} /> : null}
+            </Section>
+          );
+        })}
+        {content.faq.length ? (
+          <Section id="faq" title={t.faqTitle}>
+            <Faq items={content.faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />
+          </Section>
+        ) : null}
+        <Closing
+          id={closing.id}
+          title={closing.title}
+          line={closing.body}
+          action={
+            <a className="ss-primary" href="#tool">
+              {closingLabel}
+            </a>
+          }
+        />
+      </main>
+      <SiteFooter />
+    </>
+  );
+}

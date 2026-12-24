@@ -1,45 +1,570 @@
-@import "tailwindcss";
-@import "./frame-theme.css";
+/* Color Inverter's own look, written on the kit's geometry (app/frame.css).
+   Graphite ground, one cyan accent, the paired-circles motif, the checker
+   behind inverted results. The design recipe (components/native/recipe-styles.ts)
+   carries the palette, fonts and control base; this sheet carries the page
+   looks: the tool's internals, the sample pair, the pairs figure, the steps,
+   the contact form and the legal pages. */
 
-/* This site's stylesheet. It is the site's own file: its engineer writes the
-   look here (the :root colour, font, radius and motion values, the base
-   styles, anything else). The geometry is the platform's: app/frame.css
-   (imported first, by app/layout.tsx and components/Layout.tsx) sets the
-   page's lines, the spacing and type scale and the control sizes, and the
-   line above adds its names beside Tailwind's own (p-group, gap-related,
-   text-2, max-w-content; app/frame-theme.css lists them). The block below names Tailwind colour and
-   radius utilities after the site's CSS variables (bg-accent → var(--accent),
-   rounded-control → var(--radius-control), …); a variable the site does not
-   define paints nothing. Rename, extend or delete it as the design needs. */
-@theme inline {
-  --color-background: var(--background);
-  --color-surface: var(--surface);
-  --color-surface-alt: var(--surface-alt);
-  --color-foreground: var(--text);
-  --color-muted: var(--text-muted);
-  --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --color-on-accent: var(--on-accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-accent-line: var(--accent-line);
-  --color-secondary: var(--secondary);
-  --color-secondary-ink: var(--secondary-ink);
-  --color-secondary-soft: var(--secondary-soft);
-  --color-secondary-line: var(--secondary-line);
-  --color-ok: var(--ok);
-  --color-warn: var(--warn);
-  --color-bad: var(--bad);
-  --color-ok-ink: var(--ok-ink);
-  --color-warn-ink: var(--warn-ink);
-  --color-bad-ink: var(--bad-ink);
-  --color-ok-soft: var(--ok-soft);
-  --color-warn-soft: var(--warn-soft);
-  --color-bad-soft: var(--bad-soft);
-  --color-ok-line: var(--ok-line);
-  --color-warn-line: var(--warn-line);
-  --color-bad-line: var(--bad-line);
+:root {
+  --ci-ink: #f2f3f5;
+  --ci-muted: #a9b0ba;
+  --ci-ground: #1a1c21;
+  --ci-surface: #24272e;
+  --ci-surface-2: #2c3038;
+  --ci-line: #3a3f47;
+  --ci-accent: #38d5de;
+  --ci-accent-ink: #0e2a2e;
+  --ci-radius: 10px;
+  --ci-radius-lg: 16px;
+  --ci-checker: repeating-conic-gradient(#2e323a 0% 25%, #262a31 0% 50%) 0 0 / 20px 20px;
+}
 
-  --radius-panel: var(--radius);
-  --radius-control: var(--radius-control);
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--background, var(--ci-ground));
+  color: var(--text, var(--ci-ink));
+}
+
+h1,
+h2,
+h3,
+.ss-brand-name,
+summary {
+  letter-spacing: -0.012em;
+}
+
+/* ---- skip link ---- */
+.ss-skip {
+  position: absolute;
+  left: -1000px;
+  top: 10px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: var(--radius, var(--ci-radius));
+  background: var(--accent, var(--ci-accent));
+  color: var(--on-accent, var(--ci-accent-ink));
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ss-skip:focus {
+  left: 10px;
+}
+
+/* ---- control states (the recipe owns the base look; this owns the states) ---- */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+.ss-file:focus-within,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent, var(--ci-accent));
+  outline-offset: 2px;
+}
+
+button.ss-primary:hover,
+a.ss-primary:hover {
+  filter: brightness(1.08);
+}
+
+button.ss-primary:active,
+a.ss-primary:active {
+  filter: brightness(0.92);
+}
+
+button.ss-primary[aria-disabled="true"],
+button.ss-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: none;
+}
+
+button.ss-secondary:hover {
+  border-color: var(--text-muted, var(--ci-muted));
+  color: var(--text, var(--ci-ink));
+}
+
+button.ss-secondary:active {
+  transform: translateY(1px);
+}
+
+a.ss-primary {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* the drop zone while a file hovers over it */
+.ss-drop[data-over],
+.ss-drop.dragover {
+  border-color: var(--accent, var(--ci-accent));
+}
+
+/* ---- the inverter tool ---- */
+.ci-input {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.ss-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.ci-zone {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  text-align: center;
+  padding: 18px 14px 14px;
+}
+
+.ci-mark {
+  color: var(--accent, var(--ci-accent));
+}
+
+.ci-drop-title {
+  margin: 2px 0 0;
+  font-weight: 700;
+  font-size: 1.02rem;
+}
+
+.ci-drop-hint {
+  margin: 0;
+  max-width: 36ch;
+  color: var(--text-muted, var(--ci-muted));
+  font-size: 0.92rem;
+}
+
+.ci-have {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ci-preview {
+  width: 100%;
+  max-height: 190px;
+  object-fit: contain;
+  border-radius: var(--radius, var(--ci-radius));
+  border: 1px solid var(--line, var(--ci-line));
+  background: var(--surface-alt, var(--ci-surface-2));
+}
+
+.ci-file {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  align-items: baseline;
+  margin: 0;
+  min-width: 0;
+  color: var(--text-muted, var(--ci-muted));
+  font-size: 0.92rem;
+}
+
+.ci-file-name {
+  color: var(--text, var(--ci-ink));
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.ci-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.ci-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.ci-error {
+  margin: 2px 0 0;
+  padding: 10px 14px;
+  border-radius: var(--radius, var(--ci-radius));
+  border: 1px solid #e26d5a;
+  background: rgba(226, 109, 90, 0.12);
+  color: #ffd9d2;
+}
+
+.ci-empty {
+  margin: 0;
+  min-height: 230px;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  text-align: center;
+  border: 1px dashed var(--line, var(--ci-line));
+  border-radius: var(--radius-large, var(--ci-radius-lg));
+  color: var(--text-muted, var(--ci-muted));
+}
+
+.ci-working {
+  margin: 0;
+  min-height: 230px;
+  display: grid;
+  place-items: center;
+  color: var(--text-muted, var(--ci-muted));
+}
+
+.ci-result {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.ci-checker {
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  border: 1px solid var(--accent, var(--ci-accent));
+  border-radius: var(--radius-large, var(--ci-radius-lg));
+  background: var(--ci-checker);
+  animation: ci-arrive 0.18s ease-out;
+}
+
+.ci-checker img {
+  display: block;
+  max-width: 100%;
+  max-height: 300px;
+  width: auto;
+  height: auto;
+}
+
+@keyframes ci-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ci-checker {
+    animation: none;
+  }
+}
+
+.ci-meta {
+  color: var(--text-muted, var(--ci-muted));
+  font-size: 0.9rem;
+}
+
+.ci-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+/* ---- sample pair (below the tool) ---- */
+.ci-sample {
+  display: grid;
+  gap: 12px;
+}
+
+.ci-sample-note {
+  margin: 0;
+  color: var(--text-muted, var(--ci-muted));
+  font-size: 0.92rem;
+}
+
+.ci-sample-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.ci-sample-fig {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ci-sample-fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius, var(--ci-radius));
+}
+
+.ci-sample-fig figcaption {
+  color: var(--text-muted, var(--ci-muted));
+  font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+  .ci-sample-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- positive / negative pairs figure ---- */
+.ci-pairs {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.ci-pairs svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius, var(--ci-radius));
+}
+
+.ci-pairs figcaption {
+  color: var(--text-muted, var(--ci-muted));
+  font-size: 0.9rem;
+}
+
+/* ---- numbered steps ---- */
+.ci-steps {
+  list-style: none;
+  counter-reset: step;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.ci-steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.ci-steps li::before {
+  content: counter(step);
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line, var(--ci-line));
+  background: var(--surface-alt, var(--ci-surface-2));
+  font-weight: 700;
+}
+
+.ci-steps strong {
+  display: block;
+}
+
+.ci-steps span {
+  color: var(--text-muted, var(--ci-muted));
+}
+
+/* ---- contact page ---- */
+.ci-page-title {
+  margin: 24px 0 8px;
+  font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+  line-height: 1.15;
+}
+
+.ci-contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, 24rem);
+  gap: 48px;
+  margin-top: 10px;
+  align-items: start;
+}
+
+.ci-contact-col {
+  display: grid;
+  gap: 26px;
+  align-content: start;
+  min-width: 0;
+}
+
+.ci-contact-col h2 {
+  margin: 0 0 8px;
+  font-size: 1.3rem;
+}
+
+.ci-contact-col p {
+  margin: 0 0 10px;
+  max-width: 68ch;
+}
+
+@media (max-width: 860px) {
+  .ci-contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ci-form {
+  display: grid;
+  gap: 14px;
+  margin-top: 6px;
+  padding: 18px;
+  border: 1px solid var(--line, var(--ci-line));
+  border-radius: var(--radius-large, var(--ci-radius-lg));
+  background: var(--surface, var(--ci-surface));
+}
+
+.ci-form label {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.ci-form input,
+.ci-form textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line, var(--ci-line));
+  border-radius: var(--radius, var(--ci-radius));
+  background: var(--surface-alt, var(--ci-surface-2));
+  color: var(--text, var(--ci-ink));
+  font: inherit;
+}
+
+.ci-form textarea {
+  min-height: 132px;
+  resize: vertical;
+}
+
+.ci-form input:focus-visible,
+.ci-form textarea:focus-visible {
+  border-color: var(--accent, var(--ci-accent));
+}
+
+.ci-form-status {
+  margin: 0;
+  min-height: 1.2em;
+  color: var(--text-muted, var(--ci-muted));
+}
+
+/* ---- legal pages ---- */
+.ci-legal-lede {
+  max-width: 70ch;
+  color: var(--text-muted, var(--ci-muted));
+  font-size: 1.05rem;
+}
+
+.ci-legal-date {
+  margin: 4px 0 0;
+  color: var(--text-muted, var(--ci-muted));
+  font-size: 0.95rem;
+}
+
+/* ---- footer ---- */
+.ci-footer-col h2 {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+  color: var(--text-muted, var(--ci-muted));
+}
+
+.ci-footer-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.ci-footer-col a {
+  color: var(--text, var(--ci-ink));
+}
+
+/* ---- reading refinements ---- */
+
+/* Form fields carry their own visible edge at 3:1 against the surface
+   they sit on (WCAG 1.4.11); the palette line is too close to it. */
+.ci-form input,
+.ci-form textarea {
+  border-color: #79818d;
+}
+
+/* The index rail's label reads as its own words, not as tracked caps. */
+main .ss-index-label {
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* The page-head container sits directly under main. Main is already the
+   kit's lines grid — its direct children land in the feature column — but
+   the base .ss-container sizing still applies to it, centring a 1128px
+   head inside the 1200px column: a second 36px gutter beside the grid's
+   own, so the h1 started at x=156 where the sections and the footer start
+   at x=120. The kit resets this only under .ss-lines; mirror that reset
+   for main's own head containers. */
+main > .ss-container {
+  inline-size: auto;
+  margin-inline: 0;
+}
+
+/* The kit gives a long read (three or more reading sections, frame.css:552)
+   one uniform container: the measure beside the index rail, every heading on
+   the feature line. A two-section notice misses that rule and then reads
+   ragged — its short section centered in the measure, its briefer one in the
+   kit's title-beside-text grid. Legal pages share one document look whatever
+   their length, so give main.ci-legal the same container treatment the long
+   policies get, whatever their section count. */
+@media (min-width: 64rem) {
+  main.ci-legal .ss-section[data-reading] > .ss-container {
+    grid-column: feature;
+    inline-size: auto;
+    margin-inline: 0;
+    display: grid;
+    grid-template-columns: minmax(0, var(--ss-measure)) minmax(16rem, 1fr);
+    column-gap: var(--space-l-xl);
+    row-gap: var(--ss-group);
+    align-content: start;
+  }
+
+  main.ci-legal .ss-section[data-reading] > .ss-container > * {
+    grid-column: 1;
+  }
+}
+
+/* The chrome answers the pointer like the rest of the kit: an underline
+   on hover and focus, the current page in the accent. */
+header nav a:hover,
+header nav a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+header nav a[aria-current="page"] {
+  color: var(--ci-accent);
+}
+
+footer a:hover,
+footer a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Questions separate by space, not by hairline rules (the system's own
+   seam between parts is a tone step or a scale, never a line). */
+main .ss-faq {
+  border-block-start: 0;
+}
+
+main .ss-faq-item {
+  border-block-end: 0;
 }

@@ -81,7 +81,7 @@
     },
     {
       "question": "Does my image get uploaded anywhere?",
-      "answer": "No. The tool reads the pixels and flips them inside your own browser, so the image never leaves your device and nothing is stored on a server. The site also sets no tracking or advertising cookies — the cookie notice explains exactly what runs when you visit."
+      "answer": "No. The tool reads the pixels and flips them inside your own browser, so the image never leaves your device and nothing is stored on a server. The site also sets no tracking or advertising cookies — the cookie policy explains exactly what runs when you visit."
     },
     {
       "question": "Is the tool really free, with no limits?",

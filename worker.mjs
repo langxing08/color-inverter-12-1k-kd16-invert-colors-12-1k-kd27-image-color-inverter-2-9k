@@ -196,12 +196,157 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+// ----- The site's own API: the contact form -----
+// POST /api/_site/contact validates, rate-limits (5 accepted messages per
+// IP in 10 minutes) and stores the message in D1 for the owner's Studio
+// inbox (backend contract: shipsite_contact_messages). Failures answer as
+// JSON the form's status line can show; a visitor who opens the address in
+// a browser gets a redirect to the contact page, never raw JSON.
+
+const CONTACT_RATE_LIMIT = 5;
+const CONTACT_RATE_WINDOW = "-10 minutes";
+
+function contactJson(status, payload) {
+  return new Response(JSON.stringify(payload), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+  });
+}
+
+export function contactInputFor(body) {
+  const name = typeof body?.name === "string" ? body.name.trim() : "";
+  const email = typeof body?.email === "string" ? body.email.trim() : "";
+  const message = typeof body?.message === "string" ? body.message.trim() : "";
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  if (!name || name.length > 120 || !emailOk || email.length > 200 || !message || message.length > 4000) return null;
+  return { name, email, message };
+}
+
+export async function contactResponse(request, env) {
+  const url = new URL(request.url);
+  if (url.pathname !== "/api/_site/contact") return null;
+  if (request.method === "GET" || request.method === "HEAD") {
+    // Literal same-site path (never derived from request data).
+    return Response.redirect(new URL("/contact/", url.origin).toString(), 308);
+  }
+  if (request.method !== "POST") return contactJson(405, { error: "method_not_allowed" });
+  const db = env.DB;
+  if (!db) return contactJson(503, { error: "contact_unavailable" });
+  let body;
+  try { body = await request.json(); } catch { return contactJson(400, { error: "invalid_input" }); }
+  const input = contactInputFor(body);
+  if (!input) return contactJson(400, { error: "invalid_input" });
+  const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
+  try {
+    const recent = await db
+      .prepare("SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE ip = ?1 AND created_at > datetime('now', ?2)")
+      .bind(ip, CONTACT_RATE_WINDOW)
+      .first();
+    if ((recent?.n ?? 0) >= CONTACT_RATE_LIMIT) return contactJson(429, { error: "rate_limited" });
+    const id = `cm_${crypto.randomUUID().replaceAll("-", "").slice(0, 10)}`;
+    const inserted = await db
+      .prepare("INSERT INTO shipsite_contact_messages (id, name, email, message, ip) VALUES (?1, ?2, ?3, ?4, ?5)")
+      .bind(id, input.name, input.email, input.message, ip)
+      .run();
+    if (!inserted.success) return contactJson(503, { error: "contact_unavailable" });
+    return contactJson(200, { ok: true, id });
+  } catch {
+    return contactJson(503, { error: "contact_unavailable" });
+  }
+}
+
+// ----- The layout kit's aggregate event intake -----
+// The kit's SiteEvents posts {name, path, props, sid} from every page, and
+// the Worker keeps the anonymous count in D1 (shipsite_events): those rows
+// are the owner's funnel that QA and the data view read. Payment-funnel
+// names are refused with 400 — only the Worker's own payment code may write
+// those, with evs_ ids, never a browser post. A visitor who opens the
+// address gets a redirect to a page, never raw JSON or an error.
+const RESERVED_EVENT_NAMES = new Set([
+  "checkout_started", "checkout_completed", "purchase", "refund",
+  "paid_task", "checkout_error", "checkout_expired", "payment_failed",
+]);
+const EVENT_NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
+const EVENT_SID_RE = /^[0-9a-f]{16}$/;
+const eventRateByIp = new Map();
+
+function eventHexId() {
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  return "evt_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function eventRateLimited(ip) {
+  const now = Date.now();
+  const recent = (eventRateByIp.get(ip) ?? []).filter((t) => now - t < 60000);
+  recent.push(now);
+  eventRateByIp.set(ip, recent);
+  if (eventRateByIp.size > 5000) eventRateByIp.clear();
+  return recent.length > 60;
+}
+
+export async function eventsResponse(request, env) {
+  const url = new URL(request.url);
+  if (url.pathname !== "/api/_site/events") return null;
+  if (request.method === "POST") {
+    let body;
+    try {
+      const raw = await request.text();
+      if (raw.length > 8192) return contactJson(400, { error: "event_too_large" });
+      body = JSON.parse(raw);
+    } catch {
+      return contactJson(400, { error: "event_bad_json" });
+    }
+    const name = typeof body?.name === "string" ? body.name : "";
+    if (!EVENT_NAME_RE.test(name)) return contactJson(400, { error: "event_bad_name" });
+    if (RESERVED_EVENT_NAMES.has(name)) return contactJson(400, { error: "event_reserved_name" });
+    const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
+    if (eventRateLimited(ip)) return contactJson(429, { error: "event_rate_limited" });
+    const path = typeof body?.path === "string" ? body.path.slice(0, 200) : "";
+    const propsIn = body?.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
+    const props = { ...propsIn };
+    if (request.headers.get("x-shipsite-probe") || request.headers.get("x-shipsite-qa-visit")) props.probe = 1;
+    let propsJson = JSON.stringify(props);
+    if (propsJson.length > 2000) propsJson = "{}";
+    const sid = typeof body?.sid === "string" && EVENT_SID_RE.test(body.sid) ? body.sid : "";
+    if (env.DB) {
+      try {
+        await env.DB.prepare(
+          "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)"
+        ).bind(eventHexId(), name, path, propsJson, new Date().toISOString(), sid).run();
+      } catch {
+        // A lost count must never fail a page: the row is the owner's
+        // analytics, never something a visitor waits on.
+      }
+    }
+    return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+  }
+  if (request.method === "GET" || request.method === "HEAD") {
+    // Literal same-site path (never derived from request data).
+    return Response.redirect(new URL("/", url.origin).toString(), 308);
+  }
+  return contactJson(405, { error: "method_not_allowed" });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    const api = (await contactResponse(request, env)) ?? (await eventsResponse(request, env));
+    if (api) {
+      const previewApi = env.SHIPSITE_ENVIRONMENT === "preview";
+      const headers = new Headers(api.headers);
+      headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+      headers.set("X-Content-Type-Options", "nosniff");
+      headers.set("Referrer-Policy", referrerPolicyFor(request.url));
+      headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
+      headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-ancestors ${previewApi ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self'`);
+      if (previewApi) headers.set("X-Robots-Tag", "noindex, nofollow");
+      else headers.set("X-Frame-Options", "DENY");
+      return new Response(api.body, { status: api.status, statusText: api.statusText, headers });
+    }
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
