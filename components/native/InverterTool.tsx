@@ -128,17 +128,34 @@ export function InverterTool({ strings }: { strings: UiStrings }) {
     [strings],
   );
 
-  const loadSample = useCallback(async () => {
-    const canvas = document.createElement("canvas");
-    canvas.width = SAMPLE_W * 2;
-    canvas.height = SAMPLE_H * 2;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    drawScene(ctx, 2);
-    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
-    if (!blob) return;
-    await handleFile(new File([blob], "color-inverter-sample.png", { type: "image/png" }), true);
-  }, [handleFile]);
+  // `sample` marks the run: only the dedicated sample button counts as a
+  // sample (kept out of the task funnel); the primary action runs the same
+  // scene as a real customer run, so its state machine always ends in
+  // success or error.
+  const loadSample = useCallback(
+    async (sample: boolean) => {
+      setPhase("working");
+      let blob: Blob;
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = SAMPLE_W * 2;
+        canvas.height = SAMPLE_H * 2;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) throw new DeviceLimitError();
+        drawScene(ctx, 2);
+        const made = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
+        if (!made) throw new DeviceLimitError();
+        blob = made;
+      } catch {
+        setErrorCode("decode_failed");
+        setNotice(strings.device);
+        setPhase("error");
+        return;
+      }
+      await handleFile(new File([blob], "color-inverter-sample.png", { type: "image/png" }), sample);
+    },
+    [handleFile, strings],
+  );
 
   const sampleRef = useRef(loadSample);
   useEffect(() => {
@@ -147,7 +164,7 @@ export function InverterTool({ strings }: { strings: UiStrings }) {
 
   // The sample pair below the tool asks the tool to run its exact sample.
   useEffect(() => {
-    const onSample = () => void sampleRef.current();
+    const onSample = () => void sampleRef.current(true);
     window.addEventListener("ci:sample", onSample);
     return () => window.removeEventListener("ci:sample", onSample);
   }, []);
@@ -263,13 +280,13 @@ export function InverterTool({ strings }: { strings: UiStrings }) {
           onClick={() => {
             if (phase === "working") return;
             if (file) void handleFile(file, isSample);
-            else void loadSample();
+            else void loadSample(false);
           }}
         >
           {strings.invert}
         </PrimaryAction>
         <div className="ci-row">
-          <button type="button" className="ss-secondary" data-shipsite-sample onClick={() => void loadSample()}>
+          <button type="button" className="ss-secondary" data-shipsite-sample onClick={() => void loadSample(true)}>
             {strings.sample}
           </button>
         </div>
