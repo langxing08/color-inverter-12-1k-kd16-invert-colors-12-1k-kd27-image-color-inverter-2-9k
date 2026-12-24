@@ -2,7 +2,7 @@
   "title": "Color Inverter – Invert Image Colors Online for Free",
   "description": "Flip every color in an image to its opposite, right in your browser. A free color inverter for PNG, JPG and more — no upload, no sign-up, no limits.",
   "h1": "Color Inverter",
-  "heroText": "This free color inverter flips every color in a picture to its opposite, entirely in your browser. Paste a screenshot or drop a file, and the inverted image appears instantly — no sign-up, no upload, no watermark — ready to download or copy.",
+  "heroText": "This free online tool is a color inverter: it flips every color in a picture to its opposite, entirely in your browser. Paste an image or drop a file, and the inverted result appears instantly — no sign-up, no upload required, no watermark — ready to download or copy.",
   "ctas": [
     {
       "label": "Invert an image now",
@@ -18,7 +18,7 @@
       "items": [
         {
           "title": "White turns black",
-          "body": "Inversion maps each color to the other end of the scale: 255 minus its value on every channel. Pure white becomes pure black, black becomes white, and every midtone lands on its mirror color."
+          "body": "Inversion maps each color to the other end of the scale: 255 minus its value on each of the RGB channels. Pure white becomes pure black, black becomes white, and every midtone lands on its mirror color."
         },
         {
           "title": "A negative image on demand",
@@ -26,11 +26,11 @@
         },
         {
           "title": "Transparent PNGs stay transparent",
-          "body": "Inversion touches the red, green and blue channels only. A PNG's alpha channel — its transparency — is left untouched, so logos, icons and cutouts keep their clear background after the flip."
+          "body": "Invert PNG colors without losing transparency: the flip touches the red, green and blue channels only. A PNG's alpha channel — its transparency — is left untouched, so logos, icons and cutouts keep their clear background after the flip."
         },
         {
           "title": "Any format your browser opens",
-          "body": "PNG, JPG, WebP and GIF all work, at full resolution. There is no file-size ceiling beyond what your own device can handle, because the pixels are never sent anywhere."
+          "body": "Invert JPG colors at full resolution, invert PNG colors with the transparency kept, and handle WebP and GIF just as easily. There is no file-size ceiling beyond what your own device can handle, because the pixels are never sent anywhere."
         }
       ]
     },
@@ -41,7 +41,7 @@
       "steps": [
         {
           "title": "Add your image",
-          "body": "Drop a file onto the tool, pick one from your device, or paste a copied screenshot straight in. The preview appears immediately, and the picture never leaves your browser."
+          "body": "Drop a file onto the tool, pick one from your device, or paste an image — a copied screenshot goes straight in with Ctrl+V. The preview appears immediately, and the picture never leaves your browser."
         },
         {
           "title": "Invert the colors",
@@ -49,7 +49,7 @@
         },
         {
           "title": "Download or copy",
-          "body": "Save the inverted image to your device or copy it straight to your clipboard. The file keeps its format and resolution, with nothing added on top."
+          "body": "Download inverted image files straight to your device, or copy the result to your clipboard. The file keeps its format and resolution, with nothing added on top."
         }
       ]
     },
@@ -77,11 +77,11 @@
   "faq": [
     {
       "question": "What file types can I invert?",
-      "answer": "Anything your browser can open as an image: PNG, JPG, WebP, GIF and more. Transparent PNGs are a special strength — the transparency survives untouched while every visible color flips. The output keeps the same format and the same resolution as the file you brought in."
+      "answer": "This free online tool can invert image colors in anything your browser can open as an image: PNG, JPG, WebP, GIF and more. Transparent PNGs are a special strength — the alpha channel survives untouched while every visible color flips. The output keeps the same format and the same resolution as the file you brought in."
     },
     {
       "question": "Does my image get uploaded anywhere?",
-      "answer": "No. The tool reads the pixels and flips them inside your own browser, so the image never leaves your device and nothing is stored on a server. The site also sets no tracking or advertising cookies — the cookie policy explains exactly what runs when you visit."
+      "answer": "No upload required. The tool reads the pixels and flips them inside your own browser, so the image never leaves your device and nothing is stored on a server. The site also sets no tracking or advertising cookies — the cookie policy explains exactly what runs when you visit."
     },
     {
       "question": "Is the tool really free, with no limits?",
@@ -116,7 +116,7 @@
             "name": "What file types can I invert?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Anything your browser can open as an image: PNG, JPG, WebP, GIF and more. Transparent PNGs keep their transparency while every visible color flips, and the output keeps the same format and resolution as the input."
+              "text": "This free online tool can invert image colors in anything your browser can open as an image: PNG, JPG, WebP, GIF and more. Transparent PNGs keep their transparency while every visible color flips, and the output keeps the same format and resolution as the input."
             }
           },
           {
@@ -124,7 +124,7 @@
             "name": "Does my image get uploaded anywhere?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The tool flips the pixels inside your own browser, so the image never leaves your device and nothing is stored on a server."
+              "text": "No upload required. The tool flips the pixels inside your own browser, so the image never leaves your device and nothing is stored on a server."
             }
           },
           {
