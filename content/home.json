@@ -30,10 +30,6 @@
         {
           "title": "Transparent PNGs stay transparent",
           "body": "[Invert PNG colors](/invert-png-colors/) without losing transparency: the flip touches the red, green and blue channels only. A PNG's alpha channel — its transparency — is left untouched, so logos, icons and cutouts keep their clear background after the flip."
-        },
-        {
-          "title": "Any format your browser opens",
-          "body": "Invert JPG colors at full resolution, invert PNG colors with the transparency kept, and handle WebP and GIF just as easily. There is no file-size ceiling beyond what your own device can handle, because the pixels are never sent anywhere."
         }
       ]
     },

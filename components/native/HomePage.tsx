@@ -72,13 +72,13 @@ export default function HomePage() {
                 <figcaption className="ci-duo-note">{t.heroPairAria}</figcaption>
               </figure>
             </div>
+            <InverterTool strings={t} />
             <p className="ci-assurance">{t.assurance}</p>
             {content.heroText ? (
               <div className="ci-hero-intro">
                 <p>{inline(content.heroText)}</p>
               </div>
             ) : null}
-            <InverterTool strings={t} />
           </div>
         </section>
         <Section id="examples" title={t.examplesCaption}>
@@ -132,36 +132,11 @@ export default function HomePage() {
                     </li>
                   ))}
                 </ol>
-                <figure className="ci-media">
-                  <img
-                    src="/images/invert-pairs.png"
-                    alt="Decorative swatch pairs, each color shown beside its inverted counterpart"
-                    width={900}
-                    height={450}
-                    loading="lazy"
-                  />
-                  <figcaption>
-                    Original decorative artwork created for this site, dedicated to the public domain (CC0).
-                  </figcaption>
-                </figure>
               </Section>
             );
           }
           return (
-            <Section
-              key={section.id}
-              id={section.id}
-              title={section.title}
-              lead={section.body}
-              aside={
-                section.id === "why-here" ? (
-                  <figure className="ci-pairs">
-                    <SwatchPairs label={t.pairsCaption} />
-                    <figcaption>{t.pairsCaption}</figcaption>
-                  </figure>
-                ) : undefined
-              }
-            >
+            <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
               {section.items?.length ? (
                 <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
               ) : null}
