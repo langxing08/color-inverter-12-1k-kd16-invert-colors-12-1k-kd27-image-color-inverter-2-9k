@@ -58,7 +58,7 @@
     {
       "id": "why-here",
       "title": "Why use this one",
-      "body": "An inverter is a one-line job, and this page treats it that way: the tool is the whole screen, and nothing stands between you and the result. Unlike a server-side color inverter, this one flips the pixels on your own device, so the speed you see is your browser's own.",
+      "body": "An inverter is a one-line job, and this page treats it that way: the tool is the whole screen, and nothing stands between you and the result. The tool reads the pixels and flips them inside your own browser, so the image never leaves your device and nothing is stored on a server — and the speed you see is your browser's own.",
       "items": [
         {
           "title": "No free-plan friction",
