@@ -10,8 +10,8 @@ import { InverterTool } from "./InverterTool";
 import {
   ExampleCards,
   SampleSceneSvg,
-  SwatchPairs,
 } from "./SampleScene";
+import { imageDerivatives } from "../../lib/images";
 import { HeroActions } from "./HeroActions";
 import { heroThumbKinds } from "./HeroThumbs";
 import { uiStringsFor } from "../../lib/ui-strings";
@@ -40,6 +40,7 @@ const content = contentRaw as unknown as HomeContent;
 
 export default function HomePage() {
   const t = uiStringsFor();
+  const pairs = imageDerivatives("/images/invert-pairs.png");
   const closing = content.sections[content.sections.length - 1];
   const bodySections = content.sections.slice(0, -1);
   const closingLabel = content.ctas[0]?.label ?? t.invert;
@@ -117,7 +118,18 @@ export default function HomePage() {
                 title={section.title}
                 aside={
                   <figure className="ci-pairs">
-                    <SwatchPairs label={t.pairsCaption} />
+                    <picture>
+                      {pairs?.sources.map((source) => (
+                        <source key={source.type} type={source.type} srcSet={source.srcSet} />
+                      ))}
+                      <img
+                        src="/images/invert-pairs.png"
+                        alt={t.pairsCaption}
+                        width={pairs?.width ?? 900}
+                        height={pairs?.height ?? 450}
+                        loading="lazy"
+                      />
+                    </picture>
                     <figcaption>{t.pairsCaption}</figcaption>
                   </figure>
                 }
