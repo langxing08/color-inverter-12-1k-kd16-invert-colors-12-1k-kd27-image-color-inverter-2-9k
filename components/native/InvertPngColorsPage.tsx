@@ -116,6 +116,12 @@ export default function InvertPngColorsPage() {
         </HeroTool>
         {bodySections.map((section) => (
           <Section key={section.id} id={section.id} title={section.title} lead={section.body ? withSiteLinks(section.body) : undefined}>
+            {section.id === "jpg-example" ? (
+              <SamplePair
+                sampleKind="photo-jpg"
+                labels={{ caption: t.sampleCaption, before: t.original, after: t.inverted, use: t.sampleTry }}
+              />
+            ) : null}
             {section.items?.length ? (
               <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
             ) : null}

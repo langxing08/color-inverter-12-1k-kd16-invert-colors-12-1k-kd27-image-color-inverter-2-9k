@@ -42,7 +42,7 @@
     {
       "id": "related",
       "title": "Related Tools on This Site",
-      "body": "The same inverter powers every page here, preset for different jobs. If your image is a PNG with transparent areas, [invert PNG colors with transparency kept](/invert-png-colors/). For any other image, the homepage color inverter at / handles the general case."
+      "body": "The same inverter powers every page here, preset for different jobs. If your image is a PNG with transparent areas, [invert PNG colors with transparency kept](/invert-png-colors/). For a JPG, [invert jpg colors](/invert-png-colors/) — the same tool flips a JPG directly, with no re-encode step. For any other image, the homepage color inverter at / handles the general case."
     },
     {
       "id": "back-to-tool",

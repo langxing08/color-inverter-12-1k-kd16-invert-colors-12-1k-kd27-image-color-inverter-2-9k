@@ -273,7 +273,7 @@ export function drawSampleScene(ctx: CanvasRenderingContext2D, scale = 1, kind: 
 }
 
 /** The three example scenes, by name; each can be loaded into the tool as its sample. */
-export type SampleKind = "photo" | "line" | "mono";
+export type SampleKind = "photo" | "photo-jpg" | "line" | "mono";
 
 export type ExampleCardsLabels = {
   photoEyebrow: string;
@@ -378,10 +378,14 @@ export function ExampleCards({ labels }: { labels: ExampleCardsLabels }) {
 /** The sample pair under the tool: original beside inverted, and a way to try that exact sample. */
 export function SamplePair({
   labels,
+  sampleKind,
 }: {
   labels: { caption: string; before: string; after: string; use: string };
+  /** Which sample the try button loads (a JPG kind encodes a real JPG); default is the photo PNG. */
+  sampleKind?: SampleKind;
 }) {
-  const use = () => window.dispatchEvent(new CustomEvent("ci:sample"));
+  const use = () =>
+    window.dispatchEvent(new CustomEvent("ci:sample", { detail: sampleKind ? { kind: sampleKind } : undefined }));
   return (
     <div className="ci-sample" data-shipsite-sample="">
       <p className="ci-sample-note">{labels.caption}</p>

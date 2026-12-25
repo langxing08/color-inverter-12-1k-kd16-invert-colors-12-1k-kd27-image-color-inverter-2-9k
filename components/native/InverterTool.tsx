@@ -154,7 +154,10 @@ export function InverterTool({ strings }: { strings: UiStrings }) {
         const ctx = canvas.getContext("2d");
         if (!ctx) throw new DeviceLimitError();
         drawSampleScene(ctx, 2, kind);
-        const made = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
+        const asJpg = kind.endsWith("-jpg");
+        const made = await new Promise<Blob | null>((resolve) =>
+          canvas.toBlob(resolve, asJpg ? "image/jpeg" : "image/png", 0.92),
+        );
         if (!made) throw new DeviceLimitError();
         blob = made;
       } catch {
@@ -163,7 +166,15 @@ export function InverterTool({ strings }: { strings: UiStrings }) {
         setPhase("error");
         return;
       }
-      loadFile(new File([blob], `color-inverter-sample-${kind}.png`, { type: "image/png" }), true);
+      const asJpg = kind.endsWith("-jpg");
+      loadFile(
+        new File(
+          [blob],
+          `color-inverter-sample-${kind}.${asJpg ? "jpg" : "png"}`,
+          { type: asJpg ? "image/jpeg" : "image/png" },
+        ),
+        true,
+      );
     },
     [loadFile, strings],
   );
