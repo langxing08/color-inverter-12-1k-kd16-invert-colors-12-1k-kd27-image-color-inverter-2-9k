@@ -637,13 +637,13 @@
       "title": "Tool",
       "links": [
         {
-    "label": "Invert an image",
-    "href": "/"
-   },
-   {
-    "label": "Invert PNG colors",
-    "href": "/invert-png-colors/"
-   }
+          "label": "Invert an image",
+          "href": "/"
+        },
+        {
+          "label": "Invert PNG colors",
+          "href": "/invert-png-colors/"
+        }
       ]
     },
     {
@@ -673,5 +673,7 @@
       ]
     }
   ],
-  "footerNote": "An independent site run by its owner — no company behind it and no affiliation with the larger tool sites named on these pages. Your images never leave your browser."
+  "footerNote": "An independent site run by its owner — no company behind it and no affiliation with the larger tool sites named on these pages. Your images never leave your browser.",
+  "attribution": false,
+  "googleSiteVerification": "ilDoHhbJNGwfEGUDgGo0y6blfxTXS3H7kLjpyyQIdOg"
 }
