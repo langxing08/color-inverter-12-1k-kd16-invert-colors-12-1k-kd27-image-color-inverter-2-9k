@@ -27,7 +27,7 @@
     {
       "id": "negative-vs-inverted",
       "title": "Is a Negative the Same as Inverted Colors?",
-      "body": "For digital images, yes. A photo negative is what you get when each pixel's red, green and blue channel is replaced by 255 minus its value: pure white turns pure black, and every color lands on its complement across the wheel — red becomes cyan, blue becomes orange. That is exactly the arithmetic this tool applies, pixel by pixel, on a canvas inside your browser. Film negatives are a different material. Real film has an orange-tinted base and inverts tones along its own response curve, not a clean 255-minus flip, so a scanned film negative will not look 'corrected' after this kind of inversion alone. What this page does is take ordinary digital photos and give them the negative treatment — the look film would have produced of the same scene."
+      "body": "For digital images, yes. A photo negative is what you get when each pixel's red, green and blue channel is replaced by 255 minus its value: pure white turns pure black, and every color lands on its complement across the wheel — red becomes cyan, blue becomes orange. That is exactly the arithmetic this tool applies, pixel by pixel, on a canvas inside your browser. [Film negatives are a different material](https://en.wikipedia.org/wiki/Negative_%28photography%29). Real film has an orange-tinted base and inverts tones along its own response curve, not a clean 255-minus flip, so a scanned film negative will not look 'corrected' after this kind of inversion alone. What this page does is take ordinary digital photos and give them the negative treatment — the look film would have produced of the same scene."
     },
     {
       "id": "why-this-tool",
