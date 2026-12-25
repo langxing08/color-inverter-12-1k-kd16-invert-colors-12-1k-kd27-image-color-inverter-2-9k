@@ -104,7 +104,20 @@ export default function HomePage() {
             );
           }
           return (
-            <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+            <Section
+              key={section.id}
+              id={section.id}
+              title={section.title}
+              lead={section.body}
+              aside={
+                section.id === "why-here" ? (
+                  <figure className="ci-pairs">
+                    <SwatchPairs label={t.pairsCaption} />
+                    <figcaption>{t.pairsCaption}</figcaption>
+                  </figure>
+                ) : undefined
+              }
+            >
               {section.items?.length ? (
                 <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
               ) : null}

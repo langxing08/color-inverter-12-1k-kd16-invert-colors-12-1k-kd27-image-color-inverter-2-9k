@@ -162,6 +162,15 @@ export function InverterTool({ strings }: { strings: UiStrings }) {
     sampleRef.current = loadSample;
   }, [loadSample]);
 
+  // A sample control loads the built-in scene and then brings the tool's own
+  // output into view, so pressing a sample shows the working result where it
+  // lands instead of leaving the visitor to hunt for it.
+  const runSample = useCallback(() => {
+    void Promise.resolve(sampleRef.current(true)).then(() => {
+      frameRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
+  }, []);
+
   // The sample pair below the tool asks the tool to run its exact sample.
   useEffect(() => {
     const onSample = () => void sampleRef.current(true);
@@ -287,11 +296,12 @@ export function InverterTool({ strings }: { strings: UiStrings }) {
         >
           {strings.invert}
         </PrimaryAction>
-        <div className="ci-row">
-          <button type="button" className="ss-secondary" data-shipsite-sample onClick={() => void loadSample(true)}>
-            {strings.sample}
-          </button>
-        </div>
+      </div>
+      {/* Sample interactions sit apart from the customer's own actions. */}
+      <div className="ci-sample-row" data-shipsite-sample="">
+        <button type="button" className="ss-secondary" data-shipsite-sample onClick={runSample}>
+          {strings.sample}
+        </button>
       </div>
       {notice ? (
         <p className="ci-error" role="alert" data-tool-output={phase === "error" ? "" : undefined} data-state={phase === "error" ? "error" : undefined}>

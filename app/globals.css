@@ -202,6 +202,12 @@ a.ss-primary {
   gap: 10px;
 }
 
+/* Sample controls sit apart from the customer's own task actions. */
+.ci-sample-row {
+  display: flex;
+  margin-top: 10px;
+}
+
 .ci-error {
   margin: 2px 0 0;
   padding: 10px 14px;
@@ -467,7 +473,7 @@ a.ss-primary {
 
 .ci-contact-col p {
   margin: 0 0 10px;
-  max-width: 68ch;
+  max-width: 34rem;
 }
 
 @media (max-width: 860px) {
@@ -522,7 +528,7 @@ a.ss-primary {
 
 /* ---- legal pages ---- */
 .ci-legal-lede {
-  max-width: 70ch;
+  max-width: 34rem;
   color: var(--text-muted, var(--ci-muted));
   font-size: 1.05rem;
 }
@@ -646,22 +652,48 @@ main
   margin-inline: 0;
 }
 
-/* Reading measure: the kit caps section leads at --ss-lead (880px) and flow
-   prose at --ss-measure (80ch) — both run past 75 characters a line, so body
-   copy reads at ~89. Cap the prose widths at 68 characters of their own size
-   (45–75) on every page; headings and the tool keep the kit's widths. */
+/* One reading measure for every page: the kit caps leads at --ss-lead and
+   flow prose at --ss-measure, but legal, contact and FAQ prose escapes both,
+   so lines ran 87–100 characters and headings picked up five different
+   widths. Set one width in the site's own type system — body copy and
+   headings each to a single measure (34rem ≈ 63–72 characters at the sizes
+   this site sets) — and give body text one line-height, so no paragraph is
+   left on the browser default (~1.2). */
+main :is(h1, h2, h3, h4, p),
+main :is(.ss-head, .ss-flow) > :where(p, ul:not(.ss-points), ol, dl, blockquote),
+main .ss-section :is(p, ul:not(.ss-points), ol, dl, blockquote),
+main .ss-section .ss-flow > :where(p, ul:not(.ss-points), ol, dl, blockquote),
 main .ss-head {
-  max-inline-size: min(var(--ss-lead), 68ch);
+  max-inline-size: 34rem;
 }
 
-main .ss-flow > :where(p, ul, ol, dl, blockquote) {
-  max-inline-size: min(var(--ss-measure), 68ch);
+main p {
+  line-height: 1.55;
+}
+
+/* The kit's long-read rule (frame.css, the :has(> .ss-head > h2 + .ss-lead)
+   feature container) caps its lead and flow prose at min(100%, 80ch, 48rem)
+   — 768px ≈ 85 characters here — and lets its section h2 run 100%. Those
+   wider escapes are exactly what split the page into five measures, so give
+   the same sections the site's one measure. The doubled .ss-container and
+   the :has chain out-specify the kit rule; this sheet also loads last. */
+main
+  > .ss-hero:has(.ss-tool)
+  ~ .ss-section.ss-section:not(.ss-band, .ss-closing):not(.ss-band, .ss-closing)
+  > .ss-container.ss-container:has(> .ss-head > h2 + .ss-lead)
+  > .ss-head.ss-head > :is(h2, .ss-lead),
+main
+  > .ss-hero:has(.ss-tool)
+  ~ .ss-section.ss-section:not(.ss-band, .ss-closing):not(.ss-band, .ss-closing)
+  > .ss-container.ss-container:has(> .ss-head > h2 + .ss-lead)
+  > .ss-body.ss-body > .ss-flow.ss-flow > p {
+  max-inline-size: 34rem;
 }
 
 /* The page's last-updated line, under the hero. */
 main > .ci-updated {
   margin: 0 auto var(--space-s-m);
-  max-inline-size: 68ch;
+  max-inline-size: 34rem;
   text-align: center;
   font-size: 0.9rem;
   color: color-mix(in srgb, currentColor 62%, transparent);
@@ -670,7 +702,7 @@ main > .ci-updated {
 /* The how-it-works decorative figure. */
 .ci-media {
   margin: var(--space-s-m) 0 0;
-  max-inline-size: 68ch;
+  max-inline-size: 34rem;
 }
 
 .ci-media img {
