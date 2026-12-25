@@ -15,7 +15,7 @@ const MAX_PIXELS = 80_000_000;
 const ACCEPT = "image/png,image/jpeg,image/webp,image/gif";
 const ALLOWED = new Set(["image/png", "image/jpeg", "image/webp", "image/gif"]);
 
-type Phase = "empty" | "working" | "success" | "error";
+type Phase = "empty" | "loaded" | "working" | "success" | "error";
 type Run = { url: string; blob: Blob; w: number; h: number; bytes: number };
 
 class NotAnImageError extends Error {}
@@ -90,8 +90,10 @@ export function InverterTool({ strings }: { strings: UiStrings }) {
     [],
   );
 
-  const handleFile = useCallback(
-    async (chosen: File, sample: boolean) => {
+  // Step one of the flow: accept and show the visitor's image. Nothing runs
+  // until they press the one primary action.
+  const loadFile = useCallback(
+    (chosen: File, sample: boolean) => {
       setCopied(false);
       setCopyFailed(false);
       if (chosen.size > MAX_BYTES) {
@@ -103,12 +105,23 @@ export function InverterTool({ strings }: { strings: UiStrings }) {
         return;
       }
       setNotice(null);
+      setErrorCode(undefined);
       const preview = URL.createObjectURL(chosen);
       urlsRef.current.push(preview);
       setPreviewUrl(preview);
       setFile(chosen);
       setIsSample(sample);
       setRun(null);
+      setPhase("loaded");
+    },
+    [strings],
+  );
+
+  // Step two: the one primary run, over the image already on show.
+  const invertNow = useCallback(
+    async (chosen: File) => {
+      setCopied(false);
+      setCopyFailed(false);
       setPhase("working");
       try {
         const result = await invert(chosen);
@@ -128,13 +141,11 @@ export function InverterTool({ strings }: { strings: UiStrings }) {
     [strings],
   );
 
-  // `sample` marks the run: only the dedicated sample button counts as a
-  // sample (kept out of the task funnel); the primary action runs the same
-  // scene as a real customer run, so its state machine always ends in
-  // success or error.
+  // Sample controls load the built-in scene into the tool, marked as a
+  // sample; the run itself stays the visitor's own press of the primary
+  // action, which removes the mark and ends in success or error.
   const loadSample = useCallback(
-    async (sample: boolean, kind: SampleKind = "photo") => {
-      setPhase("working");
+    async (kind: SampleKind = "photo") => {
       let blob: Blob;
       try {
         const canvas = document.createElement("canvas");
@@ -152,24 +163,15 @@ export function InverterTool({ strings }: { strings: UiStrings }) {
         setPhase("error");
         return;
       }
-      await handleFile(new File([blob], `color-inverter-sample-${kind}.png`, { type: "image/png" }), sample);
+      loadFile(new File([blob], `color-inverter-sample-${kind}.png`, { type: "image/png" }), true);
     },
-    [handleFile, strings],
+    [loadFile, strings],
   );
 
   const sampleRef = useRef(loadSample);
   useEffect(() => {
     sampleRef.current = loadSample;
   }, [loadSample]);
-
-  // A sample control loads the built-in scene and then brings the tool's own
-  // output into view, so pressing a sample shows the working result where it
-  // lands instead of leaving the visitor to hunt for it.
-  const runSample = useCallback(() => {
-    void Promise.resolve(sampleRef.current(true)).then(() => {
-      frameRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-    });
-  }, []);
 
   // The hero's thumbnails and the example cards ask the tool to run one exact
   // sample; the hero's primary button opens the tool's own file picker.
@@ -178,7 +180,7 @@ export function InverterTool({ strings }: { strings: UiStrings }) {
     const onSample = (event: Event) => {
       const kind = (event as CustomEvent<{ kind?: SampleKind }>).detail?.kind ?? "photo";
       frameRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-      void sampleRef.current(true, kind);
+      void sampleRef.current(kind);
     };
     const onChoose = () => {
       frameRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
@@ -211,12 +213,12 @@ export function InverterTool({ strings }: { strings: UiStrings }) {
       const pasted = event.clipboardData?.files?.[0];
       if (pasted) {
         event.preventDefault();
-        void handleFile(pasted, false);
+        loadFile(pasted, false);
       }
     };
     document.addEventListener("paste", onPaste);
     return () => document.removeEventListener("paste", onPaste);
-  }, [handleFile]);
+  }, [loadFile]);
 
   const clear = () => {
     setFile(null);
@@ -231,7 +233,7 @@ export function InverterTool({ strings }: { strings: UiStrings }) {
   };
 
   const runAgain = () => {
-    if (file && phase !== "working") void handleFile(file, isSample);
+    if (file && phase !== "working") void invertNow(file);
   };
 
   const copy = async () => {
@@ -250,12 +252,12 @@ export function InverterTool({ strings }: { strings: UiStrings }) {
   const onPick = (event: React.ChangeEvent<HTMLInputElement>) => {
     const chosen = event.target.files?.[0];
     event.target.value = "";
-    if (chosen) void handleFile(chosen, false);
+    if (chosen) loadFile(chosen, false);
   };
 
-  const openPicker = () => replaceRef.current?.click();
+  // The hero's choose event opens whichever picker fits the tool's state.
   useEffect(() => {
-    openPickerRef.current = openPicker;
+    openPickerRef.current = () => (file ? replaceRef.current?.click() : pickRef.current?.click());
   });
 
   const state: "idle" | "working" | "success" | "error" =
@@ -275,7 +277,7 @@ export function InverterTool({ strings }: { strings: UiStrings }) {
             </span>
           </p>
           <div className="ci-row">
-            <button type="button" className="ss-secondary" onClick={openPicker}>
+            <button type="button" className="ss-secondary" onClick={() => openPickerRef.current()}>
               {strings.replace}
             </button>
             <button type="button" className="ss-secondary" onClick={clear}>
@@ -299,27 +301,23 @@ export function InverterTool({ strings }: { strings: UiStrings }) {
           </div>
         </Dropzone>
       )}
-      <div className="ci-actions">
-        <PrimaryAction
-          data-jtbd-action="invert-colors"
-          data-tool-primary=""
-          onClick={() => {
-            if (phase === "working") return;
-            // The primary action is always a real customer run: it removes the
-            // sample mark so the state machine ends in success or error.
-            if (file) void handleFile(file, false);
-            else void loadSample(false);
-          }}
-        >
-          {strings.invert}
-        </PrimaryAction>
-      </div>
-      {/* Sample interactions sit apart from the customer's own actions. */}
-      <div className="ci-sample-row" data-shipsite-sample="">
-        <button type="button" className="ss-secondary" data-shipsite-sample onClick={runSample}>
-          {strings.sample}
-        </button>
-      </div>
+      {file && phase !== "success" ? (
+        <div className="ci-actions">
+          <PrimaryAction
+            data-jtbd-action="invert-colors"
+            data-tool-primary=""
+            onClick={() => {
+              if (phase === "working" || !file) return;
+              // The primary action is always a real customer run: it removes
+              // the sample mark so the state machine ends in success or error.
+              setIsSample(false);
+              void invertNow(file);
+            }}
+          >
+            {strings.invert}
+          </PrimaryAction>
+        </div>
+      ) : null}
       {notice ? (
         <p className="ci-error" role="alert" data-tool-output={phase === "error" ? "" : undefined} data-state={phase === "error" ? "error" : undefined}>
           {notice}
@@ -372,7 +370,7 @@ export function InverterTool({ strings }: { strings: UiStrings }) {
         event.preventDefault();
         setOver(false);
         const dropped = event.dataTransfer?.files?.[0];
-        if (dropped) void handleFile(dropped, false);
+        if (dropped) loadFile(dropped, false);
       }}
     >
       <ToolFrame id="tool" label={strings.toolLabel} state={state} error={phase === "error" ? errorCode : undefined} input={input} result={result} />

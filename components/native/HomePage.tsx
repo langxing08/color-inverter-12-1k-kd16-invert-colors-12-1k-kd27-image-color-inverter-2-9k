@@ -1,7 +1,7 @@
-// The home page: a two-column hero — the words and the two ways to start on
-// the left, the same scene original and inverted on the right — then the tool,
-// the page's own sections in the content's order, the questions late, and the
-// page ending back at the tool.
+// The home page: a two-column hero — the words on the left, the tool itself on
+// the right, so it sits in the first screen — then the before/after pair below
+// the grid, the page's own sections in the content's order, the questions
+// late, and the page ending back at the tool.
 import type { ReactNode } from "react";
 import { Closing, Faq, inline, Points, Section } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
@@ -61,19 +61,21 @@ export default function HomePage() {
                   {content.h1}
                 </h1>
                 {content.heroSub ? <p className="ci-hero-sub">{content.heroSub}</p> : null}
-                <HeroActions choose={t.choose} orTry={t.orTry} kinds={thumbs} />
+                <HeroActions orTry={t.orTry} kinds={thumbs} />
               </div>
-              <figure className="ci-duo" aria-label={t.heroPairAria}>
-                <div className="ci-card ci-card-orig">
-                  <SampleSceneSvg label={t.original} />
-                </div>
-                <div className="ci-card ci-card-inv">
-                  <SampleSceneSvg inverted label={t.inverted} />
-                </div>
-                <figcaption className="ci-duo-note">{t.heroPairAria}</figcaption>
-              </figure>
+              <div className="ci-hero-tool">
+                <InverterTool strings={t} />
+              </div>
             </div>
-            <InverterTool strings={t} />
+            <figure className="ci-duo" aria-label={t.heroPairAria}>
+              <div className="ci-card ci-card-orig">
+                <SampleSceneSvg label={t.original} />
+              </div>
+              <div className="ci-card ci-card-inv">
+                <SampleSceneSvg inverted label={t.inverted} />
+              </div>
+              <figcaption className="ci-duo-note">{t.heroPairAria}</figcaption>
+            </figure>
             <p className="ci-assurance">{t.assurance}</p>
             {content.heroText ? (
               <div className="ci-hero-intro">

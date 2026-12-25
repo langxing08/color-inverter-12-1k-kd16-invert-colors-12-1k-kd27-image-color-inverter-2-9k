@@ -14,7 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-25 · 首页 how-it-works 的 .ci-pairs 图位现在渲染真实位图 /images/invert-pairs.png（<picture> AVIF/WebP via imageDerivatives），site-config.json 的 assetPlan 条目已恢复；旧的"位图不渲染、改画 SVG"做法已撤销。 — why: 平台 post-launch A22 判定 planned-media-not-rendered：assetPlan 绑定了该图但页面 markup 未引用。改为渲染位图（替换原 SVG，色板对照事实仍只画一次），使 assetPlan 与 markup 一致。 (from run_f54c7915-202)
 
 ## Open issues
 _(none yet)_

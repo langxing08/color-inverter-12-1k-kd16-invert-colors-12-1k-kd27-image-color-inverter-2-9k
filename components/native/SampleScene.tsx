@@ -10,10 +10,12 @@ export const SAMPLE_H = 200;
 
 export const SCENE = {
   sky: "#4d9fdb",
+  skyHi: "#a8def9",
   sun: "#ffd23f",
   hillFar: "#3e8f5a",
   hillNear: "#2e6b44",
   ground: "#79b356",
+  groundHi: "#93c96e",
   wall: "#e8e2d6",
   roof: "#b5442e",
   trunk: "#6b4a2e",
@@ -39,11 +41,19 @@ export function invertedScene(): SceneColors {
 export function drawScene(ctx: CanvasRenderingContext2D, scale = 1): void {
   const c = SCENE;
   ctx.setTransform(scale, 0, 0, scale, 0, 0);
-  ctx.fillStyle = c.sky;
-  ctx.fillRect(0, 0, SAMPLE_W, 110);
+  const skyGrad = ctx.createLinearGradient(0, 0, 0, 112);
+  skyGrad.addColorStop(0, c.sky);
+  skyGrad.addColorStop(1, c.skyHi);
+  ctx.fillStyle = skyGrad;
+  ctx.fillRect(0, 0, SAMPLE_W, 112);
+  ctx.globalAlpha = 0.32;
   ctx.fillStyle = c.sun;
   ctx.beginPath();
-  ctx.arc(250, 58, 26, 0, Math.PI * 2);
+  ctx.arc(250, 58, 44, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.globalAlpha = 1;
+  ctx.beginPath();
+  ctx.arc(250, 58, 24, 0, Math.PI * 2);
   ctx.fill();
   ctx.fillStyle = c.hillFar;
   ctx.beginPath();
@@ -53,8 +63,20 @@ export function drawScene(ctx: CanvasRenderingContext2D, scale = 1): void {
   ctx.beginPath();
   ctx.ellipse(240, 152, 150, 60, 0, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = c.ground;
+  const groundGrad = ctx.createLinearGradient(0, 150, 0, 200);
+  groundGrad.addColorStop(0, c.groundHi);
+  groundGrad.addColorStop(1, c.ground);
+  ctx.fillStyle = groundGrad;
   ctx.fillRect(0, 150, SAMPLE_W, 50);
+  ctx.globalAlpha = 0.14;
+  ctx.fillStyle = "#000000";
+  ctx.beginPath();
+  ctx.ellipse(86, 152, 52, 7, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(205, 153, 30, 6, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.globalAlpha = 1;
   ctx.fillStyle = c.wall;
   ctx.fillRect(52, 104, 64, 46);
   ctx.fillStyle = c.roof;
@@ -70,25 +92,49 @@ export function drawScene(ctx: CanvasRenderingContext2D, scale = 1): void {
   ctx.fillRect(200, 118, 10, 34);
   ctx.fillStyle = c.crown;
   ctx.beginPath();
-  ctx.arc(205, 106, 21, 0, Math.PI * 2);
+  ctx.arc(210, 104, 18, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(194, 110, 13, 0, Math.PI * 2);
   ctx.fill();
 }
 
 /** The same scene as SVG, normal or inverted, for the page's sample pair. */
 export function SampleSceneSvg({ inverted = false, label }: { inverted?: boolean; label: string }) {
   const c = (inverted ? invertedScene() : SCENE) as SceneColors;
+  const uid = inverted ? "inv" : "orig";
   return (
     <svg viewBox={`0 0 ${SAMPLE_W} ${SAMPLE_H}`} role="img" aria-label={label}>
-      <rect x="0" y="0" width={SAMPLE_W} height="110" fill={c.sky} />
-      <circle cx="250" cy="58" r="26" fill={c.sun} />
+      <defs>
+        <linearGradient id={`sky-${uid}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={c.sky} />
+          <stop offset="1" stopColor={c.skyHi} />
+        </linearGradient>
+        <linearGradient id={`ground-${uid}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={c.groundHi} />
+          <stop offset="1" stopColor={c.ground} />
+        </linearGradient>
+        <radialGradient id={`glow-${uid}`} cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0.45" stopColor={c.sun} stopOpacity="0.85" />
+          <stop offset="1" stopColor={c.sun} stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <rect x="0" y="0" width={SAMPLE_W} height="112" fill={`url(#sky-${uid})`} />
+      <circle cx="250" cy="58" r="42" fill={`url(#glow-${uid})`} />
+      <circle cx="250" cy="58" r="24" fill={c.sun} />
       <ellipse cx="90" cy="122" rx="122" ry="50" fill={c.hillFar} />
       <ellipse cx="240" cy="152" rx="150" ry="60" fill={c.hillNear} />
-      <rect x="0" y="150" width={SAMPLE_W} height="50" fill={c.ground} />
+      <rect x="0" y="150" width={SAMPLE_W} height="50" fill={`url(#ground-${uid})`} />
+      <ellipse cx="86" cy="152" rx="52" ry="7" fill="#000000" opacity="0.14" />
+      <ellipse cx="205" cy="153" rx="30" ry="6" fill="#000000" opacity="0.14" />
       <rect x="52" y="104" width="64" height="46" fill={c.wall} />
+      <rect x="98" y="104" width="18" height="46" fill="#000000" opacity="0.08" />
       <path d="M42 104 L84 72 L126 104 Z" fill={c.roof} />
-      <rect x="76" y="122" width="16" height="28" fill={c.door} />
-      <rect x="200" y="118" width="10" height="34" fill={c.trunk} />
-      <circle cx="205" cy="106" r="21" fill={c.crown} />
+      <path d="M42 104 L84 72 L126 104 L84 92 Z" fill="#000000" opacity="0.12" />
+      <rect x="76" y="122" width="16" height="28" rx="1.5" fill={c.door} />
+      <rect x="200" y="118" width="10" height="34" rx="2" fill={c.trunk} />
+      <circle cx="210" cy="104" r="18" fill={c.crown} />
+      <circle cx="194" cy="110" r="13" fill={c.crown} opacity="0.85" />
     </svg>
   );
 }
@@ -112,13 +158,16 @@ export function SwatchPairs({ label }: { label: string }) {
   );
 }
 
-/** Line art on a transparent background: the strokes flip, the clear parts stay clear. */
+/** Line art on paper: the strokes flip, and the paper flips to its opposite. */
 const LINE = "#161616";
+const LINE_PAPER = "#f2efe9";
 
 export function LineArtSvg({ inverted = false, label }: { inverted?: boolean; label: string }) {
   const stroke = inverted ? invertHex(LINE) : LINE;
+  const paper = inverted ? invertHex(LINE_PAPER) : LINE_PAPER;
   return (
     <svg viewBox={`0 0 ${SAMPLE_W} ${SAMPLE_H}`} role="img" aria-label={label}>
+      <rect x="0" y="0" width={SAMPLE_W} height={SAMPLE_H} fill={paper} />
       <g fill="none" stroke={stroke} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round">
         <circle cx="248" cy="52" r="24" />
         <path d="M14 154 L96 84 L146 128 L198 70 L252 128 L306 94" />
@@ -155,6 +204,8 @@ export function MonoSceneSvg({ inverted = false, label }: { inverted?: boolean; 
 function drawLineArt(ctx: CanvasRenderingContext2D, scale = 1): void {
   ctx.save();
   ctx.scale(scale, scale);
+  ctx.fillStyle = LINE_PAPER;
+  ctx.fillRect(0, 0, SAMPLE_W, SAMPLE_H);
   ctx.strokeStyle = LINE;
   ctx.lineWidth = 6;
   ctx.lineCap = "round";
@@ -242,6 +293,24 @@ export type ExampleCardsLabels = {
   try: string;
 };
 
+/** A quiet divider arrow between a pair's original and inverted mini-cards. */
+function PairArrow() {
+  return (
+    <span className="ci-pair-arrow" aria-hidden="true">
+      <svg viewBox="0 0 24 24" role="presentation" focusable="false">
+        <path
+          d="M4 12h14m-5-5 5 5-5 5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </span>
+  );
+}
+
 /** The examples under the tool: three editorial cards, each with its own way to try that exact sample. */
 export function ExampleCards({ labels }: { labels: ExampleCardsLabels }) {
   const tryKind = (kind: SampleKind) =>
@@ -253,8 +322,13 @@ export function ExampleCards({ labels }: { labels: ExampleCardsLabels }) {
         <h3>{labels.photoTitle}</h3>
         <p className="ci-card-body">{labels.photoBody}</p>
         <div className="ci-example-pair">
-          <SampleSceneSvg label={labels.before} />
-          <SampleSceneSvg inverted label={labels.after} />
+          <figure className="ci-pair-card">
+            <SampleSceneSvg label={labels.before} />
+          </figure>
+          <PairArrow />
+          <figure className="ci-pair-card">
+            <SampleSceneSvg inverted label={labels.after} />
+          </figure>
         </div>
         <p className="ci-card-spec">{labels.photoSpec}</p>
         <button type="button" className="ci-try-link" data-shipsite-sample onClick={() => tryKind("photo")}>
@@ -265,9 +339,14 @@ export function ExampleCards({ labels }: { labels: ExampleCardsLabels }) {
         <p className="ci-card-eyebrow">{labels.lineEyebrow}</p>
         <h3>{labels.lineTitle}</h3>
         <p className="ci-card-body">{labels.lineBody}</p>
-        <div className="ci-example-pair ci-pair-flat">
-          <LineArtSvg label={labels.before} />
-          <LineArtSvg inverted label={labels.after} />
+        <div className="ci-example-pair">
+          <figure className="ci-pair-card">
+            <LineArtSvg label={labels.before} />
+          </figure>
+          <PairArrow />
+          <figure className="ci-pair-card">
+            <LineArtSvg inverted label={labels.after} />
+          </figure>
         </div>
         <p className="ci-card-spec">{labels.lineSpec}</p>
         <button type="button" className="ci-try-link" data-shipsite-sample onClick={() => tryKind("line")}>
@@ -279,8 +358,13 @@ export function ExampleCards({ labels }: { labels: ExampleCardsLabels }) {
         <h3>{labels.monoTitle}</h3>
         <p className="ci-card-body">{labels.monoBody}</p>
         <div className="ci-example-pair">
-          <MonoSceneSvg label={labels.before} />
-          <MonoSceneSvg inverted label={labels.after} />
+          <figure className="ci-pair-card">
+            <MonoSceneSvg label={labels.before} />
+          </figure>
+          <PairArrow />
+          <figure className="ci-pair-card">
+            <MonoSceneSvg inverted label={labels.after} />
+          </figure>
         </div>
         <p className="ci-card-spec">{labels.monoSpec}</p>
         <button type="button" className="ci-try-link" data-shipsite-sample onClick={() => tryKind("mono")}>
