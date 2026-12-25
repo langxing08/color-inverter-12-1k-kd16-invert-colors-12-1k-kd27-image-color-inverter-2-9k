@@ -5,7 +5,7 @@ import { Closing, Faq, HeroTool, inline, Points, Section } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { siteConfig } from "../../lib/site-config";
 import { InverterTool } from "./InverterTool";
-import { SamplePair, SwatchPairs } from "./SampleScene";
+import { SampleGallery, SwatchPairs } from "./SampleScene";
 import { uiStringsFor } from "../../lib/ui-strings";
 import contentRaw from "../../content/home.json";
 
@@ -19,6 +19,7 @@ type HomeSection = {
 };
 type HomeContent = {
   h1: string;
+  tagline?: string;
   heroText?: string;
   sections: HomeSection[];
   faq: { question: string; answer: string }[];
@@ -41,11 +42,20 @@ export default function HomePage() {
           title={content.h1}
           intro={content.heroText}
           examples={
-            <SamplePair
-              labels={{ caption: t.sampleCaption, before: t.original, after: t.inverted, use: t.sampleTry }}
+            <SampleGallery
+              labels={{
+                caption: t.examplesCaption,
+                before: t.original,
+                after: t.inverted,
+                photo: t.examplePhoto,
+                lineArt: t.exampleLineArt,
+                mono: t.exampleMono,
+                use: t.sampleTry,
+              }}
             />
           }
         >
+          {content.tagline ? <p className="ci-tagline">{content.tagline}</p> : null}
           <InverterTool strings={t} />
         </HeroTool>
         {content.lastUpdated ? (

@@ -33,6 +33,10 @@ export const uiStrings = {
     pairsCaption: "Each color above its exact opposite — 255 minus the value, channel by channel",
     sampleCaption: "Sample — the same little scene, before and after inversion",
     sampleTry: "Use this sample in the tool",
+    examplesCaption: "Examples — three kinds of image, before and after inversion",
+    examplePhoto: "A photo becomes its full negative: every color flips to its opposite.",
+    exampleLineArt: "Black line art flips to white while the transparent background stays transparent.",
+    exampleMono: "In a monochrome image, light and dark simply trade places.",
     // Contact form
     formName: "Name",
     formEmail: "Email",

@@ -112,6 +112,93 @@ export function SwatchPairs({ label }: { label: string }) {
   );
 }
 
+/** Line art on a transparent background: the strokes flip, the clear parts stay clear. */
+const LINE = "#161616";
+
+export function LineArtSvg({ inverted = false, label }: { inverted?: boolean; label: string }) {
+  const stroke = inverted ? invertHex(LINE) : LINE;
+  return (
+    <svg viewBox={`0 0 ${SAMPLE_W} ${SAMPLE_H}`} role="img" aria-label={label}>
+      <g fill="none" stroke={stroke} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="248" cy="52" r="24" />
+        <path d="M14 154 L96 84 L146 128 L198 70 L252 128 L306 94" />
+        <path d="M14 154 H306" />
+        <path d="M64 44 q9 -11 18 0 M92 36 q9 -11 18 0" />
+      </g>
+    </svg>
+  );
+}
+
+/** A monochrome scene: light and dark are the whole story, so the flip swaps them. */
+const MONO = {
+  sky: "#1d1d1f",
+  moon: "#f5f5f2",
+  ridgeFar: "#4c4c4c",
+  ridgeNear: "#7f7f7f",
+  shore: "#b8b8b4",
+} as const;
+
+export function MonoSceneSvg({ inverted = false, label }: { inverted?: boolean; label: string }) {
+  const c = (key: keyof typeof MONO) => (inverted ? invertHex(MONO[key]) : MONO[key]);
+  return (
+    <svg viewBox={`0 0 ${SAMPLE_W} ${SAMPLE_H}`} role="img" aria-label={label}>
+      <rect x="0" y="0" width={SAMPLE_W} height="112" fill={c("sky")} />
+      <circle cx="244" cy="52" r="22" fill={c("moon")} />
+      <path d="M0 130 Q78 96 158 122 T320 112 V200 H0 Z" fill={c("ridgeFar")} />
+      <path d="M0 160 Q88 132 178 154 T320 146 V200 H0 Z" fill={c("ridgeNear")} />
+      <rect x="0" y="176" width={SAMPLE_W} height="24" fill={c("shore")} />
+    </svg>
+  );
+}
+
+/** The examples gallery under the tool: three before/after pairs, each flipped by the same math the tool runs. */
+export type SampleGalleryLabels = {
+  caption: string;
+  before: string;
+  after: string;
+  photo: string;
+  lineArt: string;
+  mono: string;
+  use: string;
+};
+
+export function SampleGallery({ labels }: { labels: SampleGalleryLabels }) {
+  const use = () => window.dispatchEvent(new CustomEvent("ci:sample"));
+  return (
+    <div className="ci-gallery" data-shipsite-sample="">
+      <p className="ci-sample-note">{labels.caption}</p>
+      <div className="ci-gallery-grid">
+        <figure className="ci-example">
+          <div className="ci-example-pair">
+            <SampleSceneSvg label={labels.before} />
+            <SampleSceneSvg inverted label={labels.after} />
+          </div>
+          <figcaption>{labels.photo}</figcaption>
+        </figure>
+        <figure className="ci-example">
+          <div className="ci-example-pair ci-checker">
+            <LineArtSvg label={labels.before} />
+            <LineArtSvg inverted label={labels.after} />
+          </div>
+          <figcaption>{labels.lineArt}</figcaption>
+        </figure>
+        <figure className="ci-example">
+          <div className="ci-example-pair">
+            <MonoSceneSvg label={labels.before} />
+            <MonoSceneSvg inverted label={labels.after} />
+          </div>
+          <figcaption>{labels.mono}</figcaption>
+        </figure>
+      </div>
+      <div>
+        <button type="button" className="ss-secondary" onClick={use}>
+          {labels.use}
+        </button>
+      </div>
+    </div>
+  );
+}
+
 /** The sample pair under the tool: original beside inverted, and a way to try that exact sample. */
 export function SamplePair({
   labels,
