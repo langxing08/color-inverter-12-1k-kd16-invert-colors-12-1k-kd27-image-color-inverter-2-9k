@@ -212,7 +212,7 @@ a.ss-primary {
    dropzone's choose control reads as the primary button (empty), the
    "Invert colors" step takes over once an image is loaded, and the
    download anchor once the run is done. */
-.ci-zone .ss-file {
+.ss-drop .ss-file {
   border: 0;
   background: var(--accent, CanvasText);
   color: var(--on-accent, Canvas);
@@ -222,7 +222,7 @@ a.ss-primary {
   cursor: pointer;
 }
 
-.ci-zone .ss-file:hover {
+.ss-drop .ss-file:hover {
   filter: brightness(1.12);
 }
 
@@ -403,6 +403,29 @@ a.ss-primary {
 @media (max-width: 640px) {
   .ci-gallery-grid {
     grid-template-columns: 1fr;
+  }
+
+  /* phones: the tool leads the first screen — tighten the hero block's
+     own padding and copy gaps and shorten the lede measure (no copy change) */
+  .ci-hero {
+    padding-block: var(--space-m, 24px);
+  }
+
+  .ci-hero-grid {
+    gap: var(--space-s, 16px);
+  }
+
+  .ci-hero-copy {
+    gap: var(--space-3xs-2xs, 4px);
+  }
+
+  .ci-eyebrow {
+    font-size: 0.92rem;
+  }
+
+  .ci-hero-sub {
+    font-size: 0.95rem;
+    max-inline-size: 32ch;
   }
 }
 
