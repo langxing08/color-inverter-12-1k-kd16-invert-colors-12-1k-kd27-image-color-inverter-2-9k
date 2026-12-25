@@ -151,50 +151,142 @@ export function MonoSceneSvg({ inverted = false, label }: { inverted?: boolean; 
   );
 }
 
-/** The examples gallery under the tool: three before/after pairs, each flipped by the same math the tool runs. */
-export type SampleGalleryLabels = {
-  caption: string;
+/** Canvas versions of the line-art and mono scenes, so the tool can load each example as its sample. */
+function drawLineArt(ctx: CanvasRenderingContext2D, scale = 1): void {
+  ctx.save();
+  ctx.scale(scale, scale);
+  ctx.strokeStyle = LINE;
+  ctx.lineWidth = 6;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.beginPath();
+  ctx.arc(248, 52, 24, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(14, 154);
+  ctx.lineTo(96, 84);
+  ctx.lineTo(146, 128);
+  ctx.lineTo(198, 70);
+  ctx.lineTo(252, 128);
+  ctx.lineTo(306, 94);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(14, 154);
+  ctx.lineTo(306, 154);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(64, 44);
+  ctx.quadraticCurveTo(73, 33, 82, 44);
+  ctx.moveTo(92, 36);
+  ctx.quadraticCurveTo(101, 25, 110, 36);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawMonoScene(ctx: CanvasRenderingContext2D, scale = 1): void {
+  ctx.save();
+  ctx.scale(scale, scale);
+  ctx.fillStyle = MONO.sky;
+  ctx.fillRect(0, 0, SAMPLE_W, 112);
+  ctx.fillStyle = MONO.moon;
+  ctx.beginPath();
+  ctx.arc(244, 52, 22, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = MONO.ridgeFar;
+  ctx.beginPath();
+  ctx.moveTo(0, 130);
+  ctx.quadraticCurveTo(78, 96, 158, 122);
+  ctx.quadraticCurveTo(238, 148, 320, 112);
+  ctx.lineTo(320, 200);
+  ctx.lineTo(0, 200);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = MONO.ridgeNear;
+  ctx.beginPath();
+  ctx.moveTo(0, 160);
+  ctx.quadraticCurveTo(88, 132, 178, 154);
+  ctx.quadraticCurveTo(268, 176, 320, 146);
+  ctx.lineTo(320, 200);
+  ctx.lineTo(0, 200);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = MONO.shore;
+  ctx.fillRect(0, 176, SAMPLE_W, 24);
+  ctx.restore();
+}
+
+export function drawSampleScene(ctx: CanvasRenderingContext2D, scale = 1, kind: SampleKind = "photo"): void {
+  if (kind === "line") return drawLineArt(ctx, scale);
+  if (kind === "mono") return drawMonoScene(ctx, scale);
+  return drawScene(ctx, scale);
+}
+
+/** The three example scenes, by name; each can be loaded into the tool as its sample. */
+export type SampleKind = "photo" | "line" | "mono";
+
+export type ExampleCardsLabels = {
+  photoEyebrow: string;
+  photoTitle: string;
+  photoBody: string;
+  photoSpec: string;
+  lineEyebrow: string;
+  lineTitle: string;
+  lineBody: string;
+  lineSpec: string;
+  monoEyebrow: string;
+  monoTitle: string;
+  monoBody: string;
+  monoSpec: string;
   before: string;
   after: string;
-  photo: string;
-  lineArt: string;
-  mono: string;
-  use: string;
+  try: string;
 };
 
-export function SampleGallery({ labels }: { labels: SampleGalleryLabels }) {
-  const use = () => window.dispatchEvent(new CustomEvent("ci:sample"));
+/** The examples under the tool: three editorial cards, each with its own way to try that exact sample. */
+export function ExampleCards({ labels }: { labels: ExampleCardsLabels }) {
+  const tryKind = (kind: SampleKind) =>
+    window.dispatchEvent(new CustomEvent("ci:sample", { detail: { kind } }));
   return (
-    <div className="ci-gallery" data-shipsite-sample="">
-      <p className="ci-sample-note">{labels.caption}</p>
-      <div className="ci-gallery-grid">
-        <figure className="ci-example">
-          <div className="ci-example-pair">
-            <SampleSceneSvg label={labels.before} />
-            <SampleSceneSvg inverted label={labels.after} />
-          </div>
-          <figcaption>{labels.photo}</figcaption>
-        </figure>
-        <figure className="ci-example">
-          <div className="ci-example-pair ci-checker">
-            <LineArtSvg label={labels.before} />
-            <LineArtSvg inverted label={labels.after} />
-          </div>
-          <figcaption>{labels.lineArt}</figcaption>
-        </figure>
-        <figure className="ci-example">
-          <div className="ci-example-pair">
-            <MonoSceneSvg label={labels.before} />
-            <MonoSceneSvg inverted label={labels.after} />
-          </div>
-          <figcaption>{labels.mono}</figcaption>
-        </figure>
-      </div>
-      <div>
-        <button type="button" className="ss-secondary" onClick={use}>
-          {labels.use}
+    <div className="ci-cards" data-shipsite-sample="">
+      <article className="ci-card-ex">
+        <p className="ci-card-eyebrow">{labels.photoEyebrow}</p>
+        <h3>{labels.photoTitle}</h3>
+        <p className="ci-card-body">{labels.photoBody}</p>
+        <div className="ci-example-pair">
+          <SampleSceneSvg label={labels.before} />
+          <SampleSceneSvg inverted label={labels.after} />
+        </div>
+        <p className="ci-card-spec">{labels.photoSpec}</p>
+        <button type="button" className="ci-try-link" data-shipsite-sample onClick={() => tryKind("photo")}>
+          {labels.try}
         </button>
-      </div>
+      </article>
+      <article className="ci-card-ex">
+        <p className="ci-card-eyebrow">{labels.lineEyebrow}</p>
+        <h3>{labels.lineTitle}</h3>
+        <p className="ci-card-body">{labels.lineBody}</p>
+        <div className="ci-example-pair ci-pair-flat">
+          <LineArtSvg label={labels.before} />
+          <LineArtSvg inverted label={labels.after} />
+        </div>
+        <p className="ci-card-spec">{labels.lineSpec}</p>
+        <button type="button" className="ci-try-link" data-shipsite-sample onClick={() => tryKind("line")}>
+          {labels.try}
+        </button>
+      </article>
+      <article className="ci-card-ex">
+        <p className="ci-card-eyebrow">{labels.monoEyebrow}</p>
+        <h3>{labels.monoTitle}</h3>
+        <p className="ci-card-body">{labels.monoBody}</p>
+        <div className="ci-example-pair">
+          <MonoSceneSvg label={labels.before} />
+          <MonoSceneSvg inverted label={labels.after} />
+        </div>
+        <p className="ci-card-spec">{labels.monoSpec}</p>
+        <button type="button" className="ci-try-link" data-shipsite-sample onClick={() => tryKind("mono")}>
+          {labels.try}
+        </button>
+      </article>
     </div>
   );
 }

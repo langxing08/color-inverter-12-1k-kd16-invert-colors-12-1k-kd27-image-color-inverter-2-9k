@@ -7,7 +7,7 @@
 // as customer jobs.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Dropzone, PrimaryAction, ToolFrame } from "../Layout";
-import { drawScene, SAMPLE_H, SAMPLE_W } from "./SampleScene";
+import { drawSampleScene, SAMPLE_H, SAMPLE_W, type SampleKind } from "./SampleScene";
 import type { UiStrings } from "../../lib/ui-strings";
 
 const MAX_BYTES = 52428800;
@@ -133,7 +133,7 @@ export function InverterTool({ strings }: { strings: UiStrings }) {
   // scene as a real customer run, so its state machine always ends in
   // success or error.
   const loadSample = useCallback(
-    async (sample: boolean) => {
+    async (sample: boolean, kind: SampleKind = "photo") => {
       setPhase("working");
       let blob: Blob;
       try {
@@ -142,7 +142,7 @@ export function InverterTool({ strings }: { strings: UiStrings }) {
         canvas.height = SAMPLE_H * 2;
         const ctx = canvas.getContext("2d");
         if (!ctx) throw new DeviceLimitError();
-        drawScene(ctx, 2);
+        drawSampleScene(ctx, 2, kind);
         const made = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
         if (!made) throw new DeviceLimitError();
         blob = made;
@@ -152,7 +152,7 @@ export function InverterTool({ strings }: { strings: UiStrings }) {
         setPhase("error");
         return;
       }
-      await handleFile(new File([blob], "color-inverter-sample.png", { type: "image/png" }), sample);
+      await handleFile(new File([blob], `color-inverter-sample-${kind}.png`, { type: "image/png" }), sample);
     },
     [handleFile, strings],
   );
@@ -171,11 +171,25 @@ export function InverterTool({ strings }: { strings: UiStrings }) {
     });
   }, []);
 
-  // The sample pair below the tool asks the tool to run its exact sample.
+  // The hero's thumbnails and the example cards ask the tool to run one exact
+  // sample; the hero's primary button opens the tool's own file picker.
+  const openPickerRef = useRef<() => void>(() => {});
   useEffect(() => {
-    const onSample = () => void sampleRef.current(true);
+    const onSample = (event: Event) => {
+      const kind = (event as CustomEvent<{ kind?: SampleKind }>).detail?.kind ?? "photo";
+      frameRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      void sampleRef.current(true, kind);
+    };
+    const onChoose = () => {
+      frameRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+      openPickerRef.current();
+    };
     window.addEventListener("ci:sample", onSample);
-    return () => window.removeEventListener("ci:sample", onSample);
+    window.addEventListener("ci:choose", onChoose);
+    return () => {
+      window.removeEventListener("ci:sample", onSample);
+      window.removeEventListener("ci:choose", onChoose);
+    };
   }, []);
 
   // Sample runs stay out of the task funnel: the kit skips this root's state
@@ -240,6 +254,9 @@ export function InverterTool({ strings }: { strings: UiStrings }) {
   };
 
   const openPicker = () => replaceRef.current?.click();
+  useEffect(() => {
+    openPickerRef.current = openPicker;
+  });
 
   const state: "idle" | "working" | "success" | "error" =
     phase === "working" ? "working" : phase === "success" ? "success" : phase === "error" ? "error" : "idle";

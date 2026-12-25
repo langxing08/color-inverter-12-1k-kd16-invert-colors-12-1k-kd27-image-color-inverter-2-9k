@@ -1,11 +1,19 @@
-// The home page: the tool first — one compact line (the H1), the inverter,
-// the sample pair under it — then the sections in the content's own order,
-// the questions late, and the page ending back at the tool.
-import { Closing, Faq, HeroTool, inline, Points, Section } from "../Layout";
+// The home page: a two-column hero — the words and the two ways to start on
+// the left, the same scene original and inverted on the right — then the tool,
+// the page's own sections in the content's order, the questions late, and the
+// page ending back at the tool.
+import type { ReactNode } from "react";
+import { Closing, Faq, inline, Points, Section } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { siteConfig } from "../../lib/site-config";
 import { InverterTool } from "./InverterTool";
-import { SampleGallery, SwatchPairs } from "./SampleScene";
+import {
+  ExampleCards,
+  SampleSceneSvg,
+  SwatchPairs,
+} from "./SampleScene";
+import { HeroActions } from "./HeroActions";
+import { heroThumbKinds } from "./HeroThumbs";
 import { uiStringsFor } from "../../lib/ui-strings";
 import contentRaw from "../../content/home.json";
 
@@ -20,6 +28,7 @@ type HomeSection = {
 type HomeContent = {
   h1: string;
   tagline?: string;
+  heroSub?: string;
   heroText?: string;
   sections: HomeSection[];
   faq: { question: string; answer: string }[];
@@ -34,30 +43,65 @@ export default function HomePage() {
   const closing = content.sections[content.sections.length - 1];
   const bodySections = content.sections.slice(0, -1);
   const closingLabel = content.ctas[0]?.label ?? t.invert;
+  const thumbs = heroThumbKinds.map((entry, index) => ({
+    ...entry,
+    label: [t.eyebrowPhoto, t.eyebrowLineArt, t.eyebrowMono][index] ?? entry.kind,
+  }));
   return (
     <>
       <SiteHeader config={siteConfig} />
       <main id="main">
-        <HeroTool
-          title={content.h1}
-          intro={content.heroText}
-          examples={
-            <SampleGallery
-              labels={{
-                caption: t.examplesCaption,
-                before: t.original,
-                after: t.inverted,
-                photo: t.examplePhoto,
-                lineArt: t.exampleLineArt,
-                mono: t.exampleMono,
-                use: t.sampleTry,
-              }}
-            />
-          }
-        >
-          {content.tagline ? <p className="ci-tagline">{content.tagline}</p> : null}
-          <InverterTool strings={t} />
-        </HeroTool>
+        <section className="ss-section ss-lines ci-hero" aria-labelledby="home-title">
+          <div className="ss-container">
+            <div className="ci-hero-grid">
+              <div className="ci-hero-copy">
+                {content.tagline ? <p className="ci-eyebrow">{content.tagline}</p> : null}
+                <h1 id="home-title" className="text-display">
+                  {content.h1}
+                </h1>
+                {content.heroSub ? <p className="ci-hero-sub">{content.heroSub}</p> : null}
+                <HeroActions choose={t.choose} orTry={t.orTry} kinds={thumbs} />
+              </div>
+              <figure className="ci-duo" aria-label={t.heroPairAria}>
+                <div className="ci-card ci-card-orig">
+                  <SampleSceneSvg label={t.original} />
+                </div>
+                <div className="ci-card ci-card-inv">
+                  <SampleSceneSvg inverted label={t.inverted} />
+                </div>
+                <figcaption className="ci-duo-note">{t.heroPairAria}</figcaption>
+              </figure>
+            </div>
+            <p className="ci-assurance">{t.assurance}</p>
+            {content.heroText ? (
+              <div className="ci-hero-intro">
+                <p>{inline(content.heroText)}</p>
+              </div>
+            ) : null}
+            <InverterTool strings={t} />
+          </div>
+        </section>
+        <Section id="examples" title={t.examplesCaption}>
+          <ExampleCards
+            labels={{
+              photoEyebrow: t.eyebrowPhoto,
+              photoTitle: t.examplePhotoTitle,
+              photoBody: t.examplePhoto,
+              photoSpec: t.examplePhotoSpec,
+              lineEyebrow: t.eyebrowLineArt,
+              lineTitle: t.exampleLineArtTitle,
+              lineBody: t.exampleLineArt,
+              lineSpec: t.exampleLineArtSpec,
+              monoEyebrow: t.eyebrowMono,
+              monoTitle: t.exampleMonoTitle,
+              monoBody: t.exampleMono,
+              monoSpec: t.exampleMonoSpec,
+              before: t.original,
+              after: t.inverted,
+              try: t.sampleTry,
+            }}
+          />
+        </Section>
         {content.lastUpdated ? (
           <p className="ci-updated">
             {t.updated}: <time dateTime={content.lastUpdated}>{content.lastUpdated}</time>

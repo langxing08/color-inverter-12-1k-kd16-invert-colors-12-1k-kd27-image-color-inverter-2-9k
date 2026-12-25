@@ -717,3 +717,231 @@ main > .ci-updated {
   font-size: 0.9rem;
   color: color-mix(in srgb, currentColor 62%, transparent);
 }
+
+/* ---- hero: words and ways to start on the left, the before/after pair on the right ---- */
+.ci-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: var(--space-m-l, 40px);
+  align-items: center;
+}
+
+.ci-hero-copy {
+  display: grid;
+  gap: var(--space-xs-s, 12px);
+  justify-items: start;
+}
+
+.ci-eyebrow {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--accent, var(--ci-accent));
+}
+
+.ci-hero-sub {
+  margin: 0;
+  color: var(--text-muted, var(--ci-muted));
+  max-inline-size: 46ch;
+}
+
+.ci-choose {
+  margin-top: var(--space-2xs-xs, 8px);
+  font-size: 1.12rem;
+  padding: 14px 30px;
+}
+
+.ci-try {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: var(--space-3xs-2xs, 4px);
+  color: var(--text-muted, var(--ci-muted));
+  font-size: 0.95rem;
+}
+
+.ci-thumb {
+  padding: 0;
+  border: 1px solid var(--line, var(--ci-line));
+  border-radius: var(--radius, var(--ci-radius));
+  background: var(--surface, var(--ci-surface));
+  overflow: hidden;
+  inline-size: 58px;
+  block-size: 36px;
+  cursor: pointer;
+  transition: border-color 120ms ease, transform 120ms ease;
+}
+
+.ci-thumb svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ci-thumb:hover {
+  border-color: var(--accent, var(--ci-accent));
+  transform: translateY(-1px);
+}
+
+/* the tilted original / inverted pair, both cards drawn in code */
+.ci-duo {
+  margin: 0;
+  display: grid;
+  gap: var(--space-2xs-xs, 8px);
+  justify-items: center;
+}
+
+.ci-card {
+  inline-size: min(100%, 330px);
+  padding: 8px;
+  border-radius: var(--radius-lg, var(--ci-radius-lg));
+  background: var(--surface, var(--ci-surface));
+  border: 1px solid var(--line, var(--ci-line));
+  box-shadow: 0 14px 30px rgb(0 0 0 / 0.28);
+}
+
+.ci-card svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--radius, var(--ci-radius)) - 4px);
+}
+
+.ci-card-orig {
+  justify-self: start;
+  transform: rotate(-2.4deg);
+}
+
+.ci-card-inv {
+  justify-self: end;
+  margin-top: -30px;
+  transform: rotate(2.6deg);
+}
+
+.ci-duo-note {
+  margin: 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-muted, var(--ci-muted));
+}
+
+/* the reassurance line under the hero */
+.ci-assurance {
+  margin: var(--space-m-l, 40px) auto 0;
+  max-inline-size: 60ch;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--text-muted, var(--ci-muted));
+}
+
+.ci-hero-intro {
+  margin: var(--space-s-m, 20px) auto 0;
+  max-inline-size: 62ch;
+}
+
+.ci-hero-intro p {
+  margin: 0;
+}
+
+/* ---- examples: three editorial cards, each with its own way to try that sample ---- */
+.ci-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.ci-card-ex {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  min-width: 0;
+  padding: 18px;
+  border-radius: var(--radius-lg, var(--ci-radius-lg));
+  background: var(--surface, var(--ci-surface));
+  border: 1px solid var(--line, var(--ci-line));
+}
+
+.ci-card-eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent, var(--ci-accent));
+}
+
+.ci-card-ex h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.ci-card-body {
+  margin: 0;
+  color: var(--text-muted, var(--ci-muted));
+}
+
+.ci-card-ex .ci-example-pair {
+  gap: 8px;
+}
+
+.ci-card-ex .ci-example-pair svg {
+  border-radius: var(--radius, var(--ci-radius));
+}
+
+/* the line-art pair sits on one flat mid tone, so both the dark strokes and
+   their white inversions read against it */
+.ci-pair-flat {
+  background: #9aa2ad;
+  padding: 6px;
+}
+
+.ci-pair-flat svg {
+  background: transparent;
+}
+
+.ci-card-spec {
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line, var(--ci-line));
+  font-size: 0.85rem;
+  color: var(--text-muted, var(--ci-muted));
+}
+
+.ci-try-link {
+  justify-self: start;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent, var(--ci-accent));
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.ci-try-link:hover {
+  filter: brightness(1.15);
+}
+
+@media (max-width: 900px) {
+  .ci-hero-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-m, 24px);
+  }
+
+  .ci-hero-copy {
+    justify-items: start;
+  }
+
+  .ci-card-inv {
+    margin-top: -18px;
+  }
+
+  .ci-cards {
+    grid-template-columns: 1fr;
+  }
+}
