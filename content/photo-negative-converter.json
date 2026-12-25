@@ -1,0 +1,73 @@
+{
+  "title": "Negative Image Converter – Make a Photo Negative Online",
+  "description": "Turn any photo into a negative image right in your browser. Flip colors instantly, compare with the original, keep transparency, and download — no upload needed.",
+  "h1": "Negative Image Converter",
+  "heroText": "This negative image converter is already set up for the job: paste or pick a photo and your browser flips every RGB value to its negative, showing the result beside the original so you can compare before you download. No sign-up, no usage caps, and the tool below loads with a sample photo so you can see a finished negative in one click.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "how-to-make-a-photo-negative",
+      "title": "How to Make a Photo Negative",
+      "body": "The tool on this page needs no settings to hunt for — the negative conversion is what it does, so going from photo to negative takes three moves:",
+      "items": [
+        {
+          "title": "1. Add your photo",
+          "body": "Drag it onto the tool, pick it from a file dialog, or paste an image you've already copied with Ctrl+V."
+        },
+        {
+          "title": "2. The negative appears",
+          "body": "Instantly, right in your browser: every pixel's color values flip and the negative shows up next to the original, so you can judge the effect side by side without opening anything else."
+        },
+        {
+          "title": "3. Download or copy it",
+          "body": "Save the negative image to your device or copy it to your clipboard, at the same resolution your photo came in."
+        }
+      ]
+    },
+    {
+      "id": "negative-vs-inverted",
+      "title": "Is a Negative the Same as Inverted Colors?",
+      "body": "For digital images, yes. A photo negative is what you get when each pixel's red, green and blue channel is replaced by 255 minus its value: pure white turns pure black, and every color lands on its complement across the wheel — red becomes cyan, blue becomes orange. That is exactly the arithmetic this tool applies, pixel by pixel, on a canvas inside your browser. Film negatives are a different material. Real film has an orange-tinted base and inverts tones along its own response curve, not a clean 255-minus flip, so a scanned film negative will not look 'corrected' after this kind of inversion alone. What this page does is take ordinary digital photos and give them the negative treatment — the look film would have produced of the same scene."
+    },
+    {
+      "id": "why-this-tool",
+      "title": "Why a Dedicated Negative Image Converter Beats an Editor",
+      "body": "A photo editor can produce a negative too, but it asks you to install software, find the right adjustment layer, and work through an export dialog before you see the result. Here the page is the tool: it opens ready to convert, with the sample photo already loaded, so a single click shows you a finished negative before your own file is involved. The side-by-side original comparison is the part people end up relying on — color flips are hard to picture in advance, and seeing your actual photo next to its negative, rather than toggling a preview on and off, makes it obvious in one glance whether the effect is what you wanted. If it is, the download button is right there; if not, drop in a different photo and try again immediately."
+    },
+    {
+      "id": "privacy",
+      "title": "Your Photo Never Leaves Your Device",
+      "body": "The flip runs locally in your browser through the canvas API. There is no upload path on this site for your photo to travel through — nothing is sent to a server, nothing is stored after you close the tab. This page makes the same promise our privacy policy at /privacy/ makes, and the code matches it."
+    },
+    {
+      "id": "related",
+      "title": "Related Tools on This Site",
+      "body": "The same inverter powers every page here, preset for different jobs. If your image is a PNG with transparent areas, [invert PNG colors with transparency kept](/invert-png-colors/). For any other image, the homepage color inverter at / handles the general case."
+    },
+    {
+      "id": "back-to-tool",
+      "title": "Convert a Photo to a Negative Now",
+      "body": "The converter is at the top of this page, ready with its sample. Scroll up, paste your photo with Ctrl+V or pick one, and the negative appears beside the original instantly — download it when it looks right.",
+      "items": [
+        {
+          "title": "Make a picture negative",
+          "body": "Back to the tool above to convert your photo to a negative — no waiting, and the comparison view is already set up."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does it work with transparent PNGs?",
+      "answer": "Yes. The tool flips only the red, green and blue channels of each pixel and leaves the alpha channel untouched, so a transparent logo or sticker comes out with reversed colors and exactly the same transparent areas as before. Soft, semi-transparent edges keep their original blending."
+    },
+    {
+      "question": "Can I convert a negative back to a positive?",
+      "answer": "Yes. Color inversion is its own inverse: applying the same flip a second time to a negative brings back the original colors exactly. That makes the tool handy for checking work — a photo you already inverted can be flipped again to confirm it returns to normal."
+    },
+    {
+      "question": "Why does the negative of some photos look washed out?",
+      "answer": "Inversion flips values but adds no contrast, so a very dark or very flat photo produces a very bright or flat negative. If the result looks washed out, the source photo's contrast is the cause — pick a photo with a fuller range of light and shadow and the negative will carry that range across."
+    }
+  ]
+}

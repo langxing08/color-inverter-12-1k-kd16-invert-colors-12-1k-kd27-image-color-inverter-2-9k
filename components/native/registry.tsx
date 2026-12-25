@@ -6,6 +6,7 @@ import type { PageContent } from "../../lib/content";
 
 import HomePage from "./HomePage";
 import InvertPngColorsPage from "./InvertPngColorsPage";
+import PhotoNegativeConverterPage from "./PhotoNegativeConverterPage";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
 import PrivacyPage from "./PrivacyPage";
@@ -24,6 +25,7 @@ export type NativeRouteProps = {
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/invert-png-colors/": InvertPngColorsPage,
+  "/photo-negative-converter/": PhotoNegativeConverterPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/privacy/": PrivacyPage,

@@ -30,13 +30,14 @@ type VariantContent = {
 const content = contentRaw as unknown as VariantContent;
 
 /** Routes this site serves; anything else a body names stays plain text. */
-const SITE_LINK_PATTERN = /(\/privacy\/|homepage tool|PNG specification)/g;
+const SITE_LINK_PATTERN = /(\/privacy\/|\/photo-negative-converter\/|homepage tool|PNG specification)/g;
+/** Markdown links the copy wrote itself: [label](href). */
+const MARKDOWN_LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
 
-/** The copy's words as they are, with the site's own paths as links. */
-function withSiteLinks(text: string): ReactNode {
+/** Link the site's own bare paths; leave everything else as written. */
+function linkPlain(text: string, nextKey: () => number): ReactNode[] {
   const parts: ReactNode[] = [];
   let last = 0;
-  let key = 0;
   let matched = false;
   for (const match of text.matchAll(SITE_LINK_PATTERN)) {
     matched = true;
@@ -47,10 +48,10 @@ function withSiteLinks(text: string): ReactNode {
         ? "/"
         : match[0] === "PNG specification"
           ? "https://www.w3.org/TR/PNG/"
-          : "/privacy/";
+          : match[0];
     parts.push(
       <a
-        key={key++}
+        key={nextKey()}
         href={href}
         {...(href.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       >
@@ -59,8 +60,36 @@ function withSiteLinks(text: string): ReactNode {
     );
     last = at + match[0].length;
   }
-  if (!matched) return text;
+  if (!matched) return [text];
   if (last < text.length) parts.push(text.slice(last));
+  return parts;
+}
+
+/** The copy's words as they are, with its markdown links and the site's own paths as anchors. */
+function withSiteLinks(text: string): ReactNode {
+  const parts: ReactNode[] = [];
+  let key = 0;
+  const nextKey = () => key++;
+  let last = 0;
+  let matched = false;
+  for (const match of text.matchAll(MARKDOWN_LINK)) {
+    matched = true;
+    const at = match.index ?? 0;
+    if (at > last) parts.push(...linkPlain(text.slice(last, at), nextKey));
+    const href = match[2];
+    parts.push(
+      <a
+        key={nextKey()}
+        href={href}
+        {...(href.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      >
+        {match[1]}
+      </a>,
+    );
+    last = at + match[0].length;
+  }
+  if (!matched) return linkPlain(text, nextKey);
+  if (last < text.length) parts.push(...linkPlain(text.slice(last), nextKey));
   return parts;
 }
 

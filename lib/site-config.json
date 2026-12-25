@@ -165,6 +165,17 @@
       "navLabel": "Invert PNG colors",
       "lastModified": "2026-12-24",
       "canonical": "/invert-png-colors/"
+    },
+    {
+      "path": "/photo-negative-converter/",
+      "contentKey": "photo-negative-converter",
+      "role": "tool_variant",
+      "title": "Negative Image Converter – Make a Photo Negative Online",
+      "description": "Turn any photo into a negative image right in your browser. Flip colors instantly, compare with the original, keep transparency, and download — no upload needed.",
+      "index": true,
+      "navLabel": "Photo negative converter",
+      "lastModified": "2026-12-25",
+      "canonical": "/photo-negative-converter/"
     }
   ],
   "nav": [
@@ -175,6 +186,10 @@
     {
       "label": "Invert PNG colors",
       "href": "/invert-png-colors/"
+    },
+    {
+      "label": "Photo negative converter",
+      "href": "/photo-negative-converter/"
     },
     {
       "label": "Contact",
@@ -643,6 +658,10 @@
         {
           "label": "Invert PNG colors",
           "href": "/invert-png-colors/"
+        },
+        {
+          "label": "Photo negative converter",
+          "href": "/photo-negative-converter/"
         }
       ]
     },
