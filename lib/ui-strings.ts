@@ -8,9 +8,8 @@ export const uiStrings = {
     menu: "Menu",
     // The inverter tool
     toolLabel: "Color inverter",
-    dropTitle: "Drop an image here, paste it, or choose a file",
-    dropHint:
-      "PNG, JPG, WebP or GIF, up to 50 MB. Nothing uploads; the image stays on your device.",
+    dropTitle: "Drop, paste, or choose an image",
+    dropHint: "PNG, JPG, WebP or GIF, up to 50 MB. Nothing uploads.",
     choose: "Choose image",
     replace: "Replace",
     sample: "Try a sample image",
@@ -39,7 +38,7 @@ export const uiStrings = {
     exampleMono: "In a monochrome image, light and dark simply trade places.",
     orTry: "Or try:",
     assurance: "Free · no account · local image processing",
-    heroPairAria: "The same little scene before and after color inversion",
+    heroPairAria: "Before and after inversion",
     eyebrowPhoto: "Photo",
     eyebrowLineArt: "Line art",
     eyebrowMono: "Monochrome",
