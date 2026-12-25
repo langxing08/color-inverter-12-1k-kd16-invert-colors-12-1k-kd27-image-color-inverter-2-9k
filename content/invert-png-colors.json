@@ -46,11 +46,11 @@
       "items": [
         {
           "title": "1. Drag in or paste the JPG",
-          "body": "Drop the file onto the tool, pick it in the file dialog, or paste a copied image with Ctrl+V."
+          "body": "It goes into the same drop zone the PNG steps describe — no converter and no format choice in front of it."
         },
         {
           "title": "2. Press invert",
-          "body": "Every pixel's red, green and blue values flip to their opposite, right in your browser, and the flipped image appears beside the original."
+          "body": "It flips exactly as the PNG walk-through shows: decoded in your browser, flipped pixel by pixel, with no conversion step in between."
         },
         {
           "title": "3. Download",

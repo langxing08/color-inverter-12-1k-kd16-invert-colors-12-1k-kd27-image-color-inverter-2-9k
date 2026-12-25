@@ -31,6 +31,7 @@ export const uiStrings = {
     faqTitle: "Frequently asked questions",
     pairsCaption: "Each color above its exact opposite: 255 minus the value, channel by channel",
     sampleCaption: "Sample: the same little scene, before and after inversion",
+    sampleCaptionJpg: "Sample: a JPG photo, before and after the flip",
     sampleTry: "Try this example",
     examplesCaption: "Examples: three kinds of image, before and after inversion",
     examplePhoto: "A photo becomes its full negative: every color flips to its opposite.",

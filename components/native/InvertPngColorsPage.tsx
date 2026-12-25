@@ -119,7 +119,7 @@ export default function InvertPngColorsPage() {
             {section.id === "jpg-example" ? (
               <SamplePair
                 sampleKind="photo-jpg"
-                labels={{ caption: t.sampleCaption, before: t.original, after: t.inverted, use: t.sampleTry }}
+                labels={{ caption: t.sampleCaptionJpg, before: t.original, after: t.inverted, use: t.sampleTry }}
               />
             ) : null}
             {section.items?.length ? (
