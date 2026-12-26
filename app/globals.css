@@ -893,6 +893,14 @@ main > .ci-updated {
   object-fit: cover;
 }
 
+/* the line-art sample is a transparent PNG with black strokes; on the dark
+   hero it would read as a dark block, so give transparent thumbs a light
+   checkerboard backing that lets the drawing read as a drawing */
+.ci-thumb img.ci-thumb-alpha {
+  background: repeating-conic-gradient(#f5f5f5 0% 25%, #dedede 0% 50%);
+  background-size: 12px 12px;
+}
+
 .ci-thumb:hover {
   opacity: 0.85;
 }
