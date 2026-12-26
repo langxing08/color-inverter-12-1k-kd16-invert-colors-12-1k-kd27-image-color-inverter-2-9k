@@ -1,0 +1,77 @@
+{
+  "updated": "2026-12-26",
+  "assets": [
+    {
+      "caseKind": "sunset landscape",
+      "files": [
+        "public/samples/photo.webp",
+        "public/samples/photo-inverted.webp"
+      ],
+      "source": "Wikimedia Commons (CC0-released Unsplash donation)",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Matterhorn_sunset_2016_(Unsplash).jpg",
+      "photographer": "Sam Ferrara samferrara",
+      "license": "CC0",
+      "invertedBy": "the site's own 255-RGB pipeline"
+    },
+    {
+      "caseKind": "portrait (skin tones + colorful background)",
+      "files": [
+        "public/samples/portrait.webp",
+        "public/samples/portrait-inverted.webp"
+      ],
+      "source": "Wikimedia Commons (CC0-released Unsplash donation)",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Woman_with_braids_in_front_of_graffiti_(Unsplash_YG9Z-rN6Q5M).jpg",
+      "photographer": "giano currie giano",
+      "license": "CC0",
+      "invertedBy": "the site's own 255-RGB pipeline"
+    },
+    {
+      "caseKind": "colorful still life",
+      "files": [
+        "public/samples/still.webp",
+        "public/samples/still-inverted.webp"
+      ],
+      "source": "Wikimedia Commons (CC0-released Unsplash donation)",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Decorative_Vegetables_(Unsplash).jpg",
+      "photographer": "Pavan Trikutam ptrikutam",
+      "license": "CC0",
+      "invertedBy": "the site's own 255-RGB pipeline"
+    },
+    {
+      "caseKind": "night city lights",
+      "files": [
+        "public/samples/night.webp",
+        "public/samples/night-inverted.webp"
+      ],
+      "source": "Wikimedia Commons (CC0-released Unsplash donation)",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Petunia_and_the_city_night_lights_(Unsplash).jpg",
+      "photographer": "Matthew Henry matthewhenry",
+      "license": "CC0",
+      "invertedBy": "the site's own 255-RGB pipeline"
+    },
+    {
+      "caseKind": "single-hue gradient",
+      "files": [
+        "public/samples/mono.webp",
+        "public/samples/mono-inverted.webp"
+      ],
+      "source": "Wikimedia Commons (U.S. public-domain photo)",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:CLEAR_SKY_2018_(4805785).jpg",
+      "photographer": "U.S. Air National Guard photo by Tech. Sgt. Charles Vaughn",
+      "license": "Public domain",
+      "invertedBy": "the site's own 255-RGB pipeline"
+    },
+    {
+      "caseKind": "black-and-white line art on transparency",
+      "files": [
+        "public/samples/line.png",
+        "public/samples/line-inverted.png"
+      ],
+      "source": "Cleveland Museum of Art Open Access",
+      "sourcePage": "https://clevelandart.org/art/1957.498",
+      "photographer": "Fra Bartolommeo (Italian, 1472–1517)",
+      "license": "CC0 1.0 (museum open access)",
+      "invertedBy": "the site's own 255-RGB pipeline"
+    }
+  ]
+}

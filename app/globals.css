@@ -234,10 +234,18 @@ a.ss-primary {
   filter: brightness(1.12);
 }
 
-/* the drop zone leads the first screen on desktop */
+/* the drop zone leads the first screen on desktop: taller zone, larger title */
 @media (min-width: 901px) {
   .ss-drop {
-    min-block-size: 340px;
+    min-block-size: 400px;
+  }
+
+  .ci-drop-title {
+    font-size: 1.6rem;
+  }
+
+  .ci-zone {
+    padding: 48px 32px;
   }
 }
 
@@ -469,12 +477,8 @@ a.ss-primary {
     padding-block: var(--space-m, 24px);
   }
 
-  .ci-hero-grid {
-    gap: var(--space-s, 16px);
-  }
-
-  .ci-hero-copy {
-    gap: var(--space-3xs-2xs, 4px);
+  .ci-hero-row {
+    row-gap: 2px;
   }
 
   .ci-eyebrow {
@@ -819,23 +823,26 @@ main > .ci-updated {
   color: color-mix(in srgb, currentColor 62%, transparent);
 }
 
-/* ---- hero: the words on the left, the tool itself on the right, so it sits
-   in the first screen; the before/after pair moves below the grid ---- */
-.ci-hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-  gap: var(--space-m-l, 40px);
-  align-items: start;
+/* ---- hero: one compact copy row (eyebrow + title + one-line sub), then the
+   tool full width below it, so the tool leads the first screen ---- */
+.ci-hero-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px var(--space-s, 16px);
+}
+
+.ci-hero-row h1 {
+  margin: 0;
+}
+
+.ci-hero-row .ci-hero-sub {
+  margin: 0;
 }
 
 .ci-hero-tool {
   min-inline-size: 0;
-}
-
-.ci-hero-copy {
-  display: grid;
-  gap: var(--space-xs-s, 12px);
-  justify-items: start;
+  margin-top: var(--space-s, 16px);
 }
 
 .ci-eyebrow {
@@ -886,15 +893,23 @@ main > .ci-updated {
   object-fit: cover;
 }
 
+/* the line-art sample is a transparent PNG with black strokes; on the dark
+   hero it would read as a dark block, so give transparent thumbs a light
+   checkerboard backing that lets the drawing read as a drawing */
+.ci-thumb img.ci-thumb-alpha {
+  background: repeating-conic-gradient(#f5f5f5 0% 25%, #dedede 0% 50%);
+  background-size: 12px 12px;
+}
+
 .ci-thumb:hover {
   opacity: 0.85;
 }
 
 /* the original / inverted pair: two real sample-photo cards side by side at
-   the hero tool column's width, so the inversion reads at a glance */
+   the tool's full container width, so the inversion reads at a glance */
 .ci-duo {
   margin: var(--space-m-l, 40px) auto 0;
-  max-inline-size: min(100%, 716px);
+  max-inline-size: 100%;
   display: grid;
   grid-template-columns: 45% 45%;
   justify-content: space-between;
@@ -1059,15 +1074,6 @@ main > .ci-updated {
 }
 
 @media (max-width: 900px) {
-  .ci-hero-grid {
-    grid-template-columns: 1fr;
-    gap: var(--space-m, 24px);
-  }
-
-  .ci-hero-copy {
-    justify-items: start;
-  }
-
   .ci-cards {
     grid-template-columns: 1fr;
   }

@@ -6,7 +6,7 @@ export type HeroThumb = { kind: SampleKind; thumb: ReactNode };
 
 /** Photo thumbnail: the bundled sample asset itself, the exact image an
  * example card shows and the tool loads — same file, no redrawing. */
-function PhotoThumb({ kind }: { kind: SampleKind }) {
+function PhotoThumb({ kind, alpha }: { kind: SampleKind; alpha?: boolean }) {
   return (
     <img
       src={sampleImagePath(kind)}
@@ -15,12 +15,13 @@ function PhotoThumb({ kind }: { kind: SampleKind }) {
       loading="lazy"
       alt=""
       aria-hidden="true"
+      className={alpha ? "ci-thumb-alpha" : undefined}
     />
   );
 }
 
 export const heroThumbKinds: HeroThumb[] = [
   { kind: "photo", thumb: <PhotoThumb kind="photo" /> },
-  { kind: "line", thumb: <PhotoThumb kind="line" /> },
+  { kind: "line", thumb: <PhotoThumb kind="line" alpha /> },
   { kind: "mono", thumb: <PhotoThumb kind="mono" /> },
 ];
