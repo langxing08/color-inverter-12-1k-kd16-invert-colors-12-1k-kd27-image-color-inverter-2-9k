@@ -445,7 +445,8 @@ a.ss-primary {
   border-radius: var(--radius, var(--ci-radius));
 }
 
-.ci-example-pair svg {
+.ci-example-pair svg,
+.ci-example-pair img {
   display: block;
   width: 100%;
   height: auto;
@@ -874,10 +875,15 @@ main > .ci-updated {
   transition: opacity 120ms ease;
 }
 
-.ci-thumb svg {
+.ci-thumb svg,
+.ci-thumb img {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+.ci-thumb img {
+  object-fit: cover;
 }
 
 .ci-thumb:hover {
@@ -1036,6 +1042,18 @@ main > .ci-updated {
   padding-top: 8px;
   border-top: 1px solid var(--line, var(--ci-line));
   font-size: 0.85rem;
+  color: var(--text-muted, var(--ci-muted));
+}
+
+/* the examples block: the card grid plus its credit line */
+.ci-examples {
+  display: grid;
+  gap: 14px;
+}
+
+.ci-samples-credit {
+  margin: 0;
+  font-size: 0.82rem;
   color: var(--text-muted, var(--ci-muted));
 }
 

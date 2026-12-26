@@ -1,0 +1,52 @@
+{
+  "line": {
+    "kind": "line",
+    "license": "cc0 (site-generated)",
+    "bytes": 21433
+  },
+  "mono": {
+    "kind": "mono",
+    "license": "cc0 (site-generated)",
+    "bytes": 10208
+  },
+  "photo": {
+    "kind": "photo",
+    "title": "color-820181",
+    "creator": "asarstudios",
+    "license": "pdm",
+    "source": "https://www.flickr.com/photos/59509714@N06/21583340599",
+    "provider": "flickr",
+    "hues": 12,
+    "bytes": 13158
+  },
+  "portrait": {
+    "kind": "portrait",
+    "title": "Portrait of European woman in traditional balinese wedding ceremony costume.",
+    "creator": "Artem Beliaikin",
+    "license": "cc0",
+    "source": "https://www.flickr.com/photos/157635012@N07/43968275312",
+    "provider": "flickr",
+    "hues": 9,
+    "bytes": 33163
+  },
+  "still": {
+    "kind": "still",
+    "title": "Fruit Arrangement: Peaches and Plumbs on a Slab of Marble",
+    "creator": "Georg Dionysius Ehret (German, 1708–1770)",
+    "license": "cc0",
+    "source": "https://clevelandart.org/art/1962.187",
+    "provider": "clevelandmuseum",
+    "hues": 9,
+    "bytes": 25874
+  },
+  "night": {
+    "kind": "night",
+    "title": "São Paulo - Skyline by night",
+    "creator": "Andre Deak",
+    "license": "cc0",
+    "source": "https://www.flickr.com/photos/30578078@N00/1816831388",
+    "provider": "flickr",
+    "hues": 8,
+    "bytes": 51931
+  }
+}

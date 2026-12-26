@@ -15,6 +15,19 @@ const MAX_PIXELS = 80_000_000;
 const ACCEPT = "image/png,image/jpeg,image/webp,image/gif";
 const ALLOWED = new Set(["image/png", "image/jpeg", "image/webp", "image/gif"]);
 
+// The six bundled sample photos (public-domain / CC0), served locally from
+// /samples/ — the same files the example cards show, inverted twins produced
+// by this site's own 255 − RGB pipeline. Sample runs fetch these from the
+// site itself; there is no external image host anywhere in the flow.
+const SAMPLE_ASSETS: Partial<Record<SampleKind, { src: string; type: "image/jpeg" | "image/png" }>> = {
+  photo: { src: "/samples/photo.jpg", type: "image/jpeg" },
+  portrait: { src: "/samples/portrait.jpg", type: "image/jpeg" },
+  still: { src: "/samples/still.jpg", type: "image/jpeg" },
+  night: { src: "/samples/night.jpg", type: "image/jpeg" },
+  line: { src: "/samples/line.png", type: "image/png" },
+  mono: { src: "/samples/mono.png", type: "image/png" },
+};
+
 type Phase = "empty" | "loaded" | "working" | "success" | "error";
 type Run = { url: string; blob: Blob; w: number; h: number; bytes: number };
 
@@ -146,6 +159,25 @@ export function InverterTool({ strings }: { strings: UiStrings }) {
   // action, which removes the mark and ends in success or error.
   const loadSample = useCallback(
     async (kind: SampleKind = "photo") => {
+      // A real run uses the bundled photo asset, fetched locally and fed
+      // through the same pipeline as any visitor upload; if it cannot be
+      // fetched, the drawn-canvas scene below still visibly completes the
+      // sample (deterministic in-page fallback).
+      const asset = SAMPLE_ASSETS[kind];
+      if (asset) {
+        try {
+          const response = await fetch(asset.src);
+          if (!response.ok) throw new Error("sample asset missing");
+          const blob = await response.blob();
+          const ext = asset.type === "image/jpeg" ? "jpg" : "png";
+          loadFile(new File([blob], `color-inverter-sample-${kind}.${ext}`, { type: asset.type }), true);
+          return;
+        } catch {
+          // fall through to the drawn scene below
+        }
+      }
+      const fallbackKind: "photo" | "photo-jpg" | "line" | "mono" =
+        kind === "line" ? "line" : kind === "mono" ? "mono" : kind === "photo-jpg" ? "photo-jpg" : "photo";
       let blob: Blob;
       try {
         const canvas = document.createElement("canvas");
@@ -153,8 +185,8 @@ export function InverterTool({ strings }: { strings: UiStrings }) {
         canvas.height = SAMPLE_H * 2;
         const ctx = canvas.getContext("2d");
         if (!ctx) throw new DeviceLimitError();
-        drawSampleScene(ctx, 2, kind);
-        const asJpg = kind.endsWith("-jpg");
+        drawSampleScene(ctx, 2, fallbackKind);
+        const asJpg = fallbackKind.endsWith("-jpg");
         const made = await new Promise<Blob | null>((resolve) =>
           canvas.toBlob(resolve, asJpg ? "image/jpeg" : "image/png", 0.92),
         );
@@ -166,11 +198,11 @@ export function InverterTool({ strings }: { strings: UiStrings }) {
         setPhase("error");
         return;
       }
-      const asJpg = kind.endsWith("-jpg");
+      const asJpg = fallbackKind.endsWith("-jpg");
       loadFile(
         new File(
           [blob],
-          `color-inverter-sample-${kind}.${asJpg ? "jpg" : "png"}`,
+          `color-inverter-sample-${fallbackKind}.${asJpg ? "jpg" : "png"}`,
           { type: asJpg ? "image/jpeg" : "image/png" },
         ),
         true,

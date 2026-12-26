@@ -87,21 +87,54 @@ export default function HomePage() {
         <Section id="examples" title={t.examplesCaption}>
           <ExampleCards
             labels={{
-              photoEyebrow: t.eyebrowPhoto,
-              photoTitle: t.examplePhotoTitle,
-              photoBody: t.examplePhoto,
-              photoSpec: t.examplePhotoSpec,
-              lineEyebrow: t.eyebrowLineArt,
-              lineTitle: t.exampleLineArtTitle,
-              lineBody: t.exampleLineArt,
-              lineSpec: t.exampleLineArtSpec,
-              monoEyebrow: t.eyebrowMono,
-              monoTitle: t.exampleMonoTitle,
-              monoBody: t.exampleMono,
-              monoSpec: t.exampleMonoSpec,
+              cards: [
+                {
+                  kind: "photo",
+                  eyebrow: t.eyebrowPhoto,
+                  title: t.examplePhotoTitle,
+                  body: t.examplePhoto,
+                  spec: t.examplePhotoSpec,
+                },
+                {
+                  kind: "portrait",
+                  eyebrow: t.eyebrowPortrait,
+                  title: t.examplePortraitTitle,
+                  body: t.examplePortrait,
+                  spec: t.examplePortraitSpec,
+                },
+                {
+                  kind: "still",
+                  eyebrow: t.eyebrowStill,
+                  title: t.exampleStillTitle,
+                  body: t.exampleStill,
+                  spec: t.exampleStillSpec,
+                },
+                {
+                  kind: "line",
+                  eyebrow: t.eyebrowLineArt,
+                  title: t.exampleLineArtTitle,
+                  body: t.exampleLineArt,
+                  spec: t.exampleLineArtSpec,
+                },
+                {
+                  kind: "mono",
+                  eyebrow: t.eyebrowMono,
+                  title: t.exampleMonoTitle,
+                  body: t.exampleMono,
+                  spec: t.exampleMonoSpec,
+                },
+                {
+                  kind: "night",
+                  eyebrow: t.eyebrowNight,
+                  title: t.exampleNightTitle,
+                  body: t.exampleNight,
+                  spec: t.exampleNightSpec,
+                },
+              ],
               before: t.original,
               after: t.inverted,
               try: t.sampleTry,
+              credit: t.samplesCredit,
             }}
           />
         </Section>

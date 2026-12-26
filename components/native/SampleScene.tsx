@@ -274,25 +274,35 @@ export function drawSampleScene(ctx: CanvasRenderingContext2D, scale = 1, kind: 
   return drawScene(ctx, scale);
 }
 
-/** The three example scenes, by name; each can be loaded into the tool as its sample. */
-export type SampleKind = "photo" | "photo-jpg" | "line" | "mono";
+/** The six example scenes, by name; each can be loaded into the tool as its
+ * sample. The six real kinds resolve to the bundled photo assets in
+ * /samples/; "photo-jpg" is the legacy drawn-canvas scene kept for pages
+ * that still use it (SamplePair). */
+export type SampleKind =
+  | "photo"
+  | "portrait"
+  | "still"
+  | "line"
+  | "mono"
+  | "night"
+  | "photo-jpg";
+
+import { sampleImagePath } from "../../lib/sample-assets";
+
+export type ExampleCardData = {
+  kind: SampleKind;
+  eyebrow: string;
+  title: string;
+  body: string;
+  spec: string;
+};
 
 export type ExampleCardsLabels = {
-  photoEyebrow: string;
-  photoTitle: string;
-  photoBody: string;
-  photoSpec: string;
-  lineEyebrow: string;
-  lineTitle: string;
-  lineBody: string;
-  lineSpec: string;
-  monoEyebrow: string;
-  monoTitle: string;
-  monoBody: string;
-  monoSpec: string;
+  cards: ExampleCardData[];
   before: string;
   after: string;
   try: string;
+  credit?: string;
 };
 
 /** A quiet divider arrow between a pair's original and inverted mini-cards. */
@@ -346,55 +356,44 @@ function PickPair({
   );
 }
 
-/** The examples under the tool: three editorial cards; each card's pair image is clickable and loads its sample. */
+/** The examples under the tool: six editorial cards over the bundled photo
+ * assets, original / inverted side by side; each card's pair image is
+ * clickable and loads that exact sample into the tool. */
 export function ExampleCards({ labels }: { labels: ExampleCardsLabels }) {
   return (
-    <div className="ci-cards" data-shipsite-sample="">
-      <article className="ci-card-ex">
-        <p className="ci-card-eyebrow">{labels.photoEyebrow}</p>
-        <h3>{labels.photoTitle}</h3>
-        <p className="ci-card-body">{labels.photoBody}</p>
-        <PickPair kind="photo" label={labels.try}>
-          <figure className="ci-pair-card">
-            <SampleSceneSvg label={labels.before} />
-          </figure>
-          <PairArrow />
-          <figure className="ci-pair-card">
-            <SampleSceneSvg inverted label={labels.after} />
-          </figure>
-        </PickPair>
-        <p className="ci-card-spec">{labels.photoSpec}</p>
-      </article>
-      <article className="ci-card-ex">
-        <p className="ci-card-eyebrow">{labels.lineEyebrow}</p>
-        <h3>{labels.lineTitle}</h3>
-        <p className="ci-card-body">{labels.lineBody}</p>
-        <PickPair kind="line" label={labels.try}>
-          <figure className="ci-pair-card">
-            <LineArtSvg label={labels.before} />
-          </figure>
-          <PairArrow />
-          <figure className="ci-pair-card">
-            <LineArtSvg inverted label={labels.after} />
-          </figure>
-        </PickPair>
-        <p className="ci-card-spec">{labels.lineSpec}</p>
-      </article>
-      <article className="ci-card-ex">
-        <p className="ci-card-eyebrow">{labels.monoEyebrow}</p>
-        <h3>{labels.monoTitle}</h3>
-        <p className="ci-card-body">{labels.monoBody}</p>
-        <PickPair kind="mono" label={labels.try}>
-          <figure className="ci-pair-card">
-            <MonoSceneSvg label={labels.before} />
-          </figure>
-          <PairArrow />
-          <figure className="ci-pair-card">
-            <MonoSceneSvg inverted label={labels.after} />
-          </figure>
-        </PickPair>
-        <p className="ci-card-spec">{labels.monoSpec}</p>
-      </article>
+    <div className="ci-examples">
+      <div className="ci-cards" data-shipsite-sample="">
+        {labels.cards.map((card) => (
+          <article className="ci-card-ex" key={card.kind}>
+            <p className="ci-card-eyebrow">{card.eyebrow}</p>
+            <h3>{card.title}</h3>
+            <p className="ci-card-body">{card.body}</p>
+            <PickPair kind={card.kind} label={`${labels.try}: ${card.title}`}>
+              <figure className="ci-pair-card">
+                <img
+                  src={sampleImagePath(card.kind)}
+                  width={160}
+                  height={100}
+                  loading="lazy"
+                  alt={labels.before}
+                />
+              </figure>
+              <PairArrow />
+              <figure className="ci-pair-card">
+                <img
+                  src={sampleImagePath(card.kind, true)}
+                  width={160}
+                  height={100}
+                  loading="lazy"
+                  alt={labels.after}
+                />
+              </figure>
+            </PickPair>
+            <p className="ci-card-spec">{card.spec}</p>
+          </article>
+        ))}
+      </div>
+      {labels.credit ? <p className="ci-samples-credit">{labels.credit}</p> : null}
     </div>
   );
 }
