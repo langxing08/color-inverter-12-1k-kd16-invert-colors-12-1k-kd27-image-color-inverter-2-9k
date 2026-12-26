@@ -118,6 +118,10 @@
       "answer": "No — see \"Your File Never Leaves Your Device\" above: the flip runs in your browser and the site has no image-upload channel. The privacy policy at /privacy/ spells out the full data policy."
     },
     {
+      "question": "What if my image is a regular photo rather than a PNG?",
+      "answer": "The same inverter powers every page on this site, so the [negative image converter](/photo-negative-converter/) applies this identical flip to any photo, with a sample loaded the moment its page opens. One caveat it documents: a scanned film negative has an orange-tinted base, and no plain 255-minus flip fully corrects that."
+    },
+    {
       "question": "Can I invert a batch of images at once?",
       "answer": "The tool runs one image at a time, but nothing limits how many: drop in the next file, press invert, download, repeat — no sign-in and no daily cap. Each flip takes your browser only a moment, so a batch is just a short queue of one-image runs."
     }
