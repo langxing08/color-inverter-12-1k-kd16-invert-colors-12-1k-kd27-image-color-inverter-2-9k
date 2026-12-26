@@ -61,7 +61,7 @@
     {
       "id": "jpg-example",
       "title": "A Real, Clickable JPG Example, Before and After",
-      "body": "This is the page's own example, and it is live rather than a picture of a result: press \"Try this example\" and the scene loads into the tool as an actual JPG file — encoded in your browser the way your own JPG is — then shows the before and after side by side. Your JPG then takes exactly the same path."
+      "body": "This is the page's own example, and it is live rather than a picture of a result: click the before/after pair and the scene loads into the tool as an actual JPG file — encoded in your browser the way your own JPG is — then shows the before and after side by side. Your JPG then takes exactly the same path."
     },
     {
       "id": "jpg-vs-png",

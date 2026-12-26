@@ -133,12 +133,19 @@ a.ss-primary {
   white-space: nowrap;
 }
 
+/* the zone content is one label wrapping the hidden file input, so the
+   whole drop zone is the click target and the CTA pill is the only
+   button-styled element in the idle tool */
 .ci-zone {
   display: grid;
-  gap: 10px;
+  gap: 12px;
   justify-items: center;
+  align-content: center;
   text-align: center;
-  padding: 18px 14px 14px;
+  padding: 40px 24px 36px;
+  inline-size: 100%;
+  block-size: 100%;
+  cursor: pointer;
 }
 
 .ci-mark {
@@ -146,16 +153,19 @@ a.ss-primary {
 }
 
 .ci-drop-title {
+  display: block;
   margin: 2px 0 0;
   font-weight: 700;
-  font-size: 1.02rem;
+  font-size: 1.3rem;
+  line-height: 1.25;
 }
 
 .ci-drop-hint {
+  display: block;
   margin: 0;
   max-width: 36ch;
   color: var(--text-muted, var(--ci-muted));
-  font-size: 0.92rem;
+  font-size: 0.95rem;
 }
 
 .ci-have {
@@ -208,22 +218,65 @@ a.ss-primary {
   margin-top: 10px;
 }
 
-/* The tool's one prominent action, whatever the visitor's state: the
-   dropzone's choose control reads as the primary button (empty), the
-   "Invert colors" step takes over once an image is loaded, and the
-   download anchor once the run is done. */
-.ss-drop .ss-file {
-  border: 0;
+/* the idle tool's one primary control: the pill inside the drop zone */
+.ci-zone-cta {
+  display: inline-block;
+  border-radius: var(--radius, var(--ci-radius));
   background: var(--accent, CanvasText);
   color: var(--on-accent, Canvas);
   font-weight: 600;
-  font-size: 1.02rem;
-  padding: 12px 22px;
+  font-size: 1.06rem;
+  padding: 13px 26px;
   cursor: pointer;
 }
 
-.ss-drop .ss-file:hover {
+.ci-zone:hover .ci-zone-cta {
   filter: brightness(1.12);
+}
+
+/* the drop zone leads the first screen on desktop */
+@media (min-width: 901px) {
+  .ss-drop {
+    min-block-size: 340px;
+  }
+}
+
+/* Replace / Invert another read as links, not buttons */
+.ci-text-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--text-muted, var(--ci-muted));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.ci-text-link:hover {
+  color: var(--accent, var(--ci-accent));
+}
+
+/* sample entries are clickable images, not buttons */
+.ci-card-pick {
+  cursor: pointer;
+}
+
+.ci-card-pick:focus-visible {
+  outline: 2px solid var(--accent, var(--ci-accent));
+  outline-offset: 4px;
+  border-radius: var(--radius, var(--ci-radius));
+}
+
+.ci-card-pick .ci-pair-card,
+.ci-card-pick .ci-sample-fig {
+  transition: border-color 140ms ease;
+}
+
+.ci-card-pick:hover .ci-pair-card,
+.ci-card-pick:hover .ci-sample-fig {
+  border-color: var(--accent, var(--ci-accent));
 }
 
 .ci-error {
@@ -332,6 +385,10 @@ a.ss-primary {
   display: grid;
   gap: 6px;
   min-width: 0;
+  padding: 4px;
+  border: 1px solid var(--line, var(--ci-line));
+  border-radius: var(--radius-lg, var(--ci-radius-lg));
+  background: var(--surface-alt, var(--ci-surface-2));
 }
 
 .ci-sample-fig svg {
@@ -765,7 +822,7 @@ main > .ci-updated {
    in the first screen; the before/after pair moves below the grid ---- */
 .ci-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
   gap: var(--space-m-l, 40px);
   align-items: start;
 }
@@ -802,16 +859,19 @@ main > .ci-updated {
   font-size: 0.95rem;
 }
 
+/* a framed thumbnail, not a button: flat, borderless image selector with a
+   subtle hover — the hero's one button-styled element stays the drop zone's
+   own CTA */
 .ci-thumb {
   padding: 0;
-  border: 1px solid var(--line, var(--ci-line));
-  border-radius: var(--radius, var(--ci-radius));
-  background: var(--surface, var(--ci-surface));
+  border: 0;
+  border-radius: 6px;
+  background: none;
   overflow: hidden;
   inline-size: 96px;
   block-size: 64px;
   cursor: pointer;
-  transition: border-color 120ms ease, transform 120ms ease;
+  transition: opacity 120ms ease;
 }
 
 .ci-thumb svg {
@@ -821,8 +881,7 @@ main > .ci-updated {
 }
 
 .ci-thumb:hover {
-  border-color: var(--accent, var(--ci-accent));
-  transform: translateY(-1px);
+  opacity: 0.85;
 }
 
 /* the original / inverted pair, both cards drawn in code, below the hero grid */
@@ -907,10 +966,8 @@ main > .ci-updated {
   transition: transform 140ms ease, box-shadow 140ms ease;
 }
 
-.ci-card-ex:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 24px rgb(0 0 0 / 0.16);
-}
+/* no lift: the card no longer reads as a button; the pair inside it carries
+   the one subtle hover (.ci-card-pick) */
 
 @media (prefers-reduced-motion: reduce) {
   .ci-card-ex {
@@ -980,23 +1037,6 @@ main > .ci-updated {
   border-top: 1px solid var(--line, var(--ci-line));
   font-size: 0.85rem;
   color: var(--text-muted, var(--ci-muted));
-}
-
-.ci-try-link {
-  justify-self: start;
-  padding: 0;
-  border: none;
-  background: none;
-  color: var(--accent, var(--ci-accent));
-  font: inherit;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-
-.ci-try-link:hover {
-  filter: brightness(1.15);
 }
 
 @media (max-width: 900px) {

@@ -288,28 +288,31 @@ export function InverterTool({ strings }: { strings: UiStrings }) {
             </span>
           </p>
           <div className="ci-row">
-            <button type="button" className="ss-secondary" onClick={() => openPickerRef.current()}>
+            {/* Replace / Invert another are quiet links, not buttons: each
+                stage keeps exactly one primary control (invert, then download). */}
+            <button type="button" className="ci-text-link" onClick={() => openPickerRef.current()}>
               {strings.replace}
             </button>
-            <button type="button" className="ss-secondary" onClick={clear}>
+            <button type="button" className="ci-text-link" onClick={clear}>
               {strings.again}
             </button>
           </div>
         </div>
       ) : (
-        <Dropzone
-          over={over}
-          choose={strings.choose}
-          file={<input ref={pickRef} type="file" accept={ACCEPT} className="ss-file-input" onChange={onPick} />}
-        >
-          <div className="ci-zone">
+        <Dropzone over={over}>
+          {/* the whole zone is one label wrapping the hidden input: clicking
+              anywhere in it opens the picker, so the CTA pill below is the
+              only button-styled element in the idle tool */}
+          <label className="ci-zone">
+            <input ref={pickRef} type="file" accept={ACCEPT} className="ss-file-input" onChange={onPick} />
             <svg className="ci-mark" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">
               <circle cx="20" cy="28" r="12" fill="currentColor" />
               <circle cx="38" cy="28" r="12" fill="none" stroke="currentColor" strokeWidth="2.5" />
             </svg>
-            <p className="ci-drop-title">{strings.dropTitle}</p>
-            <p className="ci-drop-hint">{strings.dropHint}</p>
-          </div>
+            <span className="ci-drop-title">{strings.dropTitle}</span>
+            <span className="ci-drop-hint">{strings.dropHint}</span>
+            <span className="ci-zone-cta">{strings.choose}</span>
+          </label>
         </Dropzone>
       )}
       {file && phase !== "success" ? (

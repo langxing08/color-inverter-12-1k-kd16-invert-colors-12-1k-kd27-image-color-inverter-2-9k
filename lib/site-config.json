@@ -694,5 +694,8 @@
   ],
   "footerNote": "An independent site run by its owner — no company behind it and no affiliation with the larger tool sites named on these pages. Your images never leave your browser.",
   "attribution": false,
+  "analyticsTags": {
+    "ga4": "G-SPEL1BBCFC"
+  },
   "googleSiteVerification": "ilDoHhbJNGwfEGUDgGo0y6blfxTXS3H7kLjpyyQIdOg"
 }

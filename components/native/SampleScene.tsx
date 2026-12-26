@@ -5,6 +5,8 @@
 // are the same shapes and colors. Inversion is the same math the tool runs:
 // 255 minus the value, channel by channel, alpha untouched.
 
+import type { ReactNode } from "react";
+
 export const SAMPLE_W = 320;
 export const SAMPLE_H = 200;
 
@@ -311,17 +313,48 @@ function PairArrow() {
   );
 }
 
-/** The examples under the tool: three editorial cards, each with its own way to try that exact sample. */
-export function ExampleCards({ labels }: { labels: ExampleCardsLabels }) {
-  const tryKind = (kind: SampleKind) =>
+/** A card's before/after pair is itself the control: clicking it (or pressing
+ * Enter on it) loads that exact sample into the tool — no separate button. */
+function PickPair({
+  kind,
+  label,
+  children,
+}: {
+  kind: SampleKind;
+  label: string;
+  children: ReactNode;
+}) {
+  const pick = () =>
     window.dispatchEvent(new CustomEvent("ci:sample", { detail: { kind } }));
+  return (
+    <div
+      className="ci-example-pair ci-card-pick"
+      role="button"
+      tabIndex={0}
+      aria-label={label}
+      data-shipsite-sample=""
+      onClick={pick}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          pick();
+        }
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+/** The examples under the tool: three editorial cards; each card's pair image is clickable and loads its sample. */
+export function ExampleCards({ labels }: { labels: ExampleCardsLabels }) {
   return (
     <div className="ci-cards" data-shipsite-sample="">
       <article className="ci-card-ex">
         <p className="ci-card-eyebrow">{labels.photoEyebrow}</p>
         <h3>{labels.photoTitle}</h3>
         <p className="ci-card-body">{labels.photoBody}</p>
-        <div className="ci-example-pair">
+        <PickPair kind="photo" label={labels.try}>
           <figure className="ci-pair-card">
             <SampleSceneSvg label={labels.before} />
           </figure>
@@ -329,17 +362,14 @@ export function ExampleCards({ labels }: { labels: ExampleCardsLabels }) {
           <figure className="ci-pair-card">
             <SampleSceneSvg inverted label={labels.after} />
           </figure>
-        </div>
+        </PickPair>
         <p className="ci-card-spec">{labels.photoSpec}</p>
-        <button type="button" className="ci-try-link" data-shipsite-sample onClick={() => tryKind("photo")}>
-          {labels.try}
-        </button>
       </article>
       <article className="ci-card-ex">
         <p className="ci-card-eyebrow">{labels.lineEyebrow}</p>
         <h3>{labels.lineTitle}</h3>
         <p className="ci-card-body">{labels.lineBody}</p>
-        <div className="ci-example-pair">
+        <PickPair kind="line" label={labels.try}>
           <figure className="ci-pair-card">
             <LineArtSvg label={labels.before} />
           </figure>
@@ -347,17 +377,14 @@ export function ExampleCards({ labels }: { labels: ExampleCardsLabels }) {
           <figure className="ci-pair-card">
             <LineArtSvg inverted label={labels.after} />
           </figure>
-        </div>
+        </PickPair>
         <p className="ci-card-spec">{labels.lineSpec}</p>
-        <button type="button" className="ci-try-link" data-shipsite-sample onClick={() => tryKind("line")}>
-          {labels.try}
-        </button>
       </article>
       <article className="ci-card-ex">
         <p className="ci-card-eyebrow">{labels.monoEyebrow}</p>
         <h3>{labels.monoTitle}</h3>
         <p className="ci-card-body">{labels.monoBody}</p>
-        <div className="ci-example-pair">
+        <PickPair kind="mono" label={labels.try}>
           <figure className="ci-pair-card">
             <MonoSceneSvg label={labels.before} />
           </figure>
@@ -365,11 +392,8 @@ export function ExampleCards({ labels }: { labels: ExampleCardsLabels }) {
           <figure className="ci-pair-card">
             <MonoSceneSvg inverted label={labels.after} />
           </figure>
-        </div>
+        </PickPair>
         <p className="ci-card-spec">{labels.monoSpec}</p>
-        <button type="button" className="ci-try-link" data-shipsite-sample onClick={() => tryKind("mono")}>
-          {labels.try}
-        </button>
       </article>
     </div>
   );
@@ -381,7 +405,7 @@ export function SamplePair({
   sampleKind,
 }: {
   labels: { caption: string; before: string; after: string; use: string };
-  /** Which sample the try button loads (a JPG kind encodes a real JPG); default is the photo PNG. */
+  /** Which sample clicking the pair loads (a JPG kind encodes a real JPG); default is the photo PNG. */
   sampleKind?: SampleKind;
 }) {
   const use = () =>
@@ -389,7 +413,19 @@ export function SamplePair({
   return (
     <div className="ci-sample" data-shipsite-sample="">
       <p className="ci-sample-note">{labels.caption}</p>
-      <div className="ci-sample-grid">
+      <div
+        className="ci-sample-grid ci-card-pick"
+        role="button"
+        tabIndex={0}
+        aria-label={labels.use}
+        onClick={use}
+        onKeyDown={(event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            use();
+          }
+        }}
+      >
         <figure className="ci-sample-fig">
           <SampleSceneSvg label={labels.before} />
           <figcaption>{labels.before}</figcaption>
@@ -398,11 +434,6 @@ export function SamplePair({
           <SampleSceneSvg inverted label={labels.after} />
           <figcaption>{labels.after}</figcaption>
         </figure>
-      </div>
-      <div>
-        <button type="button" className="ss-secondary" onClick={use}>
-          {labels.use}
-        </button>
       </div>
     </div>
   );
