@@ -10,8 +10,8 @@ function PhotoThumb({ kind }: { kind: SampleKind }) {
   return (
     <img
       src={sampleImagePath(kind)}
-      width={192}
-      height={128}
+      width={88}
+      height={56}
       loading="lazy"
       alt=""
       aria-hidden="true"

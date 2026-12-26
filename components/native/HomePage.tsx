@@ -7,10 +7,7 @@ import { Closing, Faq, inline, Points, Section } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { siteConfig } from "../../lib/site-config";
 import { InverterTool } from "./InverterTool";
-import {
-  ExampleCards,
-  SampleSceneSvg,
-} from "./SampleScene";
+import { ExampleCards } from "./SampleScene";
 import { imageDerivatives } from "../../lib/images";
 import { HeroActions } from "./HeroActions";
 import { heroThumbKinds } from "./HeroThumbs";
@@ -61,18 +58,30 @@ export default function HomePage() {
                   {content.h1}
                 </h1>
                 {content.heroSub ? <p className="ci-hero-sub">{content.heroSub}</p> : null}
-                <HeroActions orTry={t.orTry} kinds={thumbs} />
               </div>
               <div className="ci-hero-tool">
                 <InverterTool strings={t} />
+                <HeroActions orTry={t.orTry} kinds={thumbs} />
               </div>
             </div>
             <figure className="ci-duo" aria-label={t.heroPairAria}>
               <div className="ci-card ci-card-orig">
-                <SampleSceneSvg label={t.original} />
+                <img
+                  src="/samples/photo.jpg"
+                  alt={t.original}
+                  width={640}
+                  height={400}
+                  loading="lazy"
+                />
               </div>
               <div className="ci-card ci-card-inv">
-                <SampleSceneSvg inverted label={t.inverted} />
+                <img
+                  src="/samples/photo-inverted.jpg"
+                  alt={t.inverted}
+                  width={640}
+                  height={400}
+                  loading="lazy"
+                />
               </div>
               <figcaption className="ci-duo-note">{t.heroPairAria}</figcaption>
             </figure>

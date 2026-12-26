@@ -869,8 +869,8 @@ main > .ci-updated {
   border-radius: 6px;
   background: none;
   overflow: hidden;
-  inline-size: 96px;
-  block-size: 64px;
+  inline-size: 88px;
+  block-size: 56px;
   cursor: pointer;
   transition: opacity 120ms ease;
 }
@@ -890,23 +890,27 @@ main > .ci-updated {
   opacity: 0.85;
 }
 
-/* the original / inverted pair, both cards drawn in code, below the hero grid */
+/* the original / inverted pair: two real sample-photo cards side by side at
+   the hero tool column's width, so the inversion reads at a glance */
 .ci-duo {
-  margin: var(--space-m-l, 40px) 0 0;
+  margin: var(--space-m-l, 40px) auto 0;
+  max-inline-size: min(100%, 716px);
   display: grid;
+  grid-template-columns: 45% 45%;
+  justify-content: space-between;
   gap: var(--space-2xs-xs, 8px);
-  justify-items: center;
 }
 
 .ci-card {
-  inline-size: min(100%, 330px);
-  padding: 8px;
+  inline-size: 100%;
+  padding: 10px;
   border-radius: var(--radius-lg, var(--ci-radius-lg));
   background: var(--surface, var(--ci-surface));
   border: 1px solid var(--line, var(--ci-line));
   box-shadow: 0 6px 18px rgb(0 0 0 / 0.14);
 }
 
+.ci-card img,
 .ci-card svg {
   display: block;
   width: 100%;
@@ -916,13 +920,10 @@ main > .ci-updated {
 
 .ci-card-orig {
   justify-self: start;
-  transform: rotate(-2.4deg);
 }
 
 .ci-card-inv {
   justify-self: end;
-  margin-top: -30px;
-  transform: rotate(2.6deg);
 }
 
 .ci-duo-note {
@@ -1065,10 +1066,6 @@ main > .ci-updated {
 
   .ci-hero-copy {
     justify-items: start;
-  }
-
-  .ci-card-inv {
-    margin-top: -18px;
   }
 
   .ci-cards {
