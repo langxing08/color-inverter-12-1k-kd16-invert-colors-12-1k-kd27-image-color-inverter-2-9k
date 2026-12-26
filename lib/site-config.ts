@@ -201,6 +201,16 @@ export type SiteConfig = {
   contactEmail?: string | null;
   /** Search Console HTML-meta content. The home page emits it; absent when the site has none. */
   googleSiteVerification?: string | null;
+  /** Analytics tags the platform keeps current. Loaded once on production
+   *  builds only, by components/AnalyticsTags.tsx. */
+  analyticsTags?: {
+    ga4?: string;
+    gtm?: string;
+    clarity?: string;
+    /** Cloudflare Web Analytics beacon token. */
+    cloudflare?: string;
+    plausible?: { domain: string; src: string };
+  } | null;
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;
