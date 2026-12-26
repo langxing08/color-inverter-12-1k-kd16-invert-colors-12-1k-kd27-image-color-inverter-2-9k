@@ -114,19 +114,32 @@ export default function InvertPngColorsPage() {
         >
           <InverterTool strings={t} />
         </HeroTool>
-        {bodySections.map((section) => (
-          <Section key={section.id} id={section.id} title={section.title} lead={section.body ? withSiteLinks(section.body) : undefined}>
-            {section.id === "jpg-example" ? (
-              <SamplePair
-                sampleKind="photo-jpg"
-                labels={{ caption: t.sampleCaptionJpg, before: t.original, after: t.inverted, use: t.sampleTry }}
-              />
+        {bodySections.map((section) => {
+          const jpgExample = section.id === "jpg-example";
+          return (
+          <Section
+            key={section.id}
+            id={section.id}
+            title={section.title}
+            lead={!jpgExample && section.body ? withSiteLinks(section.body) : undefined}
+            aside={
+              jpgExample ? (
+                <SamplePair
+                  sampleKind="photo-jpg"
+                  labels={{ caption: t.sampleCaptionJpg, before: t.original, after: t.inverted, use: t.sampleTry }}
+                />
+              ) : undefined
+            }
+          >
+            {jpgExample && section.body ? (
+              <p className="ss-lead lead">{withSiteLinks(section.body)}</p>
             ) : null}
             {section.items?.length ? (
               <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
             ) : null}
           </Section>
-        ))}
+          );
+        })}
         {content.faq.length ? (
           <Section id="faq" title={t.faqTitle}>
             <Faq
