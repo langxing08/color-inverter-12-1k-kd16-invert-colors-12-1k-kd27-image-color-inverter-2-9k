@@ -302,7 +302,7 @@ export type ExampleCardsLabels = {
   before: string;
   after: string;
   try: string;
-  credit?: string;
+  credit?: ReactNode;
 };
 
 /** A quiet divider arrow between a pair's original and inverted mini-cards. */

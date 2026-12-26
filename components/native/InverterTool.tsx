@@ -19,13 +19,13 @@ const ALLOWED = new Set(["image/png", "image/jpeg", "image/webp", "image/gif"]);
 // /samples/ — the same files the example cards show, inverted twins produced
 // by this site's own 255 − RGB pipeline. Sample runs fetch these from the
 // site itself; there is no external image host anywhere in the flow.
-const SAMPLE_ASSETS: Partial<Record<SampleKind, { src: string; type: "image/jpeg" | "image/png" }>> = {
-  photo: { src: "/samples/photo.jpg", type: "image/jpeg" },
-  portrait: { src: "/samples/portrait.jpg", type: "image/jpeg" },
-  still: { src: "/samples/still.jpg", type: "image/jpeg" },
-  night: { src: "/samples/night.jpg", type: "image/jpeg" },
+const SAMPLE_ASSETS: Partial<Record<SampleKind, { src: string; type: "image/webp" | "image/png" }>> = {
+  photo: { src: "/samples/photo.webp", type: "image/webp" },
+  portrait: { src: "/samples/portrait.webp", type: "image/webp" },
+  still: { src: "/samples/still.webp", type: "image/webp" },
+  night: { src: "/samples/night.webp", type: "image/webp" },
   line: { src: "/samples/line.png", type: "image/png" },
-  mono: { src: "/samples/mono.png", type: "image/png" },
+  mono: { src: "/samples/mono.webp", type: "image/webp" },
 };
 
 type Phase = "empty" | "loaded" | "working" | "success" | "error";
@@ -169,7 +169,7 @@ export function InverterTool({ strings }: { strings: UiStrings }) {
           const response = await fetch(asset.src);
           if (!response.ok) throw new Error("sample asset missing");
           const blob = await response.blob();
-          const ext = asset.type === "image/jpeg" ? "jpg" : "png";
+          const ext = asset.type === "image/webp" ? "webp" : asset.type === "image/png" ? "png" : "jpg";
           loadFile(new File([blob], `color-inverter-sample-${kind}.${ext}`, { type: asset.type }), true);
           return;
         } catch {

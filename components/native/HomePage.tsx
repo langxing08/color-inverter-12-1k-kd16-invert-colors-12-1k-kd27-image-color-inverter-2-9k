@@ -51,35 +51,33 @@ export default function HomePage() {
       <main id="main">
         <section className="ss-section ss-lines ci-hero" aria-labelledby="home-title">
           <div className="ss-container">
-            <div className="ci-hero-grid">
-              <div className="ci-hero-copy">
-                {content.tagline ? <p className="ci-eyebrow">{content.tagline}</p> : null}
-                <h1 id="home-title" className="text-display">
-                  {content.h1}
-                </h1>
-                {content.heroSub ? <p className="ci-hero-sub">{content.heroSub}</p> : null}
-              </div>
-              <div className="ci-hero-tool">
-                <InverterTool strings={t} />
-                <HeroActions orTry={t.orTry} kinds={thumbs} />
-              </div>
+            <div className="ci-hero-row">
+              {content.tagline ? <p className="ci-eyebrow">{content.tagline}</p> : null}
+              <h1 id="home-title" className="text-display">
+                {content.h1}
+              </h1>
+              {content.heroSub ? <p className="ci-hero-sub">{content.heroSub}</p> : null}
+            </div>
+            <div className="ci-hero-tool">
+              <InverterTool strings={t} />
+              <HeroActions orTry={t.orTry} kinds={thumbs} />
             </div>
             <figure className="ci-duo" aria-label={t.heroPairAria}>
               <div className="ci-card ci-card-orig">
                 <img
-                  src="/samples/photo.jpg"
+                  src="/samples/photo.webp"
                   alt={t.original}
-                  width={640}
-                  height={400}
+                  width={1200}
+                  height={800}
                   loading="lazy"
                 />
               </div>
               <div className="ci-card ci-card-inv">
                 <img
-                  src="/samples/photo-inverted.jpg"
+                  src="/samples/photo-inverted.webp"
                   alt={t.inverted}
-                  width={640}
-                  height={400}
+                  width={1200}
+                  height={800}
                   loading="lazy"
                 />
               </div>
@@ -143,7 +141,25 @@ export default function HomePage() {
               before: t.original,
               after: t.inverted,
               try: t.sampleTry,
-              credit: t.samplesCredit,
+              credit: (
+                <>
+                  {t.samplesCredit}{" "}
+                  <span className="ci-credit-sources">
+                    <a href="https://commons.wikimedia.org/wiki/File:Matterhorn_sunset_2016_(Unsplash).jpg">Sam Ferrara</a>
+                    {" · "}
+                    <a href="https://commons.wikimedia.org/wiki/File:Woman_with_braids_in_front_of_graffiti_(Unsplash_YG9Z-rN6Q5M).jpg">giano currie</a>
+                    {" · "}
+                    <a href="https://commons.wikimedia.org/wiki/File:Decorative_Vegetables_(Unsplash).jpg">Pavan Trikutam</a>
+                    {" · "}
+                    <a href="https://commons.wikimedia.org/wiki/File:Petunia_and_the_city_night_lights_(Unsplash).jpg">Matthew Henry</a>
+                    {" · "}
+                    <a href="https://commons.wikimedia.org/wiki/File:CLEAR_SKY_2018_(4805785).jpg">U.S. Air National Guard</a>
+                    {" · "}
+                    <a href="https://clevelandart.org/art/1957.498">The Cleveland Museum of Art</a>
+                    {" — CC0 / public domain"}
+                  </span>
+                </>
+              ),
             }}
           />
         </Section>
