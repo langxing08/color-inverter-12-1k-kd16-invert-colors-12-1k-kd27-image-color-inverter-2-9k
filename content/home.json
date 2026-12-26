@@ -17,7 +17,7 @@
     {
       "id": "what-is",
       "title": "What color inversion does",
-      "body": "Color inversion flips every pixel's red, green and blue values to their opposite: white turns black, dark blues turn into pale oranges, and a photo starts to look like its own film negative.",
+      "body": "Color inversion flips every pixel's red, green and blue values to their opposite: white turns black, dark blues turn into pale oranges, and a photo starts to look like its own film negative. In practice, a color inverter is the quickest route to that negative view — one press, no editing software.",
       "items": [
         {
           "title": "White turns black",
@@ -55,7 +55,7 @@
     {
       "id": "why-here",
       "title": "Why use this one",
-      "body": "An inverter is a one-line job, and this page treats it that way: the tool is the whole screen, and nothing stands between you and the result.",
+      "body": "An inverter is a one-line job, and this page treats it that way: the tool is the whole screen, and nothing stands between you and the result. This color inverter also keeps the picture's original format and resolution, so what you download is the same file with its channels flipped.",
       "items": [
         {
           "title": "No free-plan friction",
