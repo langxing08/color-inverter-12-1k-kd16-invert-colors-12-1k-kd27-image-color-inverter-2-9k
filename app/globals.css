@@ -477,11 +477,29 @@ a.ss-primary {
     padding-block: var(--space-m, 24px);
   }
 
-  .ci-hero-row {
+  /* phones: same 3-line hero stack (title centered, tagline + sub left) */
+  .ci-hero .ci-hero-row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
     row-gap: 2px;
   }
 
-  .ci-eyebrow {
+  .ci-hero .ci-hero-row h1 {
+    margin: 0;
+    text-align: center;
+    max-inline-size: none;
+  }
+
+  .ci-hero .ci-hero-row .ci-hero-tagline,
+  .ci-hero .ci-hero-row .ci-hero-sub {
+    margin: 0;
+    text-align: left;
+    width: 100%;
+    max-inline-size: none;
+  }
+
+  .ci-hero-tagline {
     font-size: 0.92rem;
   }
 
@@ -823,21 +841,31 @@ main > .ci-updated {
   color: color-mix(in srgb, currentColor 62%, transparent);
 }
 
-/* ---- hero: one compact copy row (eyebrow + title + one-line sub), then the
-   tool full width below it, so the tool leads the first screen ---- */
-.ci-hero-row {
+/* ---- hero: three stacked lines (title centered, tagline and sub left), then
+   the tool full width below, so the tool leads the first screen ---- */
+/* Specificity note: the platform measure rule
+   `main .ss-section :is(p, ul:not(.ss-points), …)` computes to (0,2,2) because
+   :is() counts its most specific argument, so hero overrides below anchor on
+   .ci-hero for (0,3,0)/(0,2,1) and must not be weakened. */
+.ci-hero .ci-hero-row {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 2px var(--space-s, 16px);
+  flex-direction: column;
+  align-items: stretch;
+  row-gap: 2px;
 }
 
-.ci-hero-row h1 {
+.ci-hero .ci-hero-row h1 {
   margin: 0;
+  text-align: center;
+  max-inline-size: none;
 }
 
-.ci-hero-row .ci-hero-sub {
+.ci-hero .ci-hero-row .ci-hero-tagline,
+.ci-hero .ci-hero-row .ci-hero-sub {
   margin: 0;
+  text-align: left;
+  width: 100%;
+  max-inline-size: none;
 }
 
 .ci-hero-tool {

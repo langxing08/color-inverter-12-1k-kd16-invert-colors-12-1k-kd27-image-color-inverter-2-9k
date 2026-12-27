@@ -52,10 +52,10 @@ export default function HomePage() {
         <section className="ss-section ss-lines ci-hero" aria-labelledby="home-title">
           <div className="ss-container">
             <div className="ci-hero-row">
-              {content.tagline ? <p className="ci-eyebrow">{content.tagline}</p> : null}
               <h1 id="home-title" className="text-display">
                 {content.h1}
               </h1>
+              {content.tagline ? <p className="ci-hero-tagline">{content.tagline}</p> : null}
               {content.heroSub ? <p className="ci-hero-sub">{content.heroSub}</p> : null}
             </div>
             <div className="ci-hero-tool">
