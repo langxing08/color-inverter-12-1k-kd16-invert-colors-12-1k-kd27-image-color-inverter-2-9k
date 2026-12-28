@@ -6,6 +6,11 @@
   "ctas": [],
   "sections": [
     {
+      "id": "what-is",
+      "title": "What Color Inversion Does",
+      "body": "Color inversion is the simplest effect an image can get: every pixel's red, green and blue values are flipped to their opposite, so white turns black, dark blues turn into pale oranges, and a photo starts to look like its own film negative. To invert PNG colors on this page is that same 255-minus flip with one boundary: it stops at the red, green and blue values, and the alpha channel that carries a PNG's transparency is never read as color, so see-through areas stay exactly as see-through as they were."
+    },
+    {
       "id": "how-to",
       "title": "How to Invert a PNG",
       "body": "The tool on this page is preset for PNG files. Three steps, no settings to hunt for:",
@@ -32,17 +37,17 @@
     {
       "id": "privacy",
       "title": "Your File Never Leaves Your Device",
-      "body": "The inversion runs locally in your browser through the canvas API — the image's bytes are not sent to any server, because this site has no image-upload channel at all. This page makes the same promise our privacy page makes, and the code matches it. If you want the full detail of what is and isn't collected, read the privacy policy at /privacy/."
+      "body": "The inversion runs locally in your browser through the canvas API — the image's bytes are not sent to any server, because this site has no image-upload channel at all. This page makes the same promise our privacy page makes, and the code matches it. If you want the full detail of what is and isn't collected, read the privacy policy at /privacy/. Semi-transparent pixels are part of that same promise: when you invert PNG colors here, only each pixel's RGB values are rewritten, so a pixel's alpha — full, half or none — comes out exactly as it went in."
     },
     {
       "id": "download",
       "title": "Free and Instant",
-      "body": "Download the inverted PNG the moment it's ready, at its original resolution, with no quality loss introduced by the inversion itself. Like the tool on the homepage, this page is free with no sign-in, and nothing here counts your files or caps how many you can flip in a day."
+      "body": "Download the inverted PNG the moment it's ready, at its original resolution, with no quality loss introduced by the inversion itself. Like the tool on the homepage, this page is free with no sign-in, and nothing here counts your files or caps how many you can flip in a day. Repeated runs don't degrade anything either: each time you invert PNG colors, the tool works from your original decoded pixels, not from the previous save, so a tenth flip looks identical to the first."
     },
     {
       "id": "jpg-how-to",
       "title": "How to Invert a JPG",
-      "body": "It is the same tool, and a JPG goes straight through it — no conversion step, no plugin. [The tool at the top of this page](#tool) takes your JPG the moment you hand it over, and the three moves are the ones any image takes. If you would rather do it on the page preset for that format, the [JPG color inverter](/invert-jpg-colors/) is the same tool with the JPG format notes in one place:",
+      "body": "It is the same tool, and a JPG goes straight through it — no conversion step, no plugin. If you came here to invert PNG colors and the file you grabbed from the web is a JPG, the pixels still flip exactly the same way. [The tool at the top of this page](#tool) takes your JPG the moment you hand it over, and the three moves are the ones any image takes. If you would rather do it on the page preset for that format, the [JPG color inverter](/invert-jpg-colors/) is the same tool with the JPG format notes in one place:",
       "items": [
         {
           "title": "1. Drag in or paste the JPG",

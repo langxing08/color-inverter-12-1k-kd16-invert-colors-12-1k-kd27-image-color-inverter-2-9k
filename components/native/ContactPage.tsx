@@ -9,7 +9,7 @@ import { uiStringsFor } from "../../lib/ui-strings";
 import contentRaw from "../../content/contact.json";
 
 type ContactSection = { id: string; title: string; body?: string; items?: { title?: string; body?: string }[] };
-type ContactContent = { h1: string; heroText?: string; sections: ContactSection[] };
+type ContactContent = { h1: string; heroText?: string; lastUpdated?: string; sections: ContactSection[] };
 
 const content = contentRaw as unknown as ContactContent;
 
@@ -51,6 +51,11 @@ export default function ContactPage() {
               <ContactForm strings={t} />
             </div>
           </div>
+          {content.lastUpdated ? (
+            <p className="ci-updated">
+              {t.updated}: <time dateTime={content.lastUpdated}>{content.lastUpdated}</time>
+            </p>
+          ) : null}
         </div>
       </main>
       <SiteFooter config={siteConfig} />

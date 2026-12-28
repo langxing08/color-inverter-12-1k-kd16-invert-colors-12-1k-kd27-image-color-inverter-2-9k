@@ -162,12 +162,12 @@ export default function HomePage() {
               ),
             }}
           />
+          {content.lastUpdated ? (
+            <p className="ci-updated">
+              {t.updated}: <time dateTime={content.lastUpdated}>{content.lastUpdated}</time>
+            </p>
+          ) : null}
         </Section>
-        {content.lastUpdated ? (
-          <p className="ci-updated">
-            {t.updated}: <time dateTime={content.lastUpdated}>{content.lastUpdated}</time>
-          </p>
-        ) : null}
         {bodySections.map((section) => {
           const steps = section.steps ?? [];
           if (steps.length) {

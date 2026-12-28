@@ -813,9 +813,16 @@ main
   max-inline-size: 34rem;
 }
 
-/* The page's last-updated line, under the hero. */
-main > .ci-updated {
-  margin: 0 auto var(--space-s-m);
+/* Three points fall two to a column on narrow containers: the odd one
+   spans the row instead of sitting alone under a full pair. */
+@container (min-width: 36rem) and (max-width: 55.98rem) {
+  .ss-points[data-columns="3"] > li:last-child:nth-child(3) { grid-column: 1 / -1; }
+}
+
+/* The page's last-updated line, trailing its section so same-level
+   sections stay spaced from the kit's one token. */
+.ci-updated {
+  margin: 0 auto;
   max-inline-size: 34rem;
   text-align: center;
   font-size: 0.9rem;
@@ -950,7 +957,6 @@ main > .ci-updated {
   border-radius: var(--radius-lg, var(--ci-radius-lg));
   background: var(--surface, var(--ci-surface));
   border: 1px solid var(--line, var(--ci-line));
-  box-shadow: 0 6px 18px rgb(0 0 0 / 0.14);
 }
 
 .ci-card img,
@@ -1012,8 +1018,7 @@ main > .ci-updated {
   border-radius: var(--radius-lg, var(--ci-radius-lg));
   background: var(--surface, var(--ci-surface));
   border: 1px solid var(--line, var(--ci-line));
-  box-shadow: 0 4px 14px rgb(0 0 0 / 0.10);
-  transition: transform 140ms ease, box-shadow 140ms ease;
+  transition: transform 140ms ease;
 }
 
 /* no lift: the card no longer reads as a button; the pair inside it carries
