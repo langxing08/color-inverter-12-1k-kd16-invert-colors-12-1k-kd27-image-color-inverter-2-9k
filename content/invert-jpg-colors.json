@@ -1,0 +1,73 @@
+{
+  "title": "Invert JPG Colors Online – Free JPG Color Inverter",
+  "description": "Flip every color in a JPG to its opposite, right in your browser. Drop, paste or pick a file, invert instantly, and download — no upload, no sign-up, no limits.",
+  "h1": "Invert JPG Colors Online",
+  "heroText": "This page's tool is preset for JPG: drag a file onto it, pick one from your device, or paste a screenshot you've copied with Ctrl+V. The inverted preview appears the moment you press invert, and the picture never leaves your browser — the flip runs on your device, with no upload step anywhere in it.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "one-press",
+      "title": "One Press Flips Every Pixel",
+      "body": "Press invert once and every pixel in the JPG flips to its opposite: each red, green and blue value is replaced with 255 minus itself. White turns black, a bright sky turns dark, and every midtone lands on its mirror color. The inverted image appears beside the original, so you can compare the two directly — no queue, no progress bar, no wait."
+    },
+    {
+      "id": "download-copy",
+      "title": "Download or Copy Straight Away",
+      "body": "The moment the flip is done you can save the inverted JPG or copy it to your clipboard for pasting elsewhere. It comes back in the same format and at the same resolution as the file you handed over, with nothing added and nothing cropped. And like every page on this site, the tool is free to use as it ships: no sign-up, no upload to any server, and no usage walls between you and the download button."
+    },
+    {
+      "id": "format-notes",
+      "title": "No Alpha Channel, So the Flip Is Pure Color",
+      "body": "A JPG carries only color: there is no alpha channel, and therefore no transparency to preserve or worry about. Inversion on a JPG touches exactly three things per pixel — the red, green and blue channels — and the result is a complete, opaque image, just with every color flipped. That is the one real difference from PNG files: a PNG can carry an alpha channel beside its colors, so on the [PNG color inverter page](/invert-png-colors/) the flip is deliberately limited to the color channels while every transparency value is left untouched. With a JPG there is simply nothing of the kind to protect."
+    },
+    {
+      "id": "how-to",
+      "title": "How to Invert JPG Colors in Three Steps",
+      "body": "The tool at the top of this page does the whole job, and it takes three moves from any image you give it:",
+      "items": [
+        {
+          "title": "1. Add your image",
+          "body": "Drag the JPG onto the tool, pick it through the file picker, or paste an image you've copied with Ctrl+V — a copied screenshot works just as well as a saved file."
+        },
+        {
+          "title": "2. Invert the colors",
+          "body": "Press invert. Every pixel's red, green and blue value flips to its opposite, and the flipped result is shown beside your original for comparison."
+        },
+        {
+          "title": "3. Download or copy",
+          "body": "Save the inverted JPG to your device or copy it straight to your clipboard, at the same resolution your file came in with."
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "Other Formats and Uses",
+      "body": "The same inverter has a page for PNG files with transparency at [/invert-png-colors/](/invert-png-colors/), where the flip leaves every alpha value exactly as it was. And if what you're really after is turning a scanned film negative into a recognizable positive, the [photo negative converter](/photo-negative-converter/) handles that use — including the orange-tinted base that a plain flip alone does not correct."
+    },
+    {
+      "id": "back-to-tool",
+      "title": "Invert Your JPG Now",
+      "body": "The tool is at the top of this page, loaded and ready. Scroll up, drop in your JPG or paste it with Ctrl+V, press invert, and download the flipped result in the same moment it appears.",
+      "items": [
+        {
+          "title": "Invert a JPG",
+          "body": "Back to the tool above to invert the colors on your own JPG — drop it in, press invert, download."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which file types can I invert on this page?",
+      "answer": "This page's tool is set up for JPG, and any JPG you drop, pick or paste flips directly in it. If your file is a PNG — especially one with transparent areas you want kept transparent — the [PNG color inverter page](/invert-png-colors/) is the variant set up for that, with the alpha channel handled explicitly."
+    },
+    {
+      "question": "How does the inversion decide what color each pixel becomes?",
+      "answer": "It's a fixed rule, not a judgment: each pixel's red, green and blue value is replaced with its opposite on the scale the channel uses, so the brightest value becomes the darkest and everything in between lands on its mirror shade. That's why a white background comes out black and a photo comes out looking like its own negative."
+    },
+    {
+      "question": "Can I use this on a screenshot I just took?",
+      "answer": "Yes — copy it, press Ctrl+V over the tool, and the screenshot lands in it the same way a saved file does. The flip and the download then work exactly as described in the steps above."
+    }
+  ]
+}

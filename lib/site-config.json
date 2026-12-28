@@ -176,6 +176,17 @@
       "navLabel": "Photo negative converter",
       "lastModified": "2026-12-25",
       "canonical": "/photo-negative-converter/"
+    },
+    {
+      "path": "/invert-jpg-colors/",
+      "contentKey": "invert-jpg-colors",
+      "role": "tool_variant",
+      "title": "Invert JPG Colors Online – Free JPG Color Inverter",
+      "description": "Flip every color in a JPG to its opposite, right in your browser. Drop, paste or pick a file, invert instantly, and download — no upload, no sign-up, no limits.",
+      "index": true,
+      "navLabel": "Invert JPG colors",
+      "lastModified": "2026-12-28",
+      "canonical": "/invert-jpg-colors/"
     }
   ],
   "nav": [
@@ -186,6 +197,10 @@
     {
       "label": "Invert PNG colors",
       "href": "/invert-png-colors/"
+    },
+    {
+      "label": "Invert JPG colors",
+      "href": "/invert-jpg-colors/"
     },
     {
       "label": "Photo negative converter",
@@ -658,6 +673,10 @@
         {
           "label": "Invert PNG colors",
           "href": "/invert-png-colors/"
+        },
+        {
+          "label": "Invert JPG colors",
+          "href": "/invert-jpg-colors/"
         },
         {
           "label": "Photo negative converter",

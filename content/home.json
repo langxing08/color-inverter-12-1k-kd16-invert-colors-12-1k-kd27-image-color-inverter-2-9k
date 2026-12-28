@@ -76,7 +76,7 @@
   "faq": [
     {
       "question": "What file types can I invert?",
-      "answer": "This free online tool can invert image colors in anything your browser can open as an image: PNG, JPG, WebP, GIF and more. Transparent PNGs are a special strength — the alpha channel survives untouched while every visible color flips. For the JPG side, [invert jpg colors](/invert-png-colors/) — the same tool takes a JPG directly."
+      "answer": "This free online tool can invert image colors in anything your browser can open as an image: PNG, JPG, WebP, GIF and more. Transparent PNGs are a special strength — the alpha channel survives untouched while every visible color flips. For the JPG side, [invert jpg colors](/invert-jpg-colors/) — the same tool takes a JPG directly."
     },
     {
       "question": "Does my image get uploaded anywhere?",
