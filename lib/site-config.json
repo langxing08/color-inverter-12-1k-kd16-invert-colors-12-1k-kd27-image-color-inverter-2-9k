@@ -694,8 +694,15 @@
   ],
   "footerNote": "An independent site run by its owner — no company behind it and no affiliation with the larger tool sites named on these pages. Your images never leave your browser.",
   "attribution": false,
+  "contactEmail": "hello@color-inverter.org",
   "analyticsTags": {
-    "ga4": "G-SPEL1BBCFC"
+    "ga4": "G-SPEL1BBCFC",
+    "clarity": "zzmwlwa0fx",
+    "gtm": "GTM-NXK6WJJL",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "color-inverter.org"
+    }
   },
   "googleSiteVerification": "ilDoHhbJNGwfEGUDgGo0y6blfxTXS3H7kLjpyyQIdOg"
 }
