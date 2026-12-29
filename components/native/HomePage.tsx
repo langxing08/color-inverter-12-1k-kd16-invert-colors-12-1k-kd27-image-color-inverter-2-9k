@@ -211,16 +211,24 @@ export default function HomePage() {
           return (
             <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
               {section.table?.head?.length ? (
-                <table>
-                  <thead>
-                    <tr>
-                      {section.table.head.map((cell) => (
-                        <th key={cell} scope="col">{inline(cell)}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {section.table.rows.map((row) => (
+                (() => {
+                  const table = section.table;
+                  return (
+                    <table style={{ tableLayout: 'fixed', minInlineSize: '32rem' }}>
+                      <colgroup>
+                        {table.head.map((cell, colIndex) => (
+                          <col key={`col-${colIndex}`} style={{ width: `${100 / table.head.length}%` }} />
+                        ))}
+                      </colgroup>
+                      <thead>
+                        <tr>
+                          {table.head.map((cell) => (
+                            <th key={cell} scope="col">{inline(cell)}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                    {table.rows.map((row) => (
                       <tr key={row[0]}>
                         {row.map((cell, index) => (
                           <td key={index}>{inline(cell)}</td>
@@ -228,7 +236,9 @@ export default function HomePage() {
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                    </table>
+                  );
+                })()
               ) : null}
               {section.items?.length ? (
                 <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
