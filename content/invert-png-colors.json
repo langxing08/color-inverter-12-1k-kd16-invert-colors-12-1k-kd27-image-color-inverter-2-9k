@@ -47,7 +47,7 @@
     {
       "id": "jpg-how-to",
       "title": "How to Invert a JPG",
-      "body": "It is the same tool, and a JPG goes straight through it — no conversion step, no plugin. If you came here to invert PNG colors and the file you grabbed from the web is a JPG, the pixels still flip exactly the same way. [The tool at the top of this page](#tool) takes your JPG the moment you hand it over, and the three moves are the ones any image takes. If you would rather do it on the page preset for that format, the [JPG color inverter](/invert-jpg-colors/) is the same tool with the JPG format notes in one place:",
+      "body": "It is the same tool, and a JPG goes straight through it — no conversion step, no plugin. If you came here to invert PNG colors and the file you grabbed from the web is a JPG, the pixels still flip exactly the same way. [The tool at the top of this page](#tool) takes your JPG the moment you hand it over, and the three moves are the ones any image takes. If you would rather do it on the page preset for that format, the [invert jpg colors](/invert-jpg-colors/) page is the same tool with the JPG format notes in one place:",
       "items": [
         {
           "title": "1. Drag in or paste the JPG",
@@ -106,7 +106,7 @@
     {
       "id": "related",
       "title": "Other Formats and Uses",
-      "body": "The same inverter covers other needs: [turn scanned film negatives into positives](/photo-negative-converter/) — a scanned negative has an orange-tinted base that plain inversion alone does not correct. People also reach for this flip to prepare light-mode assets for a dark interface without redrawing them, or to flip a screenshot's palette so text and UI read differently. And for anything else, the homepage tool at / accepts any image format your browser can open, this page's JPG and PNG coverage included."
+      "body": "The same inverter covers other needs: the [photo negative converter](/photo-negative-converter/) turns scanned film negatives into positives — a scanned negative has an orange-tinted base that plain inversion alone does not correct. People also reach for this flip to prepare light-mode assets for a dark interface without redrawing them, or to flip a screenshot's palette so text and UI read differently. And for anything else, the homepage tool at / accepts any image format your browser can open, this page's JPG and PNG coverage included."
     }
   ],
   "faq": [

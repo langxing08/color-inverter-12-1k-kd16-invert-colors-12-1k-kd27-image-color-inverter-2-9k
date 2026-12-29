@@ -1,10 +1,10 @@
 {
   "title": "Color Inverter – Invert Image Colors Online for Free",
-  "description": "Flip every color in an image to its opposite, right in your browser. A free color inverter for PNG, JPG and more — no upload, no sign-up, no limits.",
+  "description": "Invert image colors online, free: a color inverter that flips every pixel in a picture to its opposite, right in your browser — no upload, no sign-up, no limits.",
   "h1": "Color Inverter",
   "tagline": "One flip: light turns dark, every color finds its opposite.",
   "lastUpdated": "2026-12-24",
-  "heroText": "This free online tool is a color inverter: it flips every color in a picture to its opposite, entirely in your browser. Paste an image or drop a file, and the inverted result appears instantly — no sign-up, no watermark, ready to download or copy.",
+  "heroText": "This free image color inverter runs entirely in your browser: paste or drop an image, and every pixel's RGB is replaced with 255 minus its original value while the alpha channel stays untouched. The inverted result appears instantly — no sign-up, no watermark, ready to download or copy.",
   "heroSub": "Flip every color in your browser; transparency stays intact.",
   "ctas": [
     {
@@ -29,7 +29,7 @@
         },
         {
           "title": "Transparent PNGs stay transparent",
-          "body": "The flip touches the red, green and blue channels only — a PNG's alpha channel is left untouched, so [inverted PNG colors](/invert-png-colors/) keep logos, icons and cutouts clear."
+          "body": "The flip touches the red, green and blue channels only — a PNG's alpha channel is left untouched, so the tool can [invert png colors](/invert-png-colors/) and still keep logos, icons and cutouts clear."
         }
       ]
     },
@@ -68,6 +68,56 @@
       ]
     },
     {
+      "id": "exact-rule",
+      "title": "The exact rule: each RGB channel becomes 255 minus its original value",
+      "body": "How to invert image colors is one fixed formula, not a judgment call. Every decoded pixel carries three channels — red, green and blue — each on a 0–255 scale, and the tool replaces each with 255 minus its value. The alpha channel, which holds transparency, is read but never written, so a cutout keeps its exact shape and only its colors change.",
+      "items": [
+        {
+          "title": "The math never varies",
+          "body": "255 − R, 255 − G, 255 − B, applied to every pixel in scan order. There is no sampling, no approximation and no smoothing, so the result is the exact mathematical inverse."
+        },
+        {
+          "title": "Midtones land on their mirror",
+          "body": "A value of 200 becomes 55, and 128 — the middle of the scale — becomes 127. That is why light areas go dark and dark areas go light in a single pass."
+        },
+        {
+          "title": "Transparency is passed through",
+          "body": "Alpha decides how a pixel blends, not which color it is, so the formula leaves it alone. A transparent PNG background stays just as transparent after the flip."
+        }
+      ]
+    },
+    {
+      "id": "hex-examples",
+      "title": "Three real colors worked through, with their hex values",
+      "body": "The formula in action on three everyday colors. Hex is how design tools write a color; the last column is exactly what this tool returns for it.",
+      "table": {
+        "head": ["Original color", "Hex", "The math per channel", "Inverted hex"],
+        "rows": [
+          ["White", "#FFFFFF", "255 − 255 = 0 on all three channels", "#000000 — black"],
+          ["Tomato red", "#FF6347", "R 255→0, G 99→156, B 71→184", "#009CB8 — a teal blue"],
+          ["Sky blue", "#87CEEB", "R 135→120, G 206→49, B 235→20", "#783114 — a warm brown"]
+        ]
+      }
+    },
+    {
+      "id": "css-compare",
+      "title": "The one-line CSS way: filter: invert(1)",
+      "body": "CSS can flip colors too, and the two routes differ in what they actually change. One paints the flip on screen; the other rewrites the image itself.",
+      "table": {
+        "head": ["Approach", "What it does", "What you get"],
+        "rows": [
+          ["filter: invert(1) in CSS", "Flips colors as the browser paints an element — the underlying file is untouched, and the effect applies to text and borders too.", "A visual flip on screen; nothing to download"],
+          ["This tool's canvas pass", "Rewrites the decoded image data itself, pixel by pixel: 255 minus each RGB value, alpha untouched.", "A real inverted image file at the original resolution, ready to save"]
+        ]
+      }
+    },
+    {
+      "id": "negative-look",
+      "title": "What the flip looks like: where the negative and the complementary color come from",
+      "body": "Two familiar effects come out of the same formula. Flip a whole photograph and it looks like the film negative it might have come from — light where the negative is dark, because that relationship is exactly what 255 minus the value produces. And because the formula lands every hue on the opposite side of the color wheel, each color turns into its complementary: blue leans orange, green leans magenta. That is why a flipped screenshot of a light interface reads as a dark one, and why designers invert colors online for a quick dark-mode preview instead of redrawing a palette. The [tool at the top of the page](#tool) applies the same flip to any image you give it.",
+      "items": []
+    },
+    {
       "id": "start",
       "title": "Ready when you are",
       "body": "Scroll back to the tool above, drop in an image, and have your inverted copy in seconds, at the file's original resolution."
@@ -85,6 +135,10 @@
     {
       "question": "Is the tool really free, with no limits?",
       "answer": "Yes: no account, no daily counter, no watermark, no wait. The only condition is the one any image tool has — use it on pictures you have the right to process. The terms of service spell that out in one short section."
+    },
+    {
+      "question": "Is the conversion exact for every pixel?",
+      "answer": "Yes. The tool applies 255 minus the value to the red, green and blue channel of every decoded pixel — nothing is sampled or approximated — and the alpha channel passes through unchanged. Saving the result as a PNG writes those flipped pixels out directly, so what you download is an exact inversion, not a close one."
     }
   ],
   "schema": {
@@ -120,6 +174,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "No upload required. The tool flips the pixels inside your own browser, so the image never leaves your device and nothing is stored on a server."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the conversion exact for every pixel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The tool applies 255 minus the value to the red, green and blue channel of every decoded pixel — nothing is sampled or approximated — and the alpha channel passes through unchanged. Saving the result as a PNG writes those flipped pixels out directly, so what you download is an exact inversion, not a close one."
             }
           },
           {

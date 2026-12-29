@@ -18,7 +18,7 @@
     {
       "id": "format-notes",
       "title": "No Alpha Channel, So the Flip Is Pure Color",
-      "body": "A JPG carries only color: there is no alpha channel, and therefore no transparency to preserve or worry about. Inversion on a JPG touches exactly three things per pixel — the red, green and blue channels — and the result is a complete, opaque image, just with every color flipped. That is the one real difference from PNG files: a PNG can carry an alpha channel beside its colors, so on the [PNG color inverter page](/invert-png-colors/) the flip is deliberately limited to the color channels while every transparency value is left untouched. With a JPG there is simply nothing of the kind to protect."
+      "body": "A JPG carries only color: there is no alpha channel, and therefore no transparency to preserve or worry about. Inversion on a JPG touches exactly three things per pixel — the red, green and blue channels — and the result is a complete, opaque image, just with every color flipped. That is the one real difference from PNG files: a PNG can carry an alpha channel beside its colors, so on the [invert png colors](/invert-png-colors/) page the flip is deliberately limited to the color channels while every transparency value is left untouched. With a JPG there is simply nothing of the kind to protect."
     },
     {
       "id": "how-to",
@@ -42,7 +42,7 @@
     {
       "id": "related",
       "title": "Other Formats and Uses",
-      "body": "The same inverter has a page for PNG files with transparency at [/invert-png-colors/](/invert-png-colors/), where the flip leaves every alpha value exactly as it was. And if what you're really after is turning a scanned film negative into a recognizable positive, the [photo negative converter](/photo-negative-converter/) handles that use — including the orange-tinted base that a plain flip alone does not correct."
+      "body": "The same inverter has a page for PNG files with transparency, where you can [invert png colors](/invert-png-colors/) and the flip leaves every alpha value exactly as it was. And if what you're really after is turning a scanned film negative into a recognizable positive, the [photo negative converter](/photo-negative-converter/) handles that use — including the orange-tinted base that a plain flip alone does not correct."
     },
     {
       "id": "back-to-tool",
@@ -59,7 +59,7 @@
   "faq": [
     {
       "question": "Which file types can I invert on this page?",
-      "answer": "This page's tool is set up for JPG, and any JPG you drop, pick or paste flips directly in it. If your file is a PNG — especially one with transparent areas you want kept transparent — the [PNG color inverter page](/invert-png-colors/) is the variant set up for that, with the alpha channel handled explicitly."
+      "answer": "This page's tool is set up for JPG, and any JPG you drop, pick or paste flips directly in it. If your file is a PNG — especially one with transparent areas you want kept transparent — the [invert png colors](/invert-png-colors/) page is the variant set up for that, with the alpha channel handled explicitly."
     },
     {
       "question": "How does the inversion decide what color each pixel becomes?",

@@ -21,6 +21,7 @@ type HomeSection = {
   body?: string;
   items?: ContentItem[];
   steps?: ContentItem[];
+  table?: { head: string[]; rows: string[][] };
 };
 type HomeContent = {
   h1: string;
@@ -209,6 +210,26 @@ export default function HomePage() {
           }
           return (
             <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+              {section.table?.head?.length ? (
+                <table>
+                  <thead>
+                    <tr>
+                      {section.table.head.map((cell) => (
+                        <th key={cell} scope="col">{inline(cell)}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {section.table.rows.map((row) => (
+                      <tr key={row[0]}>
+                        {row.map((cell, index) => (
+                          <td key={index}>{inline(cell)}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              ) : null}
               {section.items?.length ? (
                 <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
               ) : null}
