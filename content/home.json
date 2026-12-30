@@ -17,7 +17,7 @@
     {
       "id": "what-is",
       "title": "What color inversion does",
-      "body": "Color inversion flips every pixel's red, green and blue values to their opposite: white turns black, dark blues turn into pale oranges, and a photo starts to look like its own film negative. In practice, a color inverter is the quickest route to that negative view — one press, no editing software.",
+      "body": "Color inversion flips every pixel's red, green and blue values to their opposite: white turns black, dark blues turn into pale oranges, and a photo starts to look like its own film negative. In practice, a color inverter is the quickest route to that negative view — one press, no editing software. The same flip takes JPGs just as readily — [invert jpg colors](/invert-jpg-colors/) is the page preset for them.",
       "items": [
         {
           "title": "White turns black",
@@ -126,11 +126,11 @@
   "faq": [
     {
       "question": "What file types can I invert?",
-      "answer": "This free online tool can invert image colors in anything your browser can open as an image: PNG, JPG, WebP, GIF and more. Transparent PNGs are a special strength — the alpha channel survives untouched while every visible color flips. For the JPG side, [invert jpg colors](/invert-jpg-colors/) — the same tool takes a JPG directly."
+      "answer": "This free online tool can invert image colors in anything your browser can open as an image: PNG, JPG, WebP, GIF and more. Transparent PNGs are a special strength — [invert png colors](/invert-png-colors/) keeps the alpha channel untouched while every visible color flips. For the JPG side, [invert jpg colors](/invert-jpg-colors/) — the same tool takes a JPG directly."
     },
     {
       "question": "Does my image get uploaded anywhere?",
-      "answer": "No upload required. The tool reads the pixels and flips them inside your own browser, so the image never leaves your device and nothing is stored on a server. The site also sets no tracking or advertising cookies — the cookie policy explains exactly what runs when you visit."
+      "answer": "No upload required. The tool reads the pixels and flips them inside your own browser, so the image never leaves your device and nothing is stored on a server. The [photo negative converter](/photo-negative-converter/) page runs the same way, with no upload path of any kind. The site also sets no tracking or advertising cookies — the cookie policy explains exactly what runs when you visit."
     },
     {
       "question": "Is the tool really free, with no limits?",
