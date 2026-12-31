@@ -40,6 +40,97 @@
       ]
     },
     {
+      "id": "what-a-photo-becomes",
+      "title": "What a Flipped Photograph Looks Like",
+      "body": "A photograph run through the flip comes out looking like its own negative, and the everyday colors swap places in ways that are easy to predict. A blue sky lands near its complementary orange-brown; green foliage shifts toward magenta; skin tones, which sit in the warm middle of the color wheel, move to the cool blue-green side; sand, brick and wood — warm, middle-value surfaces — crowd toward blue and cyan. Highlights become shadows and shadows become highlights, so a backlit portrait turns into a dark figure ringed by a bright outline, and a page of black text on white paper becomes pale writing on a solid black ground. Nothing in the picture is judged or re-interpreted along the way: the rule is mechanical from the first pixel to the last, which is exactly why the result is dependable enough to work with. Artists lean on that dependability deliberately. Flipping a photograph suspends the familiar relationship between light and dark, so composition, balance and contrast stand out on their own, unaided by what the scene is supposed to look like. Print shops have used the same trick for decades when judging the density of a scanned frame, and anyone working with a page of light text on a dark ground can flip it to read more comfortably. All of it takes one press here: drop the photo in, invert JPG colors with the single button, and study the mirrored version beside the untouched original."
+    },
+    {
+      "id": "exact-rule",
+      "title": "The Exact Rule, Channel by Channel",
+      "body": "Every pixel in a JPG carries three numbers — one each for red, green and blue — and on the 8-bit channels that essentially every camera, phone and screenshot produces, each number runs from 0 to 255. Those values are interpreted in sRGB, the default color space of the web, as the [W3C note](https://www.w3.org/Graphics/Color/sRGB) describes. The flip replaces each number with 255 minus itself, independently for the three channels. That is the whole algorithm: no thresholds, no sliders, no judgment about what counts as dark or light, no region detection. Worked through on real values, the rule reads:",
+      "items": [
+        {
+          "title": "Pure red",
+          "body": "Written (255, 0, 0), it becomes (0, 255, 255): cyan, red's exact opposite across the color wheel."
+        },
+        {
+          "title": "Pure white",
+          "body": "(255, 255, 255) becomes black (0, 0, 0), which is why light backgrounds come out dark and dark text comes out pale."
+        },
+        {
+          "title": "A midtone gray",
+          "body": "128 lands on 127, its mirror shade one step away — the middle of the scale barely moves, while the extremes move the most."
+        },
+        {
+          "title": "Deep shadow",
+          "body": "A gray of 25, already near black, lands on 230, nearly white: dense shadow becomes bright paper."
+        }
+      ]
+    },
+    {
+      "id": "round-trip",
+      "title": "Flip It Again: The Round Trip",
+      "body": "Because the rule is plain arithmetic, an invert JPG colors run is perfectly repeatable. Apply it to the output a second time and every channel returns to 255 minus its flipped value — that is, back where it started, up to the single re-encode the JPG format performs whenever a file is saved. That round-trip property makes side-by-side checking trivial: invert, compare against the original, invert again, and the picture is back where it began. It also means the tool never leaves your image in a half-processed state — there is no partial application, no strength dial to accidentally leave at 40 percent, no second press needed to finish. One press is the complete job, and pressing it twice in a row is the quickest sanity check that the flip is doing exactly what this page says it does."
+    },
+    {
+      "id": "compression",
+      "title": "Why JPG Compression Doesn't Interfere",
+      "body": "JPEG is a lossy format: a saved JPG is not a list of pixel values but a set of frequency coefficients that compress well, and decoding reconstructs the picture from them with small, mostly invisible differences from the camera's original. Inverting JPG colors does not fight that system — it happens after decoding, on plain pixel values, so the flip is a clean per-pixel operation no matter how heavily the file was compressed. Two consequences are worth knowing. First, the flip does not create new artifacts: any blocking or mosquito noise already baked into the file is carried through unchanged, just with opposite colors. Second, saving the inverted result is itself a JPEG re-encode, so the output sits one compression generation away from your source. For a flip-and-use workflow — screenshots into dark mock-ups, photographs into negative studies, scans into readable positives — one generation is imperceptible in practice. If you plan to keep editing the inverted image in another program, keep your original file too: the source JPG stays untouched on your device the whole time, since the tool works locally and never uploads anything. Progressive and baseline JPGs decode the same way here, and a grayscale JPG — which stores a single luminance channel instead of three — flips with the same rule applied to that one channel, which is why black-and-white scans invert into clean positives with no color cast at all. So the practical rule is: to invert JPG colors costs one generation of compression, and the flip itself costs none."
+    },
+    {
+      "id": "dark-mode",
+      "title": "From Light Screenshot to Dark Mock-Up",
+      "body": "One of the most common reasons people invert JPG colors is interface work. Take a screenshot of a light-themed app, flip it, and you have an instant approximation of how the same layout reads in a dark theme: pale backgrounds become near-black, dark text becomes pale, and the whole visual hierarchy survives because the flip preserves every relative difference. Designers use it to sanity-check a layout before committing to a real dark palette; writers and teachers use it to turn bright slides, handouts and worksheets into versions that are easier on the eyes in a dim room; students flip lecture screenshots to review them at night without a glowing white page. The honest caveat is that the flip is a study tool, not a theme generator. Brand colors end up on their complementary side — a red logo turns cyan — so anything where the specific hue matters needs a real dark-mode pass rather than an inverted JPG. For layout and hierarchy questions, though, the flipped version answers in seconds what a full redesign session would take an afternoon to explore, and because the tool is free and runs entirely on your own machine there is no friction in running the experiment on a dozen screenshots in a row. Teachers who invert JPG colors to make printable worksheet versions get the same benefit on paper, since the tonal relationships survive printing just as they survive the flip."
+    },
+    {
+      "id": "scans",
+      "title": "Scanned Film Negatives and the Orange Base",
+      "body": "A color film negative scanned to JPG shows dark, low-contrast colors, because the film stores the scene upside-down in tone and wrapped in an orange masking base that the film stock's correction layers introduce. A plain flip takes you most of the way: tones turn right side up, so shadows read as shadows and highlights as highlights, and the picture becomes immediately recognizable. What the plain flip does not do is remove that orange cast — it inverts it, leaving a bluish tint instead, because a complementary shift is not a color correction. If you are working with scanned negatives and want the colors balanced, the dedicated [photo negative converter](/photo-negative-converter/) on this site handles the base cast as part of the job. If you just want to see what is on a strip of negatives — identifying frames before a proper scan, checking whether an exposure caught anything at all — the flip on this page answers in one press. Black-and-white negatives are the simplest case of all: with no color layers in the emulsion, the flip is purely a luminance inversion, and a scanned black-and-white negative comes out as a clean positive with no cast to correct. For archivists who invert JPG colors only to preview what a strip of negatives holds, that one-press look is often all a quick catalogue needs before committing real scanner time."
+    },
+    {
+      "id": "workflows",
+      "title": "Where the Flip Is a Daily Step",
+      "body": "Outside design and film, inverting JPG colors shows up as a routine step in a surprising number of fields, usually for the same underlying reason: a flipped image makes certain kinds of information easier for the eye to pick out.",
+      "items": [
+        {
+          "title": "Astronomy and microscopy",
+          "body": "Faint, low-contrast detail on a dark ground stands out better to many eyes when the image is inverted, which is why inverted viewing is a standard display option in scientific image software."
+        },
+        {
+          "title": "Documents and text recognition",
+          "body": "A page photographed as dark text on an uneven light background often reads more cleanly after a flip, and some text-recognition pipelines invert images as a preprocessing step for exactly this reason."
+        },
+        {
+          "title": "Accessibility",
+          "body": "Many readers with light sensitivity find pale text on a dark ground more comfortable; flipping a printed handout or a bright web screenshot is the quickest way to produce that version from material that exists only as an image."
+        },
+        {
+          "title": "Proofing and review",
+          "body": "Reviewers flip a proof or a scan to check density and to spot smudges, dust and scratches that a normal view lets the eye skip over."
+        }
+      ]
+    },
+    {
+      "id": "png-or-jpg",
+      "title": "JPG or PNG for the Inverted Result?",
+      "body": "This page hands the result back as a JPG, and for most flipped screenshots and photographs that is the right container: compression keeps the file small, and a flipped image has no transparency to lose because JPG never carried any. There are moments a PNG is the better take-home, though. If the inverted image is destined for further editing — layered onto other artwork, masked, or recolored piecemeal — a lossless PNG avoids stacking another compression generation on top of the flip, at the cost of a larger file. And if the source material is a flat-color graphic, an icon or a scan of pure line art, PNG's lossless storage preserves those hard edges without the faint blockiness JPEG can introduce around sharp boundaries. The choice only ever affects the saved file, never the flip itself: the inversion math is identical either way, performed on the decoded pixels before any encoder sees them. The [invert png colors](/invert-png-colors/) page covers the PNG side of that trade, with every alpha value kept untouched where transparency exists. Between the two, every common still-image case has a page preset for it. A good habit when you invert JPG colors often: keep the originals in a folder of their own, so any later re-edit always starts from a first-generation file."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "If the Result Doesn't Look Right",
+      "body": "Three checks solve nearly every surprise. First, if the flipped picture looks almost unchanged, you have probably inverted an image that genuinely sits in the middle of the scale — a fog-heavy landscape or an underexposed frame dominated by midtones moves very little under the flip, since its channels cluster near 128 and 127 is close to 128. Try a high-contrast test image, a screenshot with a white background and black text, and the flip will be unmistakable. Second, if a paste does not land, make sure the screenshot is actually on the clipboard: copy it again, click once on the tool's area, then press Ctrl+V. A file copied from a desktop file manager is not an image on the clipboard and cannot paste — drag that file in or pick it instead. Third, if the download looks different from the preview, compare at full zoom: the preview and the download are the same picture, and the difference is usually the viewing application fitting the image to the window rather than showing it at one-to-one scale. Beyond those, the honest failure mode is a corrupt or truncated source file, which no flip can repair — but that is rare, and everything else lands on the first press. The quick sanity check is to open the file in any ordinary viewer: if it shows there, the same file will invert JPG colors on this page just as quietly."
+    },
+    {
+      "id": "choosing",
+      "title": "This Page or the Homepage Tool?",
+      "body": "This page exists so that a visitor who already knows the job — invert JPG colors — lands on a tool preset and a page of notes written for exactly that format. The preset changes nothing about the flip; it changes the guidance around it, and the same engine powers every page on the site. If your file is already a JPG and you want the straightforward flip, you are in the right place. If your source is a PNG, particularly one with transparency to protect, the PNG page is the better-matched set of instructions. If you are unsure what format you have, or you work across many formats and want one entry point, the homepage tool accepts whatever your browser can decode and flips it the same way. Nothing is locked per page: a JPG pasted anywhere on the site flips identically, because the inversion runs on pixels, not on file extensions."
+    },
+    {
+      "id": "history",
+      "title": "A One-Minute History of the Flip",
+      "body": "The inversion this page performs in a millisecond has a long pedigree. Photographic negatives are inversion made physical: the light-sensitive emulsion records the scene with tones and colors reversed, and printing reverses it back — the same 255-minus-value relationship, implemented in silver halide instead of arithmetic. Darkroom printers lived inside that duality for a century, judging a negative by looking at its positive proof. When images went digital, the flip became one of the first operations any image editor offered, precisely because it costs almost nothing to compute and teaches the eye something new about a familiar picture. Scientific imaging adopted it early for the reason described above: inverted display makes faint detail conspicuous. The browser-era twist is the one this page is built on — the operation became so cheap, and browsers so capable, that it now runs entirely on your own device, with no server in the loop at all: drop the file, watch the flip happen, take the result. The physics your great-grandparents' camera applied to film and the math your phone's browser applies to a screenshot are, pixel for pixel, the same operation. Every era of the flip lands where this page does: people invert JPG colors, negatives or film because seeing the opposite teaches the eye something the original concealed."
+    },
+    {
       "id": "related",
       "title": "Other Formats and Uses",
       "body": "The same inverter has a page for PNG files with transparency, where you can [invert png colors](/invert-png-colors/) and the flip leaves every alpha value exactly as it was. And if what you're really after is turning a scanned film negative into a recognizable positive, the [photo negative converter](/photo-negative-converter/) handles that use — including the orange-tinted base that a plain flip alone does not correct. And for anything else, the homepage [color inverter](/) accepts any image format your browser can open."
@@ -68,6 +159,26 @@
     {
       "question": "Can I use this on a screenshot I just took?",
       "answer": "Yes — copy it, press Ctrl+V over the tool, and the screenshot lands in it the same way a saved file does. The flip and the download then work exactly as described in the steps above."
+    },
+    {
+      "question": "Will inverting a JPG make the file bigger or smaller?",
+      "answer": "The size moves by a little either way, and which direction depends on the picture. The flip happens on the decoded pixels, and the download is a fresh JPEG encode of the flipped image, so the encoder weighs the flipped detail afresh. Pictures with large flat areas — screenshots, scans of documents — stay small in both directions; noisy photographs wobble by a few percent. Nothing in the flip itself adds data: the same count of pixels comes back at the same dimensions, wrapped in the same lossy container. If file size matters more than convenience for your use, taking the result as a PNG from the PNG page trades a larger file for lossless storage."
+    },
+    {
+      "question": "Does the flip add visible compression artifacts?",
+      "answer": "No new ones beyond the single re-encode the save performs. Artifacts already in the file — the soft blockiness of a heavily compressed photo, ringing around sharp edges — pass through the flip with their colors inverted but their shape unchanged, because the flip runs on decoded pixels and touches nothing about how the image is structured. At typical quality settings the extra generation is imperceptible; at extreme zoom on a heavily compressed source you can find it, the way you would find it after any edit-and-save round trip in any editor."
+    },
+    {
+      "question": "Is there a limit on file size or how many images I can invert?",
+      "answer": "There is no account-level limit because there are no accounts: the tool is free, requires no sign-up and never uploads anything, so the practical limits are your own device's memory and the browser tab. Everyday JPGs — phone photos, screenshots, scans up to tens of megapixels — flip in a moment on any modern laptop or phone. Very large files on very old hardware may feel slower, and closing or reloading the tab clears the working image, since nothing is stored on a server anywhere."
+    },
+    {
+      "question": "Can I invert a JPG without losing any quality?",
+      "answer": "Split the question in two. The flip itself is exact: once the JPG is decoded, every pixel changes to its precise arithmetic opposite, with no approximation. The file on disk is a different matter, because JPEG is a lossy format and saving the inverted picture re-encodes it once. For a flipped screenshot or photo that one generation is invisible in practice; for archival material you care about at full zoom, keep the untouched original alongside the inverted copy. The tool never modifies your source file, so the original you dropped in is exactly the file still sitting in your folder."
+    },
+    {
+      "question": "Why does my flipped photo look like a film negative?",
+      "answer": "Because that is literally what a negative is. Photographic film records the scene with tones and colors reversed — bright sky exposes dark, red records toward cyan — and printing reverses it back. Applying the same inversion to a digital photo reproduces the negative stage exactly, complete with the same complementary-color relationships. The resemblance is exact rather than an effect or a filter approximation: the arithmetic is the same operation darkroom printing has been undoing for over a century."
     }
   ]
 }
