@@ -133,7 +133,7 @@
     {
       "id": "related",
       "title": "Other Formats and Uses",
-      "body": "The same inverter has a page for PNG files with transparency, where you can [invert png colors](/invert-png-colors/) and the flip leaves every alpha value exactly as it was. And if what you're really after is turning a scanned film negative into a recognizable positive, the [photo negative converter](/photo-negative-converter/) handles that use — including the orange-tinted base that a plain flip alone does not correct. And for anything else, the homepage [color inverter](/) accepts any image format your browser can open."
+      "body": "The same inverter has a page for PNG files with transparency, where you can [invert png colors](/invert-png-colors/) and the flip leaves every alpha value exactly as it was. And if what you're really after is turning a scanned film negative into a recognizable positive, the [photo negative converter](/photo-negative-converter/) handles that use — including the orange-tinted base that a plain flip alone does not correct. And for the everyday flip with no particular format in mind, the dedicated [invert colors](/invert-colors/) page is the general-purpose entry. And for anything else, the homepage [color inverter](/) accepts any image format your browser can open."
     },
     {
       "id": "back-to-tool",
