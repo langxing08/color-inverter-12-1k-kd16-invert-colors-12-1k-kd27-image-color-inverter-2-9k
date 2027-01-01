@@ -118,6 +118,11 @@
       "items": []
     },
     {
+      "id": "more-tools",
+      "title": "More tools",
+      "body": "The same inverter runs in your browser on every page here, and each focused page tunes it to one job: [invert png colors](/invert-png-colors/) keeps transparency safe in logos and artwork, [invert jpg colors](/invert-jpg-colors/) handles photos and scans straight from a camera, and the [negative image converter](/photo-negative-converter/) builds the full film-negative look."
+    },
+    {
       "id": "start",
       "title": "Ready when you are",
       "body": "Scroll back to the tool above, drop in an image, and have your inverted copy in seconds, at the file's original resolution."
