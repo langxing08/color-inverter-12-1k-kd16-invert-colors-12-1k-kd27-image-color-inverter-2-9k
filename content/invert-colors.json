@@ -1,0 +1,121 @@
+{
+  "title": "Invert Colors Online – Free Image Color Flipper",
+  "description": "Invert colors online in one press: drop, paste or pick any image and every color flips to its opposite right in your browser — free, no upload, no sign-up.",
+  "h1": "Invert Colors Online",
+  "heroText": "This page's tool exists for the plain, everyday job: invert the colors of an image. Drop a file on it, pick one from your device, or paste a screenshot with Ctrl+V, press invert, and every pixel's color flips to its opposite right in your browser — the picture never uploads. It is free with no account and no daily cap, and it loads with a sample image so one click shows you a finished inversion before your own file is involved.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-is",
+      "title": "What Inverting Colors Does",
+      "body": "Color inversion flips every pixel's red, green and blue values to their opposite: each channel is replaced with 255 minus itself. White turns black, pure red turns cyan, and a photograph comes out looking like its own film negative. That single rule is all the tool on this page applies — no sliders, no presets, no judgment — which is why people who want to invert colors online land here: the job takes one press, and the result is the exact mathematical inverse of what went in."
+    },
+    {
+      "id": "how-to",
+      "title": "How to Invert Colors Online in Three Steps",
+      "body": "The tool at the top of this page is ready with a sample image. Three moves take any picture from original to inverted:",
+      "items": [
+        {
+          "title": "1. Add your image",
+          "body": "Drag it onto the tool, pick it from a file dialog, or paste an image you've copied with Ctrl+V. PNG, JPG, WebP and GIF all work."
+        },
+        {
+          "title": "2. Press invert",
+          "body": "Every pixel flips at once: red, green and blue each become their opposite, and the inverted image appears beside the original so you can compare in one glance."
+        },
+        {
+          "title": "3. Download or copy",
+          "body": "Save the inverted image to your device or copy it to your clipboard, at the same resolution your picture came in."
+        }
+      ]
+    },
+    {
+      "id": "colors-become",
+      "title": "What Familiar Colors Become",
+      "body": "Because the rule is fixed arithmetic, the outcome is easy to predict. The everyday cases:",
+      "items": [
+        {
+          "title": "White turns black",
+          "body": "(255, 255, 255) becomes (0, 0, 0), which is why a white page background comes out solid black."
+        },
+        {
+          "title": "Red turns cyan",
+          "body": "Pure red, written (255, 0, 0), lands on (0, 255, 255) — red's exact opposite across the color wheel."
+        },
+        {
+          "title": "Midtones barely move",
+          "body": "A gray of 128 becomes 127: the middle of the scale is its own near-mirror, while the extremes travel furthest."
+        },
+        {
+          "title": "A photo becomes a negative",
+          "body": "Light areas go dark and dark areas go light, so a flipped photograph reads like the film negative of the same scene."
+        }
+      ]
+    },
+    {
+      "id": "uses",
+      "title": "Why People Invert Colors",
+      "body": "The flip is a one-line effect, and it shows up in more workflows than you might expect:",
+      "items": [
+        {
+          "title": "Dark-mode preview",
+          "body": "Flip a screenshot of a light interface and you get an instant approximation of a dark theme — pale backgrounds go near-black and the visual hierarchy survives."
+        },
+        {
+          "title": "The film-negative look",
+          "body": "A flipped photo is its own negative; if you have a scanned film negative to turn back into a positive, the [photo negative converter](/photo-negative-converter/) is the page preset for that job."
+        },
+        {
+          "title": "Easier reading",
+          "body": "Many readers with light sensitivity find pale text on a dark ground more comfortable, and flipping a bright screenshot or handout is the fastest way to make that version."
+        },
+        {
+          "title": "Proofing and review",
+          "body": "Reviewers flip a proof or scan to spot smudges, dust and scratches that a normal view lets the eye skip over."
+        }
+      ]
+    },
+    {
+      "id": "which-page",
+      "title": "Which Page Is Preset for Your Job",
+      "body": "The same inverter powers every page on this site; the pages differ only in the guidance wrapped around it. If your file is a PNG with transparent areas you want kept transparent, [invert png colors](/invert-png-colors/) — the alpha channel is handled explicitly there. If it is a JPG, [invert jpg colors](/invert-jpg-colors/) covers the compression and format notes in one place. And if you would rather start from the site's front door, the homepage [color inverter](/) is the same tool with the general write-up. Nothing is locked per page: any image pasted on any page flips identically."
+    },
+    {
+      "id": "privacy",
+      "title": "Your Image Never Leaves Your Device",
+      "body": "The flip runs locally in your browser through the canvas API. There is no upload path on this site for your image to travel through — nothing is sent to a server and nothing is stored after you close the tab. Like every page here, this tool is free: no account, no watermark, and no daily cap on how many images you flip."
+    },
+    {
+      "id": "related",
+      "title": "Related Tools on This Site",
+      "body": "Every page runs the same local inverter, preset for a different job: [invert png colors](/invert-png-colors/) for PNGs with transparency, [invert jpg colors](/invert-jpg-colors/) for photos and scans, and the [photo negative converter](/photo-negative-converter/) for turning scanned film negatives into positives. The homepage [color inverter](/) is the general entry point for any format your browser can open."
+    },
+    {
+      "id": "back-to-tool",
+      "title": "Invert Your Colors Now",
+      "body": "The tool is at the top of this page, loaded with a sample you can flip in one click. Scroll up, drop in your image or paste it with Ctrl+V, press invert, and download the result."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this invert colors tool really free?",
+      "answer": "Yes: no account, no sign-up, no watermark and no daily cap. The only condition is the one any image tool has — use it on pictures you have the right to process."
+    },
+    {
+      "question": "What file types can I invert here?",
+      "answer": "Anything your browser can open as an image: PNG, JPG, WebP, GIF and more. For format-specific notes, the [invert png colors](/invert-png-colors/) and [invert jpg colors](/invert-jpg-colors/) pages are the variants preset for those files, with the transparency and compression details spelled out."
+    },
+    {
+      "question": "Does inverting colors change the image quality?",
+      "answer": "The flip itself is lossless arithmetic on the decoded pixels — the result comes back at the original resolution, with every value exactly 255 minus its original. Quality only ever drops if a result is saved into a lossy format again, which is a property of the save, not the inversion."
+    },
+    {
+      "question": "Can I get the original colors back after inverting?",
+      "answer": "Yes. Inversion is its own inverse: apply the same flip a second time and every channel returns to its starting value, so the picture comes back exactly as it began. That makes double-pressing invert a quick sanity check that the flip is doing what this page says."
+    },
+    {
+      "question": "Is my image uploaded anywhere?",
+      "answer": "No. The inversion runs inside your own browser through the canvas API, so the image never leaves your device and nothing is stored on a server. The site also sets no tracking or advertising cookies."
+    }
+  ]
+}
