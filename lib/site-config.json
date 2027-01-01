@@ -187,6 +187,16 @@
       "navLabel": "Invert JPG colors",
       "lastModified": "2026-12-28",
       "canonical": "/invert-jpg-colors/"
+    },
+    {
+      "path": "/invert-colors/",
+      "contentKey": "invert-colors",
+      "role": "tool_variant",
+      "title": "Invert Colors Online – Free Image Color Flipper",
+      "description": "Invert colors online in one press: drop, paste or pick any image and every color flips to its opposite right in your browser — free, no upload, no sign-up.",
+      "index": true,
+      "navLabel": "Invert colors",
+      "canonical": "/invert-colors/"
     }
   ],
   "nav": [
