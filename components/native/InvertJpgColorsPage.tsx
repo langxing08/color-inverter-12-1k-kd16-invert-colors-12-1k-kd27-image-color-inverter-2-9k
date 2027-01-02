@@ -30,7 +30,7 @@ type VariantContent = {
 const content = contentRaw as unknown as VariantContent;
 
 /** Routes this site serves; anything else a body names stays plain text. */
-const SITE_LINK_PATTERN = /(\/invert-png-colors\/|\/photo-negative-converter\/)/g;
+const SITE_LINK_PATTERN = /(\/invert-png-colors\/|\/invert-colors\/|\/photo-negative-converter\/)/g;
 /** Markdown links the copy wrote itself: [label](href). */
 const MARKDOWN_LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
 
