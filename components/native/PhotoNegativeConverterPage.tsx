@@ -31,7 +31,7 @@ type VariantContent = {
 const content = contentRaw as unknown as VariantContent;
 
 /** Routes this site serves; anything else a body names stays plain text. */
-const SITE_LINK_PATTERN = /(\/privacy\/|\/invert-png-colors\/|homepage color inverter)/g;
+const SITE_LINK_PATTERN = /(\/privacy\/|\/invert-png-colors\/|\/invert-colors\/|homepage color inverter|invert colors)/g;
 /** Markdown links the copy wrote itself: [label](href). */
 const MARKDOWN_LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
 
@@ -44,7 +44,12 @@ function linkPlain(text: string, nextKey: () => number): ReactNode[] {
     matched = true;
     const at = match.index ?? 0;
     if (at > last) parts.push(text.slice(last, at));
-    const href = match[0] === "homepage color inverter" ? "/" : match[0];
+    const href =
+      match[0] === "homepage color inverter"
+        ? "/"
+        : match[0] === "invert colors"
+          ? "/invert-colors/"
+          : match[0];
     parts.push(
       <a
         key={nextKey()}
