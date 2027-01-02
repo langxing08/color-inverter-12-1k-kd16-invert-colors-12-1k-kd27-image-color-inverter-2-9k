@@ -34,6 +34,16 @@ type HomeContent = {
   lastUpdated?: string;
 };
 
+// Bare site paths named in the page's prose are turned into anchors by the
+// withSiteLinks renderer; this page links /invert-colors/ as "invert colors"
+// alongside the other focused pages its body copy names.
+export const SITE_LINK_PATTERN = [
+  "/invert-png-colors/",
+  "/invert-jpg-colors/",
+  "/invert-colors/",
+  "/photo-negative-converter/",
+];
+
 const content = contentRaw as unknown as HomeContent;
 
 export default function HomePage() {

@@ -120,7 +120,7 @@
     {
       "id": "more-tools",
       "title": "More tools",
-      "body": "The same inverter runs in your browser on every page here, and each focused page tunes it to one job: [invert png colors](/invert-png-colors/) keeps transparency safe in logos and artwork, [invert jpg colors](/invert-jpg-colors/) handles photos and scans straight from a camera, and the [negative image converter](/photo-negative-converter/) builds the full film-negative look."
+      "body": "The same inverter runs in your browser on every page here, and each focused page tunes it to one job: [invert png colors](/invert-png-colors/) keeps transparency safe in logos and artwork, [invert jpg colors](/invert-jpg-colors/) handles photos and scans straight from a camera, and the [negative image converter](/photo-negative-converter/) builds the full film-negative look. For any other image at all, the dedicated [invert colors](/invert-colors/) page is the all-purpose entry point."
     },
     {
       "id": "start",
